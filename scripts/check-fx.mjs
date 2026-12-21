@@ -105,4 +105,11 @@ check(EDITOR_JS.includes('snapTargets')&&EDITOR_JS.includes('ev.altKey')&&EDITOR
 const offline=await readFile(new URL('../dist/offline.html',import.meta.url),'utf8');
 check(offline.includes('MEDIA_BLOCK_JS')&&offline.includes('--c-3d6655')&&offline.includes('data-ui'),'offline bundle contains 3.1 modules, tokens and theme bootstrap');
 check(offline.includes('createBuilderUI')&&offline.includes('FX_BLOCK_JS')&&offline.includes('.studio-bar'),'offline bundle contains v3 studio, effects and styles');
+// v5: Nova launchpad — every wizard goal points at real templates, and the wizard's project is a valid, personalised v1 project.
+const nova=await import('../dist/nova-ui.js');
+check(nova.GOALS.length===8&&nova.GOALS.every(g=>g.tpls.length>=2&&g.tpls.every(id=>TEMPLATES.some(t=>t.id===id))),'wizard goals map to existing templates');
+const np=nova.buildProject({tpl:'photographer',theme:'mint',name:'小林的镜头<script>'});
+check(np.name==='小林的镜头<script>'&&np.theme.id==='mint'&&np.blocks.find(b=>b.type==='navbar').props.title===np.name&&validateProject(JSON.parse(JSON.stringify(np))).blocks.length===np.blocks.length&&!generateDocument(np).includes('<script>'+'</'),'wizard project personalised, themed, valid and escaped');
+check(nova.buildProject({tpl:'saas',theme:'',name:'  '}).name===createProject('saas').name,'blank wizard name keeps template defaults');
+check(offline.includes('createNovaUI')&&offline.includes('.nv-wizard')&&offline.includes('data-nova="wizard"'),'offline bundle contains v5 launchpad, wizard and styles');
 console.log(JSON.stringify({status:'PASS',assertions,blocks:BLOCKS.length,newBlocks:FX_BLOCKS.length+MEDIA_BLOCKS.length,templates:TEMPLATES.length,themes:THEMES.length,effects:Object.fromEntries(Object.entries(FX_OPTIONS).map(([k,v])=>[k,v.length-1]))},null,2));

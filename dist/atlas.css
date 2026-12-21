@@ -202,3 +202,8 @@ dialog::backdrop{background:rgba(18,17,14,.42);-webkit-backdrop-filter:blur(6px)
 @media(max-width:900px){.page-heading{flex-direction:column;align-items:stretch;gap:20px}.whats-new{width:100%;flex:none}.page-heading>div:first-child{min-width:0}}
 .seg-tabs,.case-section-tabs,.filter-row{scrollbar-width:none}.seg-tabs::-webkit-scrollbar,.case-section-tabs::-webkit-scrollbar{display:none}
 @media(max-width:560px){.stat-cell strong,.case-metrics strong{font-size:28px}.page-heading h1,.case-heading h1{font-size:30px}}
+
+/* 资源详情里的主按钮是链接，避免被 .info-body a 的链接色覆盖 */
+.info-body .dialog-actions a.primary-button{color:var(--a-paper);text-decoration:none}
+.info-body .dialog-actions a.primary-button:hover{color:var(--a-on-accent)}
+.info-body .dialog-actions a.secondary-button{text-decoration:none}

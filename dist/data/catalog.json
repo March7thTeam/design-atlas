@@ -3,7 +3,7 @@
   "scope": {
     "skills": "扫描 CODEX_HOME/skills、HOME/.agents/skills、CODEX_HOME/plugins/cache 的 SKILL.md；仅纳入前端设计、图像、动效、网站、UI 工程、浏览器验收、性能与交付的公开能力摘要；localPath 相对各扫描根目录；排除备份与普通后端；新技能按公开元数据保守归类。",
     "references": "完整扫描上述根目录中的 DESIGN.md；颜色取自文件，文档许可与品牌素材限制分列；不附参考全文；来源仅离线核对。",
-    "openSource": "截至 2026-10-22 核对的 37 个官方仓库精选资源，其中 35 个开源项目、2 个特殊授权参考；未声称覆盖互联网全部项目。仅链接官方文档与源码，不打包第三方组件。"
+    "openSource": "截至 2026-12-21 核对的 42 个精选资源（多数为 2026-10-22 核对，新增动效库于 2026-12-21 核对），其中 38 个开源项目、4 个特殊授权参考；未声称覆盖互联网全部项目。仅链接官方文档与源码，不打包第三方组件。"
   },
   "skills": [
     {
@@ -1405,21 +1405,193 @@
       "name": "React Bits",
       "kind": "opensource",
       "category": "动效",
-      "stack": "React",
-      "description": "动画、文字效果和视觉背景；按仓库许可证使用。",
+      "stack": "React / WebGL",
+      "description": "240 余个动画组件：文字动效、液态与粒子背景、交互卡片和微交互；按仓库许可证使用。",
       "mood": "orange",
       "tags": [
         "React",
-        "动效"
+        "动效",
+        "背景",
+        "微交互"
       ],
       "source": "https://github.com/DavidHDev/react-bits",
       "docs": "https://reactbits.dev",
       "license": "MIT + Commons Clause",
       "licenseUrl": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
-      "verifiedAt": "2026-10-22",
+      "verifiedAt": "2026-12-21",
       "archived": false,
-      "notes": "2026-10-22 读取 LICENSE.md：允许作为应用的一部分使用；禁止把组件、工具或导出物本身作为独立资源重新分发或销售。此项目为源码可见资源，不标为宽松开源，本工作台仅提供链接，不打包其实现。",
+      "notes": "2026-12-21 重新读取 LICENSE.md：允许作为应用、网站或产品的一部分使用，包括商用；禁止单独或打包出售、再授权、再分发组件本身，移植版同样受限。Background Studio 等工具与其导出物也不得单独转售。仓库 src/content 下分为文字动效、动画、背景、组件、微交互五类。此项目为源码可见资源，不标为宽松开源，本工作台仅提供链接，不打包其实现。",
+      "projectType": "source-available",
+      "highlights": [
+        "液态金属 · Liquid Chrome / Molten Metal / Metallic Paint",
+        "流光边框 · Star Border / Electric Border / Border Glow",
+        "粒子与加载 · Particles / Particle Rays / Lattice Loader",
+        "3D 卡片 · Tilted Card / Holo Card / Profile Card",
+        "果冻与弹性 · Jelly Radio / Squish Switch / Elastic Slider",
+        "AI 思考小球 · Orb / Signal Orb / Thought Line",
+        "点击反馈 · Click Spark / Ripple Distortion",
+        "文字动效 · Split Text / Shiny Text / Decrypted Text"
+      ]
+    },
+    {
+      "id": "aceternity-ui",
+      "name": "Aceternity UI",
+      "kind": "opensource",
+      "category": "动效",
+      "stack": "React / Tailwind / Motion",
+      "description": "高冲击力的首屏背景、3D 卡片、流光按钮与滚动特效，可用 shadcn CLI 安装。",
+      "mood": "violet",
+      "tags": [
+        "React",
+        "Tailwind",
+        "动效",
+        "首屏"
+      ],
+      "source": "https://ui.aceternity.com/components",
+      "docs": "https://ui.aceternity.com",
+      "license": "Aceternity UI 许可（非开源）",
+      "licenseUrl": "https://ui.aceternity.com/licence",
+      "verifiedAt": "2026-12-21",
+      "archived": false,
+      "highlights": [
+        "3D 卡片 · 3D Card Effect / Comet Card / Glare Card / Wobble Card",
+        "流光边框 · Moving Border / Hover Border Gradient / Glowing Effect",
+        "氛围背景 · Aurora Background / Background Beams / Sparkles / Lamp Effect",
+        "水波纹 · Background Ripple Effect",
+        "加载 · Multi Step Loader / Image Generation Loader",
+        "滚动叙事 · Container Scroll Animation / Macbook Scroll / Hero Parallax",
+        "文字动效 · Text Generate Effect / Typewriter Effect / Flip Words"
+      ],
+      "notes": "2026-12-21 读取官网许可页：可为自己或客户制作不限数量的成品（含商用网站与应用）；不得再分发源文件（修改后也不行），不得在任何市场转售或制作主题、模板等衍生商品。许可页未提及公开仓库，组件代码在官网逐个展示，另有付费 All-Access 区块与模板。本工作台仅提供链接，不收录、改写或导出其组件。",
       "projectType": "source-available"
+    },
+    {
+      "id": "ibelick-motion-primitives",
+      "name": "Motion Primitives",
+      "kind": "opensource",
+      "category": "动效",
+      "stack": "React / Tailwind / Motion",
+      "description": "克制的产品级微动效：文字特效、流光描边、磁吸、倾斜和形变弹窗，复制源码即用。",
+      "mood": "mint",
+      "tags": [
+        "React",
+        "Tailwind",
+        "动效",
+        "微交互"
+      ],
+      "source": "https://github.com/ibelick/motion-primitives",
+      "docs": "https://motion-primitives.com",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md",
+      "verifiedAt": "2026-12-21",
+      "archived": false,
+      "highlights": [
+        "流光边框 · Border Trail / Glow Effect",
+        "文字动效 · Text Effect / Text Shimmer / Text Scramble / Text Morph",
+        "3D 与磁吸 · Tilt / Magnetic / Spotlight",
+        "形变容器 · Morphing Dialog / Morphing Popover / Transition Panel",
+        "数字与滚动 · Animated Number / Sliding Number / Infinite Slider",
+        "工具条 · Dock / Toolbar Expandable / Progressive Blur"
+      ],
+      "notes": "2026-12-21 读取仓库 LICENCE.md（MIT），最新提交 2026-09-28；components/core 下共 33 个组件。工作台演示为独立编写，不代表已安装此库。",
+      "projectType": "open-source"
+    },
+    {
+      "id": "nolly-studio-cult-ui",
+      "name": "Cult UI",
+      "kind": "opensource",
+      "category": "动效",
+      "stack": "React / Tailwind / Motion",
+      "description": "精致的创意交互组件：动态岛、可展开卡片、光晕表单、液态金属首屏和 AI 输入框，shadcn 风格可复制。",
+      "mood": "orange",
+      "tags": [
+        "React",
+        "Tailwind",
+        "动效",
+        "AI 界面"
+      ],
+      "source": "https://github.com/nolly-studio/cult-ui",
+      "docs": "https://cult-ui.com",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md",
+      "verifiedAt": "2026-12-21",
+      "archived": false,
+      "highlights": [
+        "流光边框 · Border Beam Button / Border Beam Card / Border Beam Input",
+        "液态金属 · Hero Liquid Metal / Metal Button",
+        "3D 与卡片 · 3D Carousel / Expandable Card / Shift Card / Folded Card",
+        "弹性形变 · Dynamic Island / Family Drawer / Morph Surface / Floating Panel",
+        "AI 界面 · AI Blob Warp / Prompt Composer / Agent Suggest Card Stack",
+        "光晕表单 · Halo Button / Halo Input / Halo Switch / Halo Toast",
+        "文字动效 · Text Animate / Typewriter / Pixel Heading"
+      ],
+      "notes": "2026-12-21 读取仓库 LICENSE.md（MIT），最新提交 2026-10-28；apps/www/registry/default/ui 下约 140 个组件。工作台演示为独立编写，不代表已安装此库。",
+      "projectType": "open-source"
+    },
+    {
+      "id": "imskyleen-animate-ui",
+      "name": "Animate UI",
+      "kind": "opensource",
+      "category": "动效",
+      "stack": "React / Vue / Motion",
+      "description": "给 shadcn、Radix、Base UI、React Aria 组件补上动画的组件分发库，另有动画图标、文字与背景。",
+      "mood": "violet",
+      "tags": [
+        "React",
+        "Vue",
+        "动效",
+        "shadcn"
+      ],
+      "source": "https://github.com/imskyleen/animate-ui",
+      "docs": "https://animate-ui.com",
+      "license": "MIT + Commons Clause",
+      "licenseUrl": "https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md",
+      "verifiedAt": "2026-12-21",
+      "archived": false,
+      "highlights": [
+        "会动的基础组件 · Radix / Base UI / React Aria 版 Dialog、Tabs、Accordion、Tooltip 等",
+        "点击水波纹 · Ripple Button",
+        "液态与翻转按钮 · Liquid Button / Flip Button",
+        "文字动效 · Typing / Shimmering / Rolling / Sliding Number / Morphing",
+        "交互效果 · Magnetic / Tilt / Particles / Shine / Highlight",
+        "背景 · Fireworks / Gravity Stars / Bubble / Hexagon / Hole",
+        "动画图标 · 近 400 个"
+      ],
+      "notes": "2026-12-21 读取仓库 LICENSE.md：MIT + Commons Clause，允许作为应用、网站或产品的一部分使用，包括商用；不得以原始形式单独或打包出售、再分发组件本身。仓库同时提供 React 与 Vue 版本。此项目为源码可见资源，不标为宽松开源，本工作台仅提供链接，不打包其实现。",
+      "projectType": "source-available"
+    },
+    {
+      "id": "jakubantalik-libraries-dev",
+      "name": "Libraries.dev",
+      "kind": "opensource",
+      "category": "动效",
+      "stack": "React / SwiftUI / React Native",
+      "description": "为 AI 界面准备的独立动效小库：边框光束、思考小球、机器人头像、液态金属、果冻融合与语音光晕。",
+      "mood": "mint",
+      "tags": [
+        "React",
+        "SwiftUI",
+        "动效",
+        "AI 界面"
+      ],
+      "source": "https://github.com/Jakubantalik/Libraries.dev",
+      "docs": "https://libraries.dev",
+      "license": "MIT（动效库）",
+      "licenseUrl": "https://github.com/Jakubantalik/Libraries.dev/blob/main/LICENSE",
+      "verifiedAt": "2026-12-21",
+      "archived": false,
+      "highlights": [
+        "AI 思考小球 · Thinking orbs（9 种等待状态）",
+        "流光边框 · Border beam",
+        "机器人头像 · Bot avatars（18 种形状、4 种状态）",
+        "液态金属 · Metal（按钮、图标、文字、徽章）",
+        "果冻融合 · Gooey",
+        "语音 · Voice glow / Voice ring",
+        "图片加载 · Image（像素马赛克逐渐变成图片）",
+        "转场 · Distortion waves（SwiftUI）"
+      ],
+      "notes": "2026-12-21 读取仓库 LICENSE 与 LICENSE-MODEL.md：border-beam、thinking-orbs、metal-fx 等九个动效库为 MIT，可从 npm 安装；Magnetic UI、Voice position、Mood recognition 三个端侧模型不在 MIT 范围内，用于商业应用需要付费方案。官网的 Studio 与 Skill 属于 Pro 功能。本工作台只收录动效库的链接，演示为独立编写。",
+      "projectType": "open-source"
     },
     {
       "id": "motiondivision-motion",

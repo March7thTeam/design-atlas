@@ -13,7 +13,7 @@ export function searchStudio(items,query='',kind='all',limit=60){
   const terms=String(query).trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return items.map((item,index)=>{
     const title=String(item.name||'').toLocaleLowerCase();
-    const hay=[title,item.id,item.description,item.descriptionZh,item.summary,item.category,...(item.tags||[])].filter(Boolean).join(' ').toLocaleLowerCase();
+    const hay=[title,item.id,item.description,item.descriptionZh,item.summary,item.category,...(item.tags||[]),...(item.highlights||[])].filter(Boolean).join(' ').toLocaleLowerCase();
     const score=terms.reduce((n,t)=>n+(title===t?100:title.startsWith(t)?30:title.includes(t)?15:1),0);
     return {item,index,hay,score};
   }).filter(x=>(kind==='all'||x.item.kind===kind)&&terms.every(t=>x.hay.includes(t)))

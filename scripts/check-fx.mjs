@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Script} from 'node:vm';
-import {BLOCKS,THEMES,TEMPLATES,FONTS,STYLES,createBlock,createProject,validateProject,generateDocument,generateParts,normalizeTheme,editorProps,mediaSlots} from '../dist/engine.js';
+import {BLOCKS,THEMES,TEMPLATES,FONTS,STYLES,DEMO_JS,createBlock,createProject,validateProject,generateDocument,generateParts,normalizeTheme,editorProps,mediaSlots} from '../dist/engine.js';
 import {MEDIA_BLOCKS} from '../dist/media-blocks.js';
 import {FX_BLOCKS} from '../dist/fx-blocks.js';
 import {FX_OPTIONS,STYLE_DEFAULTS,ASSET_LIMITS,normalizeBlockStyle,normalizeEffects,normalizeAssets,normalizeElementStyle,normalizeFree,normalizeFreeM,sectionFx,EDITOR_JS,EDITOR_CSS} from '../dist/fx-runtime.js';
@@ -147,6 +147,11 @@ for(const id of ['features','pricing','testimonials','faq','footer','footer-gian
 const sw=createProject();sw.blocks=[createBlock('pricing')];sw.blocks[0].texts={'最受欢迎':'<b>推荐</b>','不存在':'x'};const swh=generateParts(validateProject(sw)).html;check(swh.includes('&lt;b&gt;推荐&lt;/b&gt;')&&!swh.includes('最受欢迎'),'fixed copy can be swapped and stays escaped');
 check(EDITOR_JS.includes("'@text'")&&EDITOR_JS.includes('data-cell')&&editorProps(sw.blocks[0])['@text'].v['最受欢迎']==='<b>推荐</b>','editor receives swapped copy');
 const free=createProject();free.blocks=[createBlock('pricing')];free.blocks[0].props.items='定制|面议|按需报价|一对一沟通';const fr=generateParts(free).html;check(fr.includes('>面议</span>')&&!fr.includes('data-price')&&!fr.includes('data-billing'),'non-numeric prices show as written, without the yearly switch');
+// Runtime: switching the billing period keeps the price as typed and never drops the cents.
+function billing(prices){const p=createProject();p.blocks=[createBlock('pricing')];p.blocks[0].props.items=prices.map((x,i)=>`方案${i}|${x}|说明|一项`).join('\n');const cells=[...generateParts(p).html.matchAll(/data-price="([^"]+)"[^>]*>([^<]+)</g)].map(m=>({dataset:{price:m[1]},textContent:m[2]}));const on={};new Script(DEMO_JS).runInNewContext({setTimeout:()=>0,clearTimeout(){},document:{querySelector:()=>null,querySelectorAll:()=>[],addEventListener:(t,f)=>(on[t]??=[]).push(f)}});const section={querySelectorAll:s=>s==='[data-price]'?cells:[]},shown=()=>cells.map(c=>c.textContent).join(' ');const press=period=>{const el={dataset:{period},matches:s=>s==='[data-period]',closest:s=>s==='section'?section:el};on.click.forEach(f=>f({target:el,preventDefault(){}}));return shown()};return {first:shown(),year:press('year'),month:press('month')}}
+const bill=billing(['0','29.99','99','100','9.5']);
+check(bill.first==='¥0 ¥29.99 ¥99 ¥100 ¥9.5'&&bill.month===bill.first,'monthly prices come back exactly as typed');
+check(bill.year==='¥0 ¥23.99 ¥79.20 ¥80 ¥7.60','yearly prices keep their cents');
 // Swapping layouts maps columns by meaning.
 const tm=createProject();tm.blocks=[createBlock('testimonials')];tm.blocks[0].links={button:'#top'};const wall=replaceProjectBlock(tm,tm.blocks[0].uid,'team-grid').blocks[0];check(wall.props.items.startsWith('独立设计师|')&&wall.links.button==='#top','layout swap keeps people and links');
 check(replaceProjectBlock(tm,tm.blocks[0].uid,'faq').blocks[0].props.items===BLOCKS.find(b=>b.id==='faq').props.items,'layout swap never pours names into questions');

@@ -360,12 +360,6 @@ dialog.nv-wizard{width:min(1140px,calc(100vw - 28px));height:min(780px,calc(100v
 .nv-burst b{position:absolute;left:0;top:0;translate:-50% -50%;font-size:64px;background:var(--nv-grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:nv-pop 1.1s var(--nv-ease) both;filter:drop-shadow(0 0 24px rgba(182,92,255,.8))}
 
 /* ---------- export & about helpers ---------- */
-.nv-export-hero{display:flex;align-items:center;gap:18px;margin:0 0 16px;padding:16px 18px;border-radius:18px;border:1px solid transparent;background:radial-gradient(80% 140% at 0% 0%,rgba(123,97,255,.16),transparent 60%) padding-box,linear-gradient(var(--a-surface),var(--a-surface)) padding-box,linear-gradient(120deg,rgba(139,108,255,.7),var(--a-line) 45%,rgba(255,92,168,.5)) border-box}
-.nv-export-hero>span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;flex:none;background:var(--nv-grad);color:#fff}
-.nv-export-hero>span svg{width:22px;height:22px}
-.nv-export-hero div{flex:1;min-width:0}
-.nv-export-hero b{display:block;font-size:15px;margin-bottom:4px}
-.nv-export-hero p{margin:0;font-size:13px;line-height:1.6;color:var(--a-muted)}
 .nv-about-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 22px;padding:18px;border-radius:18px;background:radial-gradient(100% 140% at 0% 0%,rgba(123,97,255,.16),transparent 60%),var(--a-paper-2);border:1px solid var(--a-line)}
 .nv-about-start div{flex:1 1 240px}
 .nv-about-start b{display:block;font-size:15.5px;margin-bottom:4px}
@@ -391,7 +385,7 @@ dialog.nv-wizard{width:min(1140px,calc(100vw - 28px));height:min(780px,calc(100v
 /* ---------- responsive ---------- */
 @media(max-width:1250px){.nv-hero{padding:52px 44px;gap:28px}.nv-goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1020px){.nv-hero{grid-template-columns:1fr;min-height:0}.nv-hero-stage{min-height:340px;max-width:560px;width:100%;justify-self:center}.nv-shots{grid-template-columns:repeat(2,minmax(0,1fr))}.nv-steps ol{grid-template-columns:1fr}.nv-steps li:not(:last-child)::after{display:none}.nv-resume{grid-template-columns:1fr;margin-top:-56px}.nv-w-split{grid-template-columns:1fr}.nv-w-preview .nv-window{min-height:300px}.nv-w-steps button{padding:0 10px 0 5px;font-size:12px}.nv-home{gap:72px}}
-@media(max-width:760px){.nv-hero{padding:36px 22px 30px;border-radius:24px}.nv-hero h1{font-size:30px;margin:20px 0 16px}.nv-kicker{font-size:9.5px;letter-spacing:.05em}.nv-hero p{font-size:15px}.nv-hero-stage{min-height:250px}.nv-float{display:none}.nv-shots,.nv-tiles{grid-template-columns:1fr}.nv-goal-grid{grid-template-columns:1fr 1fr;gap:10px}.nv-goal{padding:16px 14px}.nv-goal small{display:none}.nv-w-head{grid-template-columns:1fr auto;padding:16px 18px;gap:12px}.nv-w-steps{grid-column:1/-1;grid-row:2;justify-content:flex-start}.nv-w-brand h2{font-size:20px;white-space:normal}.nv-w-body{padding:20px 18px}.nv-w-foot{padding:12px 16px}.nv-w-foot-tip{display:none}.nv-w-foot .nv-btn{flex:1}.nv-band{padding:52px 20px}.nv-cta .nv-btn{flex:1 1 auto}.nv-export-hero{flex-wrap:wrap}}
+@media(max-width:760px){.nv-hero{padding:36px 22px 30px;border-radius:24px}.nv-hero h1{font-size:30px;margin:20px 0 16px}.nv-kicker{font-size:9.5px;letter-spacing:.05em}.nv-hero p{font-size:15px}.nv-hero-stage{min-height:250px}.nv-float{display:none}.nv-shots,.nv-tiles{grid-template-columns:1fr}.nv-goal-grid{grid-template-columns:1fr 1fr;gap:10px}.nv-goal{padding:16px 14px}.nv-goal small{display:none}.nv-w-head{grid-template-columns:1fr auto;padding:16px 18px;gap:12px}.nv-w-steps{grid-column:1/-1;grid-row:2;justify-content:flex-start}.nv-w-brand h2{font-size:20px;white-space:normal}.nv-w-body{padding:20px 18px}.nv-w-foot{padding:12px 16px}.nv-w-foot-tip{display:none}.nv-w-foot .nv-btn{flex:1}.nv-band{padding:52px 20px}.nv-cta .nv-btn{flex:1 1 auto}}
 /* In the studio the bottom edge belongs to the style dock; toasts drop in from the top instead. */
 body.is-studio .toast-stack{bottom:auto;top:132px;left:50%}
 /* The code workbench stays a dark editor in both shell themes (the legacy token inversion turned it beige in dark mode). */
@@ -400,3 +394,88 @@ body.is-studio .toast-stack{bottom:auto;top:132px;left:50%}
 .code-header-tabs button.active,.code-header-tabs button[aria-selected=true]{background:rgba(139,108,255,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(169,140,255,.35)}
 .code-editor,.code-workbench .code-editor{background:#0b0a12;color:#dcd8ee;caret-color:#c8b6ff}
 .code-editor::selection{background:rgba(139,108,255,.4)}
+
+/* ---------- 5.1 · toasts in the top layer ---------- */
+.toast-stack[popover]{margin:0;border:0;padding:0;background:none;color:inherit;overflow:visible;width:max-content;max-width:calc(100vw - 28px);height:auto;inset:auto auto 24px 50%;transform:translateX(-50%)}
+body.is-studio .toast-stack[popover]{inset:132px auto auto 50%}
+body.is-studio:has(dialog[open]) .toast-stack[popover]{inset:auto auto 24px 50%}
+.toast-stack[popover] .toast-item{white-space:normal;text-align:left;border-radius:20px}
+
+/* ---------- 5.1 · export and publish ---------- */
+.nv-code-top{align-items:center;gap:18px}
+.nv-code-switch{display:flex;gap:4px;margin-left:auto;padding:4px;border-radius:999px;border:1px solid var(--a-line);background:var(--a-paper-2)}
+.nv-code-switch button{height:34px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--a-muted);font:600 13px/1 var(--f-sans);cursor:pointer;white-space:nowrap}
+.nv-code-switch button:hover{color:var(--a-ink)}
+.nv-code-switch button[aria-pressed=true]{color:#fff;background:linear-gradient(100deg,#7b61ff,#b65cff);box-shadow:0 8px 18px -10px rgba(123,97,255,.9)}
+.code-dialog[data-pane=export]{width:min(1240px,96vw);height:min(860px,94dvh)}
+.code-dialog[data-pane=export]>#code-content{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.nv-export{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+.nv-export-view{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;padding:20px 24px 24px;background:radial-gradient(70% 60% at 20% 0%,rgba(123,97,255,.14),transparent 70%),var(--a-paper-2)}
+.nv-export-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--a-muted)}
+.nv-export-bar div{display:flex;gap:6px}
+.nv-export-bar button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--a-line);background:var(--a-surface);color:var(--a-muted);font:600 12px/1 var(--f-sans);cursor:pointer}
+.nv-export-bar button svg{width:14px;height:14px}
+.nv-export-bar button[aria-pressed=true]{color:var(--a-ink);border-color:rgba(139,108,255,.6);box-shadow:0 0 0 3px rgba(139,108,255,.12)}
+.nv-export-view .nv-window{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;margin:0 auto;transition:width .4s var(--nv-ease)}
+.nv-export-view[data-device=phone] .nv-window{width:min(340px,100%)}
+.nv-export-view .nv-live{flex:1;aspect-ratio:auto;min-height:0}
+.nv-export-view[data-device=phone] iframe{width:390px}
+.nv-export-side{min-height:0;overflow:auto;padding:22px 24px 28px;display:flex;flex-direction:column;gap:22px;border-left:1px solid var(--a-line)}
+.nv-export-get .nv-btn{width:100%;height:54px;justify-content:center;font-size:16px}
+.nv-export-get p{margin:12px 2px 0}.nv-export-get b{display:block;font-size:13.5px;overflow-wrap:anywhere}
+.nv-export-side small{display:block;font-size:12.5px;line-height:1.6;color:var(--a-muted)}
+.nv-check,.nv-publish{padding-top:20px;border-top:1px solid var(--a-line)}
+.nv-check h3,.nv-publish h3{display:flex;align-items:center;gap:9px;margin:0 0 4px;font-size:15.5px}
+.nv-check h3 svg,.nv-publish h3 svg{width:18px;height:18px;color:var(--nv-violet)}
+.nv-check-tip,.nv-check-ok{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--a-muted)}.nv-check-ok{margin:0}
+.nv-check ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.nv-check li{position:relative;padding-left:16px}
+.nv-check li::before{content:'';position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:#ff9d3d}
+.nv-check li[data-kind=sample]::before{background:var(--nv-violet)}.nv-check li[data-kind=demo]::before{background:var(--a-faint)}
+.nv-check li b{font-size:13.5px}
+.nv-check li div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nv-check .nv-chip{height:28px;padding:0 11px;font-size:12px}
+.nv-publish details{margin-top:10px;border:1px solid var(--a-line);border-radius:14px;background:var(--a-surface)}
+.nv-publish summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:12px 14px;cursor:pointer;list-style:none}
+.nv-publish summary::-webkit-details-marker{display:none}
+.nv-publish summary b{font-size:13.5px}
+.nv-publish ol{margin:0;padding:0 16px 0 34px;font-size:13px;line-height:1.7;color:var(--a-ink-2)}
+.nv-publish li{margin-bottom:6px}
+.nv-publish details a{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 14px;font-size:13px;font-weight:600;color:var(--nv-violet)}
+.nv-publish details a svg{width:14px;height:14px}
+@media (prefers-reduced-motion:no-preference){.nv-publish.is-hot h3{animation:nv-hot 1.6s var(--nv-ease)}}
+@keyframes nv-hot{0%,60%{color:var(--nv-violet);translate:6px 0}100%{translate:0 0}}
+
+/* ---------- 5.1 · link controls in the inspector ---------- */
+.link-f{margin-top:-4px;padding-left:12px;border-left:2px solid rgba(139,108,255,.35)}
+.link-f select,.link-f input{width:100%}.link-f input{margin-top:8px}
+.link-note{display:block;margin-top:6px;font-size:12px;line-height:1.5;color:var(--a-muted)}
+.link-note.bad{color:#d2452f}[data-ui=dark] .link-note.bad{color:#ff9d8a}
+
+/* A list cell without a partner takes the whole row, so its hint stays readable. */
+.le-cells>input:last-child:nth-child(even){grid-column:1/-1}
+
+/* ---------- 5.1 · recovered drafts ---------- */
+.nv-recent{display:flex;align-items:center;gap:16px;width:100%;margin-top:-56px;padding:16px 20px;border-radius:18px;border:1px solid var(--a-line);background:var(--a-surface);color:var(--a-ink);text-align:left;cursor:pointer;transition:border-color .2s,translate .2s}
+.nv-recent:hover{border-color:rgba(139,108,255,.55);translate:0 -2px}
+.nv-recent>svg{width:20px;height:20px;flex:none;color:var(--nv-violet)}
+.nv-recent span{flex:1}.nv-recent b{display:block;font-size:14.5px}.nv-recent small{font-size:12.5px;color:var(--a-muted)}
+.recent-drafts{margin-top:44px;padding-top:28px;border-top:1px solid var(--a-line)}
+.recent-drafts>header{margin-bottom:18px}.recent-drafts h2{margin:0 0 6px;font-size:20px}.recent-drafts header p{margin:0;color:var(--a-muted);font-size:13.5px}
+
+/* ---------- 5.1 · wizard ---------- */
+.nv-w-side h3 .nv-w-shuffle{margin-left:auto;align-self:center;height:28px;padding:0 11px;font-size:12px}
+.nv-live[data-w-preview] iframe{opacity:0;transition:opacity .35s ease}
+.nv-live[data-w-preview] iframe.is-on{opacity:1;z-index:1}
+@media(min-width:1021px){.nv-w-split{grid-template-rows:minmax(0,1fr);overflow:hidden}.nv-w-side{min-height:0}.nv-w-side>*{flex:none}.nv-w-side .nv-tpl-list{flex:0 1 auto;min-height:96px;overflow:auto;margin:0 -6px;padding:2px 6px}.nv-w-preview .nv-window{min-height:0}}
+
+/* Native scrollbars, selects and checkboxes follow the shell theme. */
+[data-ui=dark]{color-scheme:dark}[data-ui=light]{color-scheme:light}
+
+/* ---------- 5.1 · code workbench chrome in dark mode ---------- */
+.code-live-toolbar,.code-preview-status{background:#12111c;color:#b5b0cb;border-color:#24223a}
+.code-live-toolbar select{background:#1c1a2b;color:#e8e5f5;border:1px solid #34314d}
+.code-live-toolbar label{color:#b5b0cb}
+.code-preview-status[data-error=true]{color:#ffb4a4}
+
+@media(max-width:900px){.nv-code-top{flex-wrap:wrap}.nv-code-switch{order:3;margin:0;width:100%}.nv-code-switch button{flex:1}.code-dialog[data-pane=export]{height:auto}.code-dialog[data-pane=export]>#code-content{display:block;height:auto}.nv-export{grid-template-columns:minmax(0,1fr)}.nv-export-side{order:-1;border-left:0;overflow:visible;padding:18px 18px 22px}.nv-export-view{padding:16px 18px 20px}.nv-export-view .nv-live{flex:none;height:420px}}

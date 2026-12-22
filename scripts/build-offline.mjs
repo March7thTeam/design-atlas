@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const root=new URL('../dist/',import.meta.url);
-const order=['fx-runtime.js','fx-blocks.js','media-blocks.js','pattern-engine.js','engine.js','case-model.js','case-ui.js','workspace-model.js','studio-model.js','studio-ui.js','builder-ui.js','nova-ui.js','app.js'];
+const order=['fx-runtime.js','fx-blocks.js','media-blocks.js','pattern-engine.js','publish-model.js','engine.js','session-model.js','case-model.js','case-ui.js','workspace-model.js','studio-model.js','studio-ui.js','builder-ui.js','nova-ui.js','app.js'];
 const read=p=>readFile(new URL(p,root),'utf8');
 const [html,css,casesCSS,studioCSS,v3CSS,tokensCSS,atlasCSS,novaCSS,catalog,refs,cases]=await Promise.all(['index.html','app.css','cases.css','studio.css','v3.css','tokens.css','atlas.css','nova.css','data/catalog.json','data/local-references.json','data/site-cases.json'].map(read));
 const complete=new Set();let js='const __atlasModules=Object.create(null);\n';

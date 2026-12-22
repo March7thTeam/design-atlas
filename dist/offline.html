@@ -1385,7 +1385,15 @@ function normalizeTexts(raw){const out={};if(!raw||typeof raw!=='object'||Array.
 function applyTexts(html,texts){for(const [from,to] of Object.entries(texts||{})){const pattern=new RegExp('(>\\s*)'+escapeText(from).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s*<)','g');html=html.replace(pattern,(_,a,b)=>a+escapeText(to)+b)}return html}
 
 // Every visible block gets a readable anchor: #pricing, then #pricing-2 for the next one of its kind.
-function anchorMap(blocks){const seen={},out=new Map();for(const b of blocks||[]){if(b.hidden)continue;const n=seen[b.type]=(seen[b.type]||0)+1;out.set(b.uid,b.type+(n>1?'-'+n:''))}return out}
+// A block that already carries its own anchor keeps it wherever it moves, and a hidden one keeps it reserved.
+function normalizeAnchor(v){return typeof v==='string'&&/^[a-z][\w-]{0,59}$/i.test(v)&&v!=='top'?v:''}
+function anchorOwners(blocks){const owners=new Map();for(const b of blocks){const a=normalizeAnchor(b.anchor);if(a&&!owners.has(a))owners.set(a,b)}return owners}
+function freeAnchor(type,taken){let n=1,name=type;while(taken.has(name))name=type+'-'+ ++n;return name}
+function anchorMap(blocks){const list=blocks||[],taken=anchorOwners(list),out=new Map();for(const b of list){if(b.hidden)continue;const a=taken.get(b.anchor)===b?b.anchor:freeAnchor(b.type,taken);taken.set(a,b);out.set(b.uid,a)}return out}
+// Links someone picked by hand that lead to a section of this page.
+function pageLinks(b){const menu=b.type==='navbar'?String(b.props?.subtitle||'').split(','):b.type==='social-links'?String(b.props?.items||'').split('\n'):[];return [...Object.entries(b.links||{}).filter(([k])=>k!=='form').map(x=>x[1]),...menu.map(x=>(x.split('|')[1]||'').trim())].filter(v=>v[0]==='#'&&v!=='#top')}
+// Once a page has such a link, every block holds on to its current anchor. Moving, hiding or deleting blocks can then never point the link at a different one.
+function keepAnchors(blocks){if(!blocks.some(b=>pageLinks(b).length))return blocks;const shown=anchorMap(blocks),taken=anchorOwners(blocks);for(const [uid,a] of shown)taken.set(a,blocks.find(b=>b.uid===uid));for(const b of blocks){if(!b.hidden)b.anchor=shown.get(b.uid);else if(taken.get(b.anchor)!==b){b.anchor=freeAnchor(b.type,taken);taken.set(b.anchor,b)}}return blocks}
 
 const FRAME=['navbar','footer','footer-giant','marquee'];
 // Interfaces drawn for show: their buttons stay inert until someone sets a link.
@@ -1456,14 +1464,14 @@ const body=[...new FormData(form)].map(([k,v])=>k+'：'+v).join('\n');location.h
 if(!preview&&location.hash.length>1)addEventListener('load',()=>jump(location.hash,'auto'));
 })();`;
 
-return {isEmail,normalizeLink,normalizeLinks,isPlaceholder,normalizeTexts,applyTexts,anchorMap,menuLabels,fitNavigation,linkContext,applyLinks,linkFields,LINK_JS};
+return {isEmail,normalizeLink,normalizeLinks,isPlaceholder,normalizeTexts,applyTexts,normalizeAnchor,anchorMap,pageLinks,keepAnchors,menuLabels,fitNavigation,linkContext,applyLinks,linkFields,LINK_JS};
 })();
 __atlasModules["engine.js"]=(()=>{
 const {EXTRA_BLOCKS,renderExtra,EXTRA_CSS,EXTRA_JS}=__atlasModules["pattern-engine.js"];
 const {FX_BLOCKS,renderFx,FX_BLOCK_CSS,FX_BLOCK_JS}=__atlasModules["fx-blocks.js"];
 const {MEDIA_BLOCKS,renderMedia,MEDIA_BLOCK_CSS,MEDIA_BLOCK_JS}=__atlasModules["media-blocks.js"];
 const {FX_CSS,FX_JS,EDITOR_CSS,EDITOR_JS,normalizeBlockStyle,normalizeEffects,normalizeAssets,sectionFx,scopedCSS,freePath}=__atlasModules["fx-runtime.js"];
-const {fitNavigation,applyLinks,applyTexts,linkContext,normalizeLinks,normalizeTexts,LINK_JS}=__atlasModules["publish-model.js"];
+const {fitNavigation,applyLinks,applyTexts,linkContext,normalizeLinks,normalizeTexts,normalizeAnchor,keepAnchors,LINK_JS}=__atlasModules["publish-model.js"];
 // Original, dependency-free demonstrations. These are not third-party library implementations.
 const esc = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => globalThis.crypto?.randomUUID?.() || `b-${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
@@ -1596,7 +1604,9 @@ function renderBlock(b,ctx={}){const p=b.props;let html='';switch(b.type){
  }const fx=sectionFx(normalizeBlockStyle(b.style),ctx.theme||normalizeTheme(),ctx.effects||{},ctx.assets||{});return applyLinks(`<section class="block block-${esc(b.type)}" data-block-id="${esc(b.uid)}" id="s-${esc(b.uid)}"${fx.attrs}${fx.style}>${fx.pre}${applyTexts(html,b.texts)}</section>`,b,ctx.links);
 }
 function normalizeTheme(t={}){if(!t||typeof t!=='object'||Array.isArray(t))t={};const base=THEMES.find(x=>x.id===t.id)||THEMES[0];const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);const fonts=FONTS.map(f=>f[0]),n=(v,min,max,d)=>{const x=Number(v);return Number.isFinite(x)?Math.max(min,Math.min(max,Math.round(x))):d};return {...base,...Object.fromEntries(['accent','accent2','bg','surface','ink','muted'].filter(k=>hex(t[k])).map(k=>[k,t[k]])),accent2:hex(t.accent2)?t.accent2:base.accent2||base.accent,font:fonts.includes(t.font)?t.font:base.font,headingFont:t.headingFont==='same'||fonts.includes(t.headingFont)?t.headingFont:base.headingFont||'same',radius:Math.max(0,Math.min(40,Number(t.radius)||0)),space:Math.max(24,Math.min(120,Number(t.space)||64)),style:STYLES.some(x=>x[0]===t.style)?t.style:base.style,headingScale:n(t.headingScale,70,150,base.headingScale||100),weight:n(t.weight,300,800,base.weight||600)};}
-function validateProject(data){if(!data||data.version!==1||!Array.isArray(data.blocks)||data.blocks.length>100)throw Error('项目格式不正确：需要 version:1，且模块不超过 100 个。');const blocks=data.blocks.map(b=>{if(!b||typeof b!=='object')throw Error('模块格式不正确。');const def=BLOCKS.find(x=>x.id===b.type);if(!def||!b.props||typeof b.props!=='object')throw Error('包含未知模块或缺少模块属性。');const props={};for(const key of Object.keys(def.props)){props[key]=typeof b.props[key]==='string'?b.props[key].slice(0,4000):def.props[key];}const block={uid:uid(),type:def.id,props,hidden:!!b.hidden,style:normalizeBlockStyle(b.style)};if(typeof b.label==='string'&&b.label.trim())block.label=b.label.trim().slice(0,60);const links=normalizeLinks(b.links),texts=normalizeTexts(b.texts);if(Object.keys(links).length)block.links=links;if(Object.keys(texts).length)block.texts=texts;return block;});if(data.customCSS!=null&&typeof data.customCSS!=='string')throw Error('自定义 CSS 应为文本。');return {version:1,name:typeof data.name==='string'?data.name.slice(0,100):'我的作品',theme:normalizeTheme(data.theme),blocks,customCSS:(data.customCSS||'').slice(0,50000),effects:normalizeEffects(data.effects),assets:normalizeAssets(data.assets)};}
+// Colours, fonts and spacing can be changed after picking a palette, while its id stays: compare what is really on the page.
+const sameTheme=(a,b)=>JSON.stringify(normalizeTheme(a))===JSON.stringify(normalizeTheme(b));
+function validateProject(data){if(!data||data.version!==1||!Array.isArray(data.blocks)||data.blocks.length>100)throw Error('项目格式不正确：需要 version:1，且模块不超过 100 个。');const blocks=data.blocks.map(b=>{if(!b||typeof b!=='object')throw Error('模块格式不正确。');const def=BLOCKS.find(x=>x.id===b.type);if(!def||!b.props||typeof b.props!=='object')throw Error('包含未知模块或缺少模块属性。');const props={};for(const key of Object.keys(def.props)){props[key]=typeof b.props[key]==='string'?b.props[key].slice(0,4000):def.props[key];}const block={uid:uid(),type:def.id,props,hidden:!!b.hidden,style:normalizeBlockStyle(b.style)};if(typeof b.label==='string'&&b.label.trim())block.label=b.label.trim().slice(0,60);const links=normalizeLinks(b.links),texts=normalizeTexts(b.texts),anchor=normalizeAnchor(b.anchor);if(anchor)block.anchor=anchor;if(Object.keys(links).length)block.links=links;if(Object.keys(texts).length)block.texts=texts;return block;});if(data.customCSS!=null&&typeof data.customCSS!=='string')throw Error('自定义 CSS 应为文本。');return {version:1,name:typeof data.name==='string'?data.name.slice(0,100):'我的作品',theme:normalizeTheme(data.theme),blocks:keepAnchors(blocks),customCSS:(data.customCSS||'').slice(0,50000),effects:normalizeEffects(data.effects),assets:normalizeAssets(data.assets)};}
 const SHADOWS={brutal:'5px 5px 0 var(--ink)',flat:'none',outline:'none',glass:'0 22px 50px -26px color-mix(in srgb,var(--ink) 38%,transparent)',elevated:'0 30px 60px -30px color-mix(in srgb,var(--ink) 42%,transparent),0 2px 6px color-mix(in srgb,var(--ink) 6%,transparent)',soft:'0 12px 36px color-mix(in srgb,var(--ink) 5%,transparent)'};
 const STYLE_CSS={brutal:'.panel,.btn,.window,.fx-card{border:2px solid var(--ink)}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}',outline:'.panel,.window,.fx-card,.btn.secondary{border:1.5px solid color-mix(in srgb,var(--ink) 72%,transparent);box-shadow:none}',glass:'body{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 50%) fixed,radial-gradient(ellipse at 95% 60%,color-mix(in srgb,var(--accent-2) 14%,transparent),transparent 55%) fixed,var(--bg)}.panel,.window,.fx-card,.btn.secondary{background:color-mix(in srgb,var(--surface) 58%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,#fff 20%,var(--line))}',elevated:'.panel,.fx-card{border-color:transparent}'};
 function cssFor(project){const t=normalizeTheme(project.theme);const font=id=>(FONTS.find(f=>f[0]===id)||FONTS[0])[2];return `:root{color-scheme:${contrastInk(t.bg)==='#ffffff'?'dark':'light'};--accent:${t.accent};--accent-2:${t.accent2};--bg:${t.bg};--page-bg:${t.bg};--surface:${t.surface};--ink:${t.ink};--muted:${t.muted};--radius:${t.radius}px;--space:${t.space}px;--font:${font(t.font)};--font-heading:${t.headingFont==='same'?'var(--font)':font(t.headingFont)};--heading-weight:${t.weight};--hs:${t.headingScale/100};--line:color-mix(in srgb,var(--ink) 14%,transparent);--tint:color-mix(in srgb,var(--accent) 9%,var(--surface));--button-ink:${contrastInk(t.accent)};--shadow:${SHADOWS[t.style]||SHADOWS.soft};}
@@ -1646,7 +1656,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('.tabs-panel [role="
 document.addEventListener('input',e=>{if(e.target.matches('[data-command-search]')){const panel=e.target.closest('.command-panel'),q=e.target.value.toLowerCase();let n=0;panel.querySelectorAll('[data-command-item]').forEach(x=>{x.hidden=!x.textContent.toLowerCase().includes(q);if(!x.hidden)n++});panel.querySelector('[data-command-empty]').hidden=n>0}});
 })();`;
 
-return {esc,uid,THEMES,FONTS,STYLES,LIST_PROPS,BLOCKS,TEMPLATES,createBlock,blockDefaults,createProject,renderBlock,normalizeTheme,validateProject,cssFor,contrastInk,renderContext,generateParts,CSP,editorProps,mediaSlots,blockLabel,generateDocument,sandboxDocument,BASE_CSS,DEMO_JS};
+return {esc,uid,THEMES,FONTS,STYLES,LIST_PROPS,BLOCKS,TEMPLATES,createBlock,blockDefaults,createProject,renderBlock,normalizeTheme,sameTheme,validateProject,cssFor,contrastInk,renderContext,generateParts,CSP,editorProps,mediaSlots,blockLabel,generateDocument,sandboxDocument,BASE_CSS,DEMO_JS};
 })();
 __atlasModules["shell-ui.js"]=(()=>{
 const {THEMES,esc,generateParts,contrastInk,normalizeTheme,CSP}=__atlasModules["engine.js"];
@@ -1867,7 +1877,7 @@ return {CASE_PACK_KIND,CASE_LIMITS,LIBRARY_TYPES,CASE_TYPES,RECIPES,publicURL,va
 })();
 __atlasModules["session-model.js"]=(()=>{
 const {BLOCKS,TEMPLATES,createProject,validateProject,blockLabel}=__atlasModules["engine.js"];
-const {anchorMap,isPlaceholder}=__atlasModules["publish-model.js"];
+const {anchorMap,pageLinks,isPlaceholder}=__atlasModules["publish-model.js"];
 const {RECIPES}=__atlasModules["case-model.js"];
 // DOM-free helpers behind navigation, shortcut labels, draft recovery and the pre-publish check.
 const VIEWS=['home','cases','library','builder','themes','fx','favorites','projects'];
@@ -1900,8 +1910,7 @@ function publishCheck(project){const known=sampleTexts(),anchors=anchorMap(proje
   if(same)add('sample',same>=props.length?'还是示例文字':`还有 ${same} 处示例文字`);
   if(Object.values(b.props).some(isPlaceholder))add('contact','联系方式还是示例的');
   if(['contact','newsletter'].includes(b.type)&&!b.links?.form)add('form','表单还没填收件邮箱，访客的留言会丢失');
-  const broken=[...Object.entries(b.links||{}).filter(([k])=>k!=='form').map(x=>x[1]),...(b.type==='navbar'?String(b.props.subtitle).split(',').map(x=>(x.split('|')[1]||'').trim()):[])].some(v=>v[0]==='#'&&v!=='#top'&&!targets.has(v));
-  if(broken)add('link','有链接指向的模块已经不在页面里了');
+  if(pageLinks(b).some(v=>!targets.has(v)))add('link','有链接指向的模块已经不在页面里了');
   if(SHOWCASE_ONLY[b.type])add('demo',SHOWCASE_ONLY[b.type])}
  return issues}
 
@@ -2236,7 +2245,7 @@ function replaceProjectBlock(project,blockId,nextType){
   const block=createBlock(nextType,old.style);block.uid=old.uid;block.hidden=old.hidden;if(old.label)block.label=old.label;
   const isList=(type,key)=>!!LIST_PROPS[type]?.includes(key);
   for(const key of Object.keys(block.props)){if(!Object.hasOwn(old.props,key))continue;if(key==='items')block.props.items=convertItems(old.props.items,old.type,nextType,block.props.items);else if(!isList(old.type,key)&&!isList(nextType,key))block.props[key]=old.props[key]}
-  if(old.links)block.links={...old.links};
+  if(old.links)block.links={...old.links};if(old.anchor)block.anchor=old.anchor;
   next.blocks[index]=block;return next;
 }
 
@@ -2392,7 +2401,7 @@ function createBuilderUI(ctx){
  function linkHTML(b,k){if(!['button','secondary','form'].includes(k)||!linkFields(renderBlock({...b,links:null},{...renderContext(P()),links:null}),b.type).includes(k))return '';const v=b.links?.[k]||'';
   if(k==='form')return f('收件邮箱',`<input type="email" maxlength="200" data-b-set="link.form" value="${esc(v)}" placeholder="you@example.com" autocomplete="email"><small class="link-note" data-link-note="form">${v?'访客提交后，会打开自己的邮件 App 把内容发给你。':'填上邮箱，发布后才能收到访客的留言。'}</small>`);
   const list=targets(),auto=linkContext(P().blocks)[k](b),autoName=list.find(x=>x[0]===auto)?.[1],own=v&&v[0]!=='#'||ui.linkOpen===b.uid+k,gone=v[0]==='#'&&v!=='#top'&&!list.some(x=>x[0]===v);
-  return `<div class="f link-f"><div class="f-label"><span>点击后去哪</span></div><select data-b-link="${k}" aria-label="${k==='button'?'按钮':'次要按钮'}点击后去哪"><option value="" ${!v&&!own?'selected':''}>自动${autoName?`：跳到「${esc(autoName)}」`:'：暂不跳转'}</option><optgroup label="跳到本页的模块"><option value="#top" ${v==='#top'?'selected':''}>页面顶部</option>${list.map(([a,n])=>`<option value="${esc(a)}" ${v===a&&!own?'selected':''}>${esc(n)}</option>`).join('')}${gone?`<option value="${esc(v)}" selected>（模块已删除，请重选）</option>`:''}</optgroup><option value="@own" ${own?'selected':''}>打开网址 / 发邮件 / 打电话…</option></select>${own?`<input type="text" maxlength="500" spellcheck="false" data-b-set="link.${k}" value="${esc(v[0]==='#'?'':v.replace(/^(mailto|tel):/,''))}" placeholder="mysite.com、我的邮箱或电话" aria-label="链接地址"><small class="link-note" data-link-note="${k}">${v?'已设置，发布后生效。':'填好后，访客点按钮就会打开它。'}</small>`:''}</div>`}
+  return `<div class="f link-f"><div class="f-label"><span>点击后去哪</span></div><select data-b-link="${k}" aria-label="${k==='button'?'按钮':'次要按钮'}点击后去哪"><option value="" ${!v&&!own?'selected':''}>自动${autoName?`：跳到「${esc(autoName)}」`:'：暂不跳转'}</option><optgroup label="跳到本页的模块"><option value="#top" ${v==='#top'?'selected':''}>页面顶部</option>${list.map(([a,n])=>`<option value="${esc(a)}" ${v===a&&!own?'selected':''}>${esc(n)}</option>`).join('')}${gone?`<option value="${esc(v)}" selected>（模块已删除或隐藏）</option>`:''}</optgroup><option value="@own" ${own?'selected':''}>打开网址 / 发邮件 / 打电话…</option></select>${own?`<input type="text" maxlength="500" spellcheck="false" data-b-set="link.${k}" value="${esc(v[0]==='#'?'':v.replace(/^(mailto|tel):/,''))}" placeholder="mysite.com、我的邮箱或电话" aria-label="链接地址"><small class="link-note" data-link-note="${k}">${v?'已设置，发布后生效。':'填好后，访客点按钮就会打开它。'}</small>`:''}</div>`}
  const menuFitHTML=b=>{const next=menuLabels(P().blocks).join(',');return next&&next!==b.props.subtitle?`<button type="button" class="btn quiet" data-b-act="menu-fit" title="${esc(next.replaceAll(',',' · '))}">${icon('wand')}按页面内容生成菜单</button>`:''};
  function setLink(b,k,raw,live){const text=String(raw).trim(),v=k==='form'?(isEmail(text)?text:''):normalizeLink(text),note=$(`[data-link-note="${k}"]`);if(note){note.textContent=!text?(k==='form'?'填上邮箱，发布后才能收到访客的留言。':'填好后，访客点按钮就会打开它。'):v?(k==='form'?'访客提交后，会打开自己的邮件 App 把内容发给你。':'已设置，发布后生效。'):(k==='form'?'这个邮箱好像不完整。':'看起来还不是完整的网址、邮箱或电话。');note.classList.toggle('bad',!!text&&!v)}
   if((b.links?.[k]||'')===v)return;ctx.mutate(()=>{const next={...(b.links||{})};if(v)next[k]=v;else delete next[k];if(Object.keys(next).length)b.links=next;else delete b.links},{render:false,coalesce:live?'link'+b.uid+k:''})}
@@ -2490,7 +2499,7 @@ function createBuilderUI(ctx){
  function act(a){if(a==='menu-fit'){const b=sel();if(b?.type!=='navbar')return;ctx.mutate(()=>{b.props.subtitle=menuLabels(P().blocks).join(',')});renderRight();ctx.toast('菜单已换成页面里的模块，点了就能跳到。');return}
  const p=P(),i=p.blocks.findIndex(b=>b.uid===ctx.selected()),b=p.blocks[i];if(!b&&!['apply-css'].includes(a))return;
   if(a==='up'||a==='down'){const j=a==='up'?i-1:i+1;if(j<0||j>=p.blocks.length)return;ctx.mutate(()=>{[p.blocks[i],p.blocks[j]]=[p.blocks[j],p.blocks[i]]});reveal(b.uid)}
-  else if(a==='duplicate'){if(p.blocks.length>=100){ctx.toast('一个项目最多支持 100 个模块。',true);return}const c=structuredClone(b);c.uid=uid();ctx.mutate(()=>{p.blocks.splice(i+1,0,c);ctx.select(c.uid)});reveal(c.uid)}
+  else if(a==='duplicate'){if(p.blocks.length>=100){ctx.toast('一个项目最多支持 100 个模块。',true);return}const c=structuredClone(b);c.uid=uid();delete c.anchor;ctx.mutate(()=>{p.blocks.splice(i+1,0,c);ctx.select(c.uid)});reveal(c.uid)}
   else if(a==='hide')ctx.mutate(()=>{b.hidden=!b.hidden});
   else if(a==='remove'){const name=blockLabel(b);ctx.mutate(()=>{p.blocks.splice(i,1);ctx.select(p.blocks[Math.min(i,p.blocks.length-1)]?.uid||'')});ctx.toast(`已删除「${name}」，可以撤销。`)}
   else if(a==='replay')post({type:'replay',uid:b.uid});
@@ -2558,7 +2567,7 @@ function createBuilderUI(ctx){
   if(k==='Delete'||k==='Backspace'){act('remove');return true}if(mod&&lk==='d'){act('duplicate');return true}
   if(alt&&k==='ArrowUp'){act('up');return true}if(alt&&k==='ArrowDown'){act('down');return true}
   if(mod&&lk==='c'){ui.blockClip=structuredClone(sel());ctx.toast('模块已复制，Ctrl+V 粘贴到选中模块下方。');return true}
-  if(mod&&lk==='v'&&ui.blockClip){const p=P();if(p.blocks.length>=100)return true;const c=structuredClone(ui.blockClip);c.uid=uid();const i=p.blocks.findIndex(b=>b.uid===ctx.selected());ctx.mutate(()=>{p.blocks.splice(i+1,0,c);ctx.select(c.uid)});reveal(c.uid);return true}
+  if(mod&&lk==='v'&&ui.blockClip){const p=P();if(p.blocks.length>=100)return true;const c=structuredClone(ui.blockClip);c.uid=uid();delete c.anchor;const i=p.blocks.findIndex(b=>b.uid===ctx.selected());ctx.mutate(()=>{p.blocks.splice(i+1,0,c);ctx.select(c.uid)});reveal(c.uid);return true}
   if(k==='Escape'){return false}return false}
  function setMode(m){ui.mode=m;el.dataset.mode=m;$('[data-b-mode]').setAttribute('aria-pressed',m==='preview');if(m==='preview'){ui.left='layers';renderDrawer();setSheet('')}status();syncCanvas(true)}
 
@@ -2772,8 +2781,8 @@ const {createStudioUI}=__atlasModules["studio-ui.js"];
 const {replaceProjectBlock}=__atlasModules["studio-model.js"];
 const {createCaseUI}=__atlasModules["case-ui.js"];
 const {recipePlan}=__atlasModules["case-model.js"];
-const {BLOCKS,THEMES,TEMPLATES,esc,uid,createBlock,createProject,normalizeTheme,validateProject,generateDocument,generateParts,sandboxDocument,contrastInk,CSP,blockDefaults}=__atlasModules["engine.js"];
-const {fitNavigation}=__atlasModules["publish-model.js"];
+const {BLOCKS,THEMES,TEMPLATES,esc,uid,createBlock,createProject,normalizeTheme,sameTheme,validateProject,generateDocument,generateParts,sandboxDocument,contrastInk,CSP,blockDefaults}=__atlasModules["engine.js"];
+const {fitNavigation,keepAnchors}=__atlasModules["publish-model.js"];
 const {FX_OPTIONS,EFFECT_DEFAULTS}=__atlasModules["fx-runtime.js"];
 const {createBuilderUI,renderFxLab}=__atlasModules["builder-ui.js"];
 const {createHomeUI}=__atlasModules["home-ui.js"];
@@ -2813,7 +2822,7 @@ function snapshot(){for(const [id,a] of Object.entries(project.assets||{}))asset
 function restore(text){const p=JSON.parse(text);p.assets=Object.fromEntries((Array.isArray(p.assets)?p.assets:[]).map(id=>[id,assetVault.get(id)]).filter(x=>x[1]));return p}
 function remember(mark=''){const now=Date.now();if(mark&&mark===historyMark&&now-historyAt<1500){historyAt=now;redoStack=[];return}historyMark=mark;historyAt=now;dropUndoOffer();undoStack.push(snapshot());if(undoStack.length>80)undoStack.shift();redoStack=[];}
 function syncShell(){paintShell(project.theme);const chip=$('.draft-chip');chip.hidden=!hasDraft();$('#draft-name').textContent=project.name}
-function mutate(fn,{render=true,coalesce=''}={}){remember(coalesce);fn();save();syncShell();justChanged=true;setTimeout(()=>{justChanged=false},0);if(view.name==='builder')builderUI.refresh(render?'all':'canvas')}
+function mutate(fn,{render=true,coalesce=''}={}){remember(coalesce);fn();keepAnchors(project.blocks);save();syncShell();justChanged=true;setTimeout(()=>{justChanged=false},0);if(view.name==='builder')builderUI.refresh(render?'all':'canvas')}
 // ---------- draft recovery: any action that swaps the whole page keeps the edited one ----------
 function recent(){try{return readRecent(localStorage.getItem(RECENT))}catch{return []}}
 function draftEdited(){try{return hasDraft()&&localStorage.getItem(ORIGIN)!==signature(project)}catch{return hasDraft()}}
@@ -2879,8 +2888,8 @@ function useTemplate(id){const t=TEMPLATES.find(t=>t.id===id);if(!t)return;const
 function addDetail(){const {item,project:p}=detailState;closeDialog(details);if(item.kind==='template'){home.pickTemplate(item.id,p.theme.id);return}if(project.blocks.length>=100){toast('一个项目最多支持 100 个模块。',true);return}mutate(()=>{const b=structuredClone(p.blocks[0]),i=project.blocks.findIndex(x=>x.uid===selected);b.uid=uid();project.blocks.splice(i<0?project.blocks.length:i+1,0,b);selected=b.uid});toast(`「${item.name}」已加进「${project.name}」，用的是你页面的配色。`,false,goEdit())}
 function renderBuilder(){navigation();ensureSelection();builderUI.render();home.afterBuilder();}
 function applyFx(group,value){if(group==='page'){const [k,v]=value.split(':');builderUI.applyEffects({[k]:v??true});toast('页面特效已开启，在「整个页面」里可以调整。');return}const key={enter:'enter',hover:'hover',text:'text',pattern:'pattern',loop:'loop'}[group];if(!key)return;const name=builderUI.selectedName();if(!builderUI.applyStyle({[key]:value})){toast('先在编辑台选中一个模块。',true);return}toast(`已应用到「${name}」。`,false,goEdit());}
-function applyTheme(id,random=false){const t=THEMES.find(x=>x.id===id);if(!t||project.theme.id===id&&!random)return;mutate(()=>{project.theme={...t}});$$('[data-apply-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.applyTheme===id));toast(random?`随机换成「${t.name}」。`:`已换成「${t.name}」。`,false,goEdit())}
-function renderThemes(){main.innerHTML=`${shelf('配色','这是你的页面换上每套配色的样子。点一下就换。')}<div class="cards">${THEMES.map(t=>`<article class="card"><button type="button" class="card-art" data-apply-theme="${t.id}" aria-pressed="${project.theme.id===t.id}" aria-label="换成${esc(t.name)}">${plate('theme:'+t.id)}</button><div class="card-text"><h3>${esc(t.name)}</h3></div><div class="card-acts"><span class="paints" aria-hidden="true">${[t.bg,t.surface,t.accent,t.accent2,t.ink].map(c=>`<i style="background:${c}"></i>`).join('')}</span><button type="button" class="btn quiet" data-copy-theme="${t.id}">复制 CSS</button></div></article>`).join('')}</div>${moreHTML('themes')}`}
+function applyTheme(id,random=false){const t=THEMES.find(x=>x.id===id);if(!t||!random&&sameTheme(project.theme,t))return;const back=!random&&project.theme.id===id;mutate(()=>{project.theme={...t}});$$('[data-apply-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.applyTheme===id));toast(random?`随机换成「${t.name}」。`:back?`已恢复「${t.name}」原来的样子。`:`已换成「${t.name}」。`,false,goEdit())}
+function renderThemes(){main.innerHTML=`${shelf('配色','这是你的页面换上每套配色的样子。点一下就换。')}<div class="cards">${THEMES.map(t=>`<article class="card"><button type="button" class="card-art" data-apply-theme="${t.id}" aria-pressed="${sameTheme(project.theme,t)}" aria-label="换成${esc(t.name)}">${plate('theme:'+t.id)}</button><div class="card-text"><h3>${esc(t.name)}</h3></div><div class="card-acts"><span class="paints" aria-hidden="true">${[t.bg,t.surface,t.accent,t.accent2,t.ink].map(c=>`<i style="background:${c}"></i>`).join('')}</span><button type="button" class="btn quiet" data-copy-theme="${t.id}">复制 CSS</button></div></article>`).join('')}</div>${moreHTML('themes')}`}
 function themeCSS(t){const root=generateParts({version:1,name:'主题',theme:t,blocks:[],customCSS:''}).css.split('\n')[0];return '/* Design Atlas original theme · MIT */\n'+root.replace('{','{\n  ').replaceAll(';',';\n  ').replace('}','\n}');}
 async function copy(text,label='已复制到剪贴板'){try{await navigator.clipboard.writeText(text);toast(label);return true}catch{const area=document.createElement('textarea');area.value=text;area.style.cssText='position:fixed;opacity:0;inset:0 auto auto 0;';const host=codeDialog.open?$('#code-content'):infoDialog.open?$('#info-content'):document.body;host.append(area);area.select();let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();if(ok){toast(label);return true}toast('剪贴板权限不可用，请在源码框中全选复制，或下载文件。',true);return false}}
 function download(text,name,type='text/plain;charset=utf-8'){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('下载已开始：'+name);}

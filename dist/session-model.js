@@ -1,5 +1,5 @@
 import {BLOCKS,TEMPLATES,createProject,validateProject,blockLabel} from './engine.js';
-import {anchorMap,isPlaceholder} from './publish-model.js';
+import {anchorMap,pageLinks,isPlaceholder} from './publish-model.js';
 import {RECIPES} from './case-model.js';
 
 // DOM-free helpers behind navigation, shortcut labels, draft recovery and the pre-publish check.
@@ -33,7 +33,6 @@ export function publishCheck(project){const known=sampleTexts(),anchors=anchorMa
   if(same)add('sample',same>=props.length?'还是示例文字':`还有 ${same} 处示例文字`);
   if(Object.values(b.props).some(isPlaceholder))add('contact','联系方式还是示例的');
   if(['contact','newsletter'].includes(b.type)&&!b.links?.form)add('form','表单还没填收件邮箱，访客的留言会丢失');
-  const broken=[...Object.entries(b.links||{}).filter(([k])=>k!=='form').map(x=>x[1]),...(b.type==='navbar'?String(b.props.subtitle).split(',').map(x=>(x.split('|')[1]||'').trim()):[])].some(v=>v[0]==='#'&&v!=='#top'&&!targets.has(v));
-  if(broken)add('link','有链接指向的模块已经不在页面里了');
+  if(pageLinks(b).some(v=>!targets.has(v)))add('link','有链接指向的模块已经不在页面里了');
   if(SHOWCASE_ONLY[b.type])add('demo',SHOWCASE_ONLY[b.type])}
  return issues}

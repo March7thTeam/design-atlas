@@ -23,7 +23,15 @@ export function normalizeTexts(raw){const out={};if(!raw||typeof raw!=='object'|
 export function applyTexts(html,texts){for(const [from,to] of Object.entries(texts||{})){const pattern=new RegExp('(>\\s*)'+escapeText(from).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s*<)','g');html=html.replace(pattern,(_,a,b)=>a+escapeText(to)+b)}return html}
 
 // Every visible block gets a readable anchor: #pricing, then #pricing-2 for the next one of its kind.
-export function anchorMap(blocks){const seen={},out=new Map();for(const b of blocks||[]){if(b.hidden)continue;const n=seen[b.type]=(seen[b.type]||0)+1;out.set(b.uid,b.type+(n>1?'-'+n:''))}return out}
+// A block that already carries its own anchor keeps it wherever it moves, and a hidden one keeps it reserved.
+export function normalizeAnchor(v){return typeof v==='string'&&/^[a-z][\w-]{0,59}$/i.test(v)&&v!=='top'?v:''}
+function anchorOwners(blocks){const owners=new Map();for(const b of blocks){const a=normalizeAnchor(b.anchor);if(a&&!owners.has(a))owners.set(a,b)}return owners}
+function freeAnchor(type,taken){let n=1,name=type;while(taken.has(name))name=type+'-'+ ++n;return name}
+export function anchorMap(blocks){const list=blocks||[],taken=anchorOwners(list),out=new Map();for(const b of list){if(b.hidden)continue;const a=taken.get(b.anchor)===b?b.anchor:freeAnchor(b.type,taken);taken.set(a,b);out.set(b.uid,a)}return out}
+// Links someone picked by hand that lead to a section of this page.
+export function pageLinks(b){const menu=b.type==='navbar'?String(b.props?.subtitle||'').split(','):b.type==='social-links'?String(b.props?.items||'').split('\n'):[];return [...Object.entries(b.links||{}).filter(([k])=>k!=='form').map(x=>x[1]),...menu.map(x=>(x.split('|')[1]||'').trim())].filter(v=>v[0]==='#'&&v!=='#top')}
+// Once a page has such a link, every block holds on to its current anchor. Moving, hiding or deleting blocks can then never point the link at a different one.
+export function keepAnchors(blocks){if(!blocks.some(b=>pageLinks(b).length))return blocks;const shown=anchorMap(blocks),taken=anchorOwners(blocks);for(const [uid,a] of shown)taken.set(a,blocks.find(b=>b.uid===uid));for(const b of blocks){if(!b.hidden)b.anchor=shown.get(b.uid);else if(taken.get(b.anchor)!==b){b.anchor=freeAnchor(b.type,taken);taken.set(b.anchor,b)}}return blocks}
 
 const FRAME=['navbar','footer','footer-giant','marquee'];
 // Interfaces drawn for show: their buttons stay inert until someone sets a link.

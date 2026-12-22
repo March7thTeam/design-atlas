@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Script} from 'node:vm';
-import {BLOCKS,THEMES,TEMPLATES,FONTS,STYLES,DEMO_JS,createBlock,createProject,validateProject,generateDocument,generateParts,normalizeTheme,editorProps,mediaSlots} from '../dist/engine.js';
+import {BLOCKS,THEMES,TEMPLATES,FONTS,STYLES,DEMO_JS,sameTheme,createBlock,createProject,validateProject,generateDocument,generateParts,normalizeTheme,editorProps,mediaSlots} from '../dist/engine.js';
 import {MEDIA_BLOCKS} from '../dist/media-blocks.js';
 import {FX_BLOCKS} from '../dist/fx-blocks.js';
 import {FX_OPTIONS,STYLE_DEFAULTS,ASSET_LIMITS,normalizeBlockStyle,normalizeEffects,normalizeAssets,normalizeElementStyle,normalizeFree,normalizeFreeM,sectionFx,EDITOR_JS,EDITOR_CSS} from '../dist/fx-runtime.js';
@@ -137,6 +137,20 @@ const recipePages=RECIPES.map(r=>{const plan=recipePlan(createProject(),r,'repla
 for(const p of [...TEMPLATES.map(t=>createProject(t.id)),...recipePages]){const html=generateParts(p).html,anchors=new Set([...html.matchAll(/data-anchor="([^"]+)"/g)].map(m=>m[1])),used=[...html.matchAll(/<a[^>]* href="#([^"]+)"[^>]*(?:data-f|data-nav-link)/g)].map(m=>m[1]).filter(x=>x!=='top');check(used.every(x=>anchors.has(x)),'every link lands on a section: '+p.name);
  const nav=p.blocks.find(b=>b.type==='navbar');if(nav){const menu=[...html.slice(html.indexOf('nav-links'),html.indexOf('</nav>')).matchAll(/href="([^"]+)" data-nav-link/g)].map(m=>m[1]);check(menu.length>0&&menu.every(x=>x!=='#top')&&new Set(menu).size===menu.length,'menu entries lead to different sections: '+p.name)}}
 const dup=createProject('saas');dup.blocks.push(createBlock('pricing'));dup.blocks[0].hidden=true;check([...pub.anchorMap(dup.blocks).values()].join().endsWith('footer,pricing-2')&&!pub.anchorMap(dup.blocks).has(dup.blocks[0].uid),'anchors are readable, unique and skip hidden blocks');
+// A link picked by hand stays with its block through moving, hiding, deleting, swapping layouts and saving.
+const twin=()=>{const p=createProject();p.blocks=['navbar','hero-split','pricing','pricing'].map(t=>createBlock(t));p.blocks[2].props.title='甲方案';p.blocks[3].props.title='乙方案';p.blocks[0].props.subtitle='价格|#pricing';p.blocks[1].links={button:'#pricing-2'};pub.keepAnchors(p.blocks);return p};
+const leads=(p,label)=>{const html=generateParts(p).html,part=html.split('<section ').find(s=>s.includes(label==='button'?'block-hero-split"':'block-navbar"')),href=(label==='button'?/href="#([^"]+)"[^>]*data-f="button"/:/href="#([^"]+)"[^>]*data-nav-link[^>]*>价格/).exec(part)?.[1],to=html.split('<section ').find(s=>s.includes(`data-anchor="${href}"`));return to?/甲方案|乙方案/.exec(to)?.[0]||'别的模块':'无'};
+const both=p=>leads(p,'button')+leads(p,'menu'),again=p=>validateProject(JSON.parse(JSON.stringify(p)));
+const t1=twin();check(both(t1)==='乙方案甲方案','picked links start at the chosen blocks');
+t1.blocks=[t1.blocks[0],t1.blocks[1],t1.blocks[3],t1.blocks[2]];pub.keepAnchors(t1.blocks);check(both(t1)==='乙方案甲方案'&&both(again(t1))==='乙方案甲方案','links follow their block when it moves and after saving');
+const t2=twin();t2.blocks[2].hidden=true;pub.keepAnchors(t2.blocks);check(both(t2)==='乙方案无'&&ses.publishCheck(t2).some(x=>x.kind==='link'&&x.uid===t2.blocks[0].uid),'hiding a target leaves the other link alone and is reported');
+const t2b=again(t2);t2b.blocks[2].hidden=false;check(both(t2b)==='乙方案甲方案','showing the block again restores its link');
+const t3=twin();t3.blocks.splice(2,1);pub.keepAnchors(t3.blocks);check(both(t3)==='乙方案无','deleting a target never hands its link to a neighbour');
+const t4=twin(),t4b=replaceProjectBlock(t4,t4.blocks[3].uid,'comparison');check(t4b.blocks[3].type==='comparison'&&t4b.blocks[3].anchor==='pricing-2','a swapped layout keeps its anchor');
+const t5=twin();t5.blocks.splice(2,0,createBlock('pricing'));pub.keepAnchors(t5.blocks);check(both(t5)==='乙方案甲方案'&&new Set(t5.blocks.map(b=>b.anchor)).size===t5.blocks.length,'a new block takes a free anchor');
+check(again({...t5,blocks:t5.blocks.map((b,i)=>({...b,anchor:i===2?'"><img>':i===3?'top':b.anchor}))}).blocks.every(b=>/^[\w-]+$/.test(b.anchor)&&b.anchor!=='top')&&again(createProject('saas')).blocks.every(b=>!('anchor' in b)),'anchors are validated, and stored only on pages that need them');
+// Picking the same palette again brings back its own colours.
+check(sameTheme({...THEMES[3]},THEMES[3])&&!sameTheme({...THEMES[3],accent:'#123456'},THEMES[3])&&!sameTheme({...THEMES[3],space:THEMES[3].space+8},THEMES[3])&&THEMES.every(t=>sameTheme(normalizeTheme(t),t)),'a customised palette differs from its preset');
 // Runtime: the form hands the message to the visitor's mail app once published, and only explains itself in a preview.
 function linkRuntime(protocol){const on={},toastEl={textContent:'',classList:{add(){},remove(){}}},location={protocol,hash:'',href:''};new Script(pub.LINK_JS).runInNewContext({location,setTimeout:()=>0,clearTimeout(){},encodeURIComponent,decodeURIComponent,FormData:class{*[Symbol.iterator](){yield ['姓名','访客'];yield ['想法','a&b']}},addEventListener(){},scrollTo(){},matchMedia:()=>({matches:true}),document:{title:'我的站',querySelector:()=>toastEl,querySelectorAll:()=>[],addEventListener:(t,f)=>(on[t]??=[]).push(f)}});const form={dataset:{mail:'me@a.cn'},matches:()=>true,querySelector:()=>null};let stopped=0;on.submit.forEach(f=>f({target:form,preventDefault(){stopped++}}));return {location,toast:toastEl.textContent,stopped}}
 const live=linkRuntime('https:'),inside=linkRuntime('about:');

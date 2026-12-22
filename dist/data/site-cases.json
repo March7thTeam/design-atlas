@@ -1,1589 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-22",
+  "updatedAt": "2026-12-22",
   "cases": [
-    {
-      "id": "site-antfu",
-      "name": "Anthony Fu",
-      "url": "https://antfu.me/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "首页以开源作者身份为起点，把创建、参与和维护的项目分组呈现，再接入文章、演讲、摄影与赞助入口。适合研究怎样让技术贡献成为个人介绍的主体，同时为不同兴趣的访客提供清楚的去向。",
-      "tags": [
-        "开源作者",
-        "项目索引",
-        "技术写作",
-        "双语入口"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "按创建和维护关系分组项目，解释自己的贡献",
-        "给每个项目补一句用途，降低术语阅读门槛",
-        "将赞助入口放在成果之后，先建立支持理由"
-      ],
-      "caution": "适合已有持续贡献的开发者；项目少时不宜堆出大量空分类。",
-      "recipe": "developer-home",
-      "theme": "precision",
-      "evidence": {
-        "level": "browser-sampled",
-        "checkedAt": "2026-10-22",
-        "url": "https://antfu.me/",
-        "title": "Anthony Fu",
-        "notes": "已读取原站内容，并补充根代理的真实浏览器桌面与窄屏抽样。下列观察仅覆盖列出的页面与动作；配方、主题仍是工作台的原创适配建议，不是原站复制或色值测量。",
-        "observations": [
-          "桌面首页把创建、参与、维护的项目作为分组链接；页面以文字为主体，导航连接写作与其他兴趣。",
-          "点击 Blog 后的 390px 文章目录按年份分段，标题、日期和阅读时长构成轻量索引；顶部导航收为图标。",
-          "抽样：首页桌面、Blog 导航跳转与 390px 文章目录；没有测试每个外链。"
-        ]
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-brittany-chiang",
-      "name": "Brittany Chiang",
-      "url": "https://brittanychiang.com/",
-      "type": "作品集",
-      "category": "开发者主页",
-      "summary": "内容依次覆盖个人介绍、带年份的工作经历、项目和写作，经历条目同时给出职责说明与技术关键词。它把可访问性专长落在具体工作上，为求职作品集提供了可追溯的职业叙事组织参考。",
-      "tags": [
-        "前端工程",
-        "职业履历",
-        "无障碍",
-        "项目说明"
-      ],
-      "patterns": [
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "深色"
-      ],
-      "takeaways": [
-        "经历条目同时写时间、职位和做成的事情",
-        "把技术标签绑定到对应经历，避免孤立技能墙",
-        "为项目保留用途与访问入口，方便招聘方继续核实"
-      ],
-      "caution": "适合履历较完整的工程师；岗位与成果必须换成自己的真实材料。",
-      "recipe": "portfolio-index",
-      "theme": "ocean",
-      "evidence": {
-        "level": "browser-sampled",
-        "checkedAt": "2026-10-22",
-        "url": "https://brittanychiang.com/",
-        "title": "Brittany Chiang",
-        "notes": "已读取原站内容，并补充根代理的真实浏览器桌面与窄屏抽样。下列观察仅覆盖列出的页面与动作；配方、主题仍是工作台的原创适配建议，不是原站复制或色值测量。",
-        "observations": [
-          "桌面首页以左侧身份与章节导航、右侧经历和项目构成分栏；深色底上用大小与明暗分出层级。",
-          "390px 窄屏改为先介绍、社交链接，再进入 About 正文；桌面章节导航收起。",
-          "抽样：桌面首页与 390px 首页；未核验完整项目页与所有动态效果。"
-        ]
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-lee-robinson",
-      "name": "Lee Robinson",
-      "url": "https://leerob.com/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "页面围绕简短履历、主题笔记和文章索引展开，简介提供默认与长版入口，主题覆盖开发者体验、文档和个人软件。适合参考怎样在有限页面中同时满足快速认识作者与深入阅读两种需求。",
-      "tags": [
-        "简历介绍",
-        "主题笔记",
-        "技术传播"
-      ],
-      "patterns": [
-        "目录导航",
-        "渐进披露"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "先写一段可独立理解的短简介，再提供扩展",
-        "把长期研究主题做成索引，区别于按日更新文章",
-        "文章旁标注时间，帮助读者判断内容所处背景"
-      ],
-      "caution": "适合写作与工程并重的人；短简介切换仅确认入口，未实测其行为。",
-      "recipe": "minimal-profile",
-      "theme": "swiss",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://leerob.com/",
-        "title": "Lee Robinson",
-        "notes": "已读取首页简介长短版按钮、笔记与文章目录。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-josh-comeau",
-      "name": "Josh W. Comeau",
-      "url": "https://www.joshwcomeau.com/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "首页以技术教程为核心，文章同时提供题目、解释性摘要和继续阅读入口，并设置主题分类与热门内容列表。它展示了教育型个人站怎样把新文章发现、基础知识查找和长期内容复用放在一起。",
-      "tags": [
-        "技术教育",
-        "教程索引",
-        "主题分类",
-        "内容运营"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "鲜明色彩",
-        "温暖"
-      ],
-      "takeaways": [
-        "文章摘要先说读者会解决什么问题",
-        "为新内容和常青教程分别设置入口",
-        "把分类控制在稳定学科层级，方便持续扩充"
-      ],
-      "caution": "适合持续产出教程的作者；课程与演示内部交互未在本次读取中验证。",
-      "recipe": "digital-garden",
-      "theme": "lavender",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://www.joshwcomeau.com/",
-        "title": "Josh W. Comeau",
-        "notes": "已读取首页教程摘要、分类和热门文章列表。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-emil-kowalski",
-      "name": "Emil Kowalski",
-      "url": "https://emilkowal.ski/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "简短介绍之后直接排列组件、课程和文章，每个项目用一句话交代用途，末尾保留邮件订阅。内容把界面工程实践与写作连接起来，适合研究个人作品如何形成由小工具到系统课程的清晰梯度。",
-      "tags": [
-        "设计工程",
-        "组件项目",
-        "课程入口",
-        "邮件订阅"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简"
-      ],
-      "takeaways": [
-        "组件卡片写清解决的问题和目标使用者",
-        "将制作过程文章链接回具体组件",
-        "订阅框旁交代内容频率，减少不确定感"
-      ],
-      "caution": "适合有组件或课程积累的作者；本次未操作组件演示与订阅流程。",
-      "recipe": "developer-home",
-      "theme": "precision",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://emilkowal.ski/",
-        "title": "Emil Kowalski",
-        "notes": "已读取首页项目短说明、写作列表和订阅表单。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-rauno-freiberg",
-      "name": "Rauno Freiberg",
-      "url": "https://rauno.me/",
-      "type": "作品集",
-      "category": "设计师作品集",
-      "summary": "首页用一句身份说明与少量高价值入口呈现交互设计方向，项目、实践、软件设计史和观察笔记被分开引导，另保留历年站点链接。适合研究如何以精简目录表达持续演进的设计实践。",
-      "tags": [
-        "交互设计",
-        "实践索引",
-        "年度归档"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "实验性"
-      ],
-      "takeaways": [
-        "用一句话说明设计领域，再给出三到五个入口",
-        "把实验和正式项目分开，方便不同访客选择",
-        "为历史版本留存入口，记录个人方法的演进"
-      ],
-      "caution": "适合已有外部作品支持的设计师；首页文字有限，动态效果仍待视觉检查。",
-      "recipe": "minimal-profile",
-      "theme": "swiss",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://rauno.me/",
-        "title": "Rauno Freiberg",
-        "notes": "已读取首页身份说明、实践项目入口及旧版链接。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-maggie-appleton",
-      "name": "Maggie Appleton",
-      "url": "https://maggieappleton.com/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "首页明确区分长文、尚在生长的笔记、设计模式和书单，并解释各类内容的成熟程度与用途。编程、设计和人类学因此形成互相连接的知识入口，适合参考数字花园怎样向读者说明阅读方式。",
-      "tags": [
-        "数字花园",
-        "视觉文章",
-        "知识分层",
-        "阅读清单"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "渐进披露"
-      ],
-      "styles": [
-        "编辑感",
-        "温暖"
-      ],
-      "takeaways": [
-        "给笔记和成稿设置不同的内容说明",
-        "为每种知识类型写一句阅读预期",
-        "把书单和模式库接入主题网络，增加横向发现"
-      ],
-      "caution": "适合长期积累型站点；插画外观与文章内部交互未在本次文本读取中确认。",
-      "recipe": "digital-garden",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://maggieappleton.com/",
-        "title": "Maggie Appleton",
-        "notes": "已读取首页花园说明、长文、笔记、模式与书单。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-hakim-el-hattab",
-      "name": "Hakim El Hattab",
-      "url": "https://hakim.se/",
-      "type": "作品集",
-      "category": "创意作品集",
-      "summary": "首页先介绍作者与演示产品，再汇集实用应用、界面库、动画实验和小游戏，项目旁写出具体用途，并提供扩展说明入口。适合研究创意工程师如何在同一索引中容纳商业成果和个人探索。",
-      "tags": [
-        "创意编码",
-        "界面实验",
-        "工具作品",
-        "项目集合"
-      ],
-      "patterns": [
-        "目录导航",
-        "渐进披露",
-        "交互实验"
-      ],
-      "styles": [
-        "鲜明色彩",
-        "实验性"
-      ],
-      "takeaways": [
-        "每件实验用一句话说明访客可以做什么",
-        "给商业产品与趣味实验加类型标签",
-        "将较长背景放入可展开区域，保留快速浏览节奏"
-      ],
-      "caution": "适合跨工具与实验的创作者；只读取说明和入口，未实际运行实验。",
-      "recipe": "portfolio-index",
-      "theme": "brutal",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://hakim.se/",
-        "title": "Hakim El Hattab",
-        "notes": "已读取首页自介、应用与实验项目说明、扩展按钮。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-bruno-simon",
-      "name": "Bruno Simon",
-      "url": "https://bruno-simon.com/",
-      "type": "作品集",
-      "category": "创意作品集",
-      "summary": "读取结果包含交互与脱困按钮、访客留言规则，以及对三维技术、课程和开发日志的幕后介绍。它提供了把作品集包装为探索体验的思路，同时也显露出需要辅助操作说明和服务状态提示的边界。",
-      "tags": [
-        "三维体验",
-        "创意工程",
-        "幕后说明",
-        "操作引导"
-      ],
-      "patterns": [
-        "产品演示",
-        "交互实验",
-        "渐进披露"
-      ],
-      "styles": [
-        "实验性",
-        "几何"
-      ],
-      "takeaways": [
-        "探索式首页始终提供恢复位置或退出入口",
-        "把技术幕后与开发日志做成独立说明",
-        "留言等联网模块应明确规则与离线状态"
-      ],
-      "caution": "只核实页面说明；未体验三维驾驶、帧率和移动操作，留言服务显示离线。",
-      "recipe": "portfolio-index",
-      "theme": "neon",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://bruno-simon.com/",
-        "title": "Bruno's",
-        "notes": "已读取首页操作按钮、留言规则和幕后技术说明。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-swyx",
-      "name": "Swyx",
-      "url": "https://swyx.io/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "站点以公开学习笔记为线索，首页连接研究问题、正在构建的项目、个人兴趣和近期写作，并提供带快捷键提示的搜索入口。适合参考如何把技术观察、长期主题和个人发展整理成一套可探索的目录。",
-      "tags": [
-        "公开学习",
-        "主题笔记",
-        "站内检索",
-        "项目动态"
-      ],
-      "patterns": [
-        "目录导航",
-        "命令搜索",
-        "编辑排版"
-      ],
-      "styles": [
-        "编辑感",
-        "温暖"
-      ],
-      "takeaways": [
-        "首页先列正在思考的问题，再展示文章",
-        "搜索入口标注快捷键并保留普通点击方式",
-        "用内容类型标签区分随笔、笔记与播客"
-      ],
-      "caution": "适合内容量较大的个人站；本次只确认搜索提示与入口，未执行搜索。",
-      "recipe": "digital-garden",
-      "theme": "editorial",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://swyx.io/",
-        "title": "swyx's site",
-        "notes": "已读取首页搜索提示、研究主题、项目与写作列表。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-steph-ango",
-      "name": "Steph Ango",
-      "url": "https://stephango.com/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "页面用最新短文、主题词和按年月排列的写作索引形成主要结构，并把关于与近况作为少量辅助导航。读者既能沿时间浏览，也能按长期主题进入，适合参考简洁但有持续积累感的个人知识站。",
-      "tags": [
-        "常青笔记",
-        "主题索引",
-        "时间归档"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "把最近更新单独提到长列表之前",
-        "给长期主题建立可重复使用的标签",
-        "在文章条目保留年月，降低归档浏览的认知成本"
-      ],
-      "caution": "适合以文字为核心的作者；大量主题词在窄屏中的布局仍需抽样验证。",
-      "recipe": "digital-garden",
-      "theme": "editorial",
-      "evidence": {
-        "level": "browser-sampled",
-        "checkedAt": "2026-10-22",
-        "url": "https://stephango.com/",
-        "title": "Steph Ango",
-        "notes": "已读取原站内容，并补充根代理的真实浏览器桌面与窄屏抽样。下列观察仅覆盖列出的页面与动作；配方、主题仍是工作台的原创适配建议，不是原站复制或色值测量。",
-        "observations": [
-          "桌面首页用暖浅色背景、窄阅读列组织 Latest、Topics 和 Writing，主题标签保持为文字链接。",
-          "点击 Now 后进入按标题分段的近况页；390px 下保留单列正文和清晰的小标题，导航减少。",
-          "抽样：首页桌面、Now 页面跳转与 390px 近况正文；未核验主题切换或全部文章。"
-        ]
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-paco-coursey",
-      "name": "Paco Coursey",
-      "url": "https://paco.me/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "个人介绍后按正在构建、项目、写作、近况和联系分段，项目包括命令菜单、文本编辑器与主题工具，并各有短说明。它把设计工程能力落在具体工具上，也为访客提供了了解作者当前重心的入口。",
-      "tags": [
-        "设计工程",
-        "小型工具",
-        "近况更新"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简"
-      ],
-      "takeaways": [
-        "项目名称下用一行解释实际用途",
-        "把正在做的事情与历史成果分开",
-        "设置轻量近况栏目，避免整个首页随状态频繁重写"
-      ],
-      "caution": "适合偏工具开发的个人主页；项目链接存在不等于其运行状态已验收。",
-      "recipe": "developer-home",
-      "theme": "precision",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://paco.me/",
-        "title": "Paco Coursey",
-        "notes": "已读取首页构建中、项目、写作、近况和联系分段。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-delba",
-      "name": "Delba",
-      "url": "https://delba.dev/",
-      "type": "作品集",
-      "category": "开发者主页",
-      "summary": "页面直接表达职业方向，把正式工作与个人项目分开，逐项说明在文档、学习平台和视频内容中承担的职责。它展示了以贡献范围而非技术堆栈组织作品集的方法，让协作型成果也能清楚说明个人价值。",
-      "tags": [
-        "开发者教育",
-        "技术写作",
-        "职业作品",
-        "职责说明"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "社交证明"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "每条成果明确写出自己负责的部分",
-        "区分团队工作与个人实验以免归属混淆",
-        "将求职方向与联系入口放在成果索引前后呼应"
-      ],
-      "caution": "适合教育、文档与内容工程岗位；不应把团队整体成绩全部归为个人。",
-      "recipe": "portfolio-index",
-      "theme": "swiss",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://delba.dev/",
-        "title": "Portfolio",
-        "notes": "已读取首页求职意向、工作成果、个人项目与介绍。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-brian-lovin",
-      "name": "Brian Lovin",
-      "url": "https://brianlovin.com/",
-      "type": "个人网站",
-      "category": "设计师作品集",
-      "summary": "首页在简短设计师介绍后提供写作和项目索引，项目覆盖应用拆解、工具清单、问答、每日所得与网站收藏。不同内容以明确用途串在一起，适合参考如何把设计观察、策展与个人产品放进同一主页。",
-      "tags": [
-        "产品设计",
-        "应用拆解",
-        "工具策展",
-        "个人项目"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简"
-      ],
-      "takeaways": [
-        "为收藏、拆解和作品设置不同入口名称",
-        "每个小项目附一句用途说明",
-        "优先展示近期写作，让静态介绍保持更新感"
-      ],
-      "caution": "适合持续策展的设计师；外链项目与收藏质量需要另外维护和验收。",
-      "recipe": "portfolio-index",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://brianlovin.com/",
-        "title": "Brian Lovin",
-        "notes": "已读取首页设计师介绍、近期文章和项目用途列表。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-sara-soueidan",
-      "name": "Sara Soueidan",
-      "url": "https://www.sarasoueidan.com/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "首页围绕独立界面开发者与教育者身份展开，将博客、演讲、课程和订阅设置为主要入口，近期文章附日期与摘要。页面同时说明正在重构，适合参考专业定位如何与持续输出共同建立可信度。",
-      "tags": [
-        "无障碍教育",
-        "界面开发",
-        "专业写作"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "社交证明"
-      ],
-      "styles": [
-        "编辑感",
-        "温暖"
-      ],
-      "takeaways": [
-        "首页说清服务对象和擅长解决的问题",
-        "文章摘要补充阅读价值而非重复标题",
-        "站点改版期间给出明确状态说明与稳定入口"
-      ],
-      "caution": "官网注明正在重构；本次仅研究内容组织，不以其当前外观作为稳定样板。",
-      "recipe": "developer-home",
-      "theme": "editorial",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://www.sarasoueidan.com/",
-        "title": "Home",
-        "notes": "已读取首页重构提示、身份说明、课程与文章摘要。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-innei",
-      "name": "Innei",
-      "url": "https://innei.in/en",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "当前读取的首页介绍产品型工程师身份，以近期文章和短记呈现界面、工作流与个人开发实践，并保留留言入口。它把个人技术定位与持续创作并置，适合参考如何组织既有技术内容又有生活片段的主页。",
-      "tags": [
-        "独立开发",
-        "近期写作",
-        "生活短记",
-        "产品实践"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "温暖"
-      ],
-      "takeaways": [
-        "用一句定位概括个人当前的工作重心",
-        "让文章和短记带类型标记，避免混淆阅读预期",
-        "统计信息只在取得有效数据时显示"
-      ],
-      "caution": "读取被导向英文页，计数出现零值占位；未确认中文首页与留言动态。",
-      "recipe": "developer-home",
-      "theme": "lavender",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://innei.in/en",
-        "title": "Innei",
-        "notes": "已读取地区跳转后的英文首页、自介与近期写作。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-diygod",
-      "name": "DIYgod",
-      "url": "https://diygod.cc/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "首页提供中英文入口，以分类、标签、文章摘要和日期组织编程、创作与生活记录，另通过作者介绍形成鲜明个人定位。适合参考中文个人站怎样让日记、项目与技术分享并存，同时维持清楚的浏览路径。",
-      "tags": [
-        "中文博客",
-        "个人创作",
-        "生活记录",
-        "分类归档"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "鲜明色彩",
-        "温暖"
-      ],
-      "takeaways": [
-        "把技术、创作和日记放入可理解的栏目",
-        "摘要保留具体事件或问题，帮助读者选择",
-        "为双语访问者提供明确语言入口"
-      ],
-      "caution": "个性化表达适合个人品牌；模板化移植前应重写介绍并检查分类是否有实际内容。",
-      "recipe": "digital-garden",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://diygod.cc/",
-        "title": "DIYgod",
-        "notes": "已读取跳转后中文首页、分类标签、文章摘要及日期。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-randy-lu",
-      "name": "Randy Lu",
-      "url": "https://lutaonan.com/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "首页把产品工程师与写作者身份放在一起，先提供个人产品和工作经历，再展示自我介绍与带日期的文章索引。技术、阅读和生活主题共享同一入口，适合参考独立开发者如何连接职业经历与正在经营的产品。",
-      "tags": [
-        "中文写作",
-        "独立产品",
-        "职业经历"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "把正在经营的产品放在作者定位附近",
-        "工作经历只列关键节点并连接详细介绍",
-        "文章标题旁统一日期格式，保持长列表整齐可扫读"
-      ],
-      "caution": "适合产品与写作并重的主页；不要用过去雇主替代当前项目的实际说明。",
-      "recipe": "developer-home",
-      "theme": "precision",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://lutaonan.com/",
-        "title": "Randy's Blog",
-        "notes": "已读取首页产品链接、工作经历、自介和文章日期。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-yihui-xie",
-      "name": "谢益辉 Yihui Xie",
-      "url": "https://yihui.org/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "入口页用中英文关于和日志导航承载学术背景、软件项目与社区经历，主要内容围绕作者做过什么及为何关注这些事情。适合参考轻量个人主页怎样在少量段落内交代专业可信度，并把深入阅读交给后续栏目。",
-      "tags": [
-        "双语主页",
-        "开源软件",
-        "学术履历",
-        "社区建设"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简"
-      ],
-      "takeaways": [
-        "把语言入口与内容类型配对，减少跳转猜测",
-        "按贡献介绍软件项目而非堆砌工具名称",
-        "用简短生活细节补足专业介绍中的个人感"
-      ],
-      "caution": "适合有明确代表成果的作者；极简入口需有可持续维护的后续内容承接。",
-      "recipe": "minimal-profile",
-      "theme": "swiss",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://yihui.org/",
-        "title": "Yihui Xie | 谢益辉",
-        "notes": "已读取首页双语导航、履历、软件项目和社区说明。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-liruifengv",
-      "name": "liruifengv",
-      "url": "https://liruifengv.com/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "首页先说明开发者与开源参与者身份，再按关注方向、精选文章和近期项目展开，并保留标签、友链与关于入口。它适合参考中文开发者主页如何兼顾专业定位、内容积累与个人社区关系的日常维护。",
-      "tags": [
-        "中文开发者",
-        "开源参与",
-        "精选文章",
-        "项目动态"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "功能网格"
-      ],
-      "styles": [
-        "极简"
-      ],
-      "takeaways": [
-        "用少量关注方向解释自己的工作范围",
-        "精选文章与最新项目分开，避免时间排序掩盖代表作",
-        "把友链作为辅助入口，主路径留给成果和内容"
-      ],
-      "caution": "适合已有文章与项目的作者；主题切换仅确认文本提示，未操作视觉状态。",
-      "recipe": "developer-home",
-      "theme": "ocean",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://liruifengv.com/",
-        "title": "liruifengv",
-        "notes": "已读取首页导航、开发方向、精选文章与最近项目。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-pjchender",
-      "name": "PJCHENder I/O",
-      "url": "https://pjchender.dev/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "站点采用知识文档式目录，按语言、框架、系统设计与工程主题分类，并明确说明内容主要是个人学习笔记和回顾材料。适合参考中文数字花园怎样解释笔记边界、引导查证，并让大量知识拥有稳定的查找入口。",
-      "tags": [
-        "繁体中文",
-        "学习笔记",
-        "技术目录",
-        "来源意识"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "渐进披露"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "按知识领域组织目录，避免所有笔记挤在时间流",
-        "首页说明笔记面向自用回顾的阅读边界",
-        "在内容模板中固定参考链接和版本背景位置"
-      ],
-      "caution": "适合高密度笔记库；未验证全量目录可用性，不应把个人笔记当权威文档。",
-      "recipe": "digital-garden",
-      "theme": "precision",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://pjchender.dev/",
-        "title": "README | PJCHENder I/O",
-        "notes": "已读取首页技术目录、网站说明和引用查证提醒。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-andy-bell",
-      "name": "Andy Bell",
-      "url": "https://bell.bz/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "首页以改善网页体验的设计开发者身份串联工作室、教育项目、写作和音乐收藏，导航集中在少数明确栏目。适合参考有多重职业身份的创作者怎样用一条价值主线连接业务与兴趣，而不让主页变成杂乱链接集。",
-      "tags": [
-        "前端设计",
-        "教育项目",
-        "个人收藏"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "编辑感",
-        "温暖"
-      ],
-      "takeaways": [
-        "用统一价值主张连接不同职业身份",
-        "把商业服务与个人收藏各自命名",
-        "在自介段落中放上下文链接，减少孤立按钮数量"
-      ],
-      "caution": "适合跨教育与服务的个人品牌；外部业务页应独立核实，不能由自介代替验收。",
-      "recipe": "developer-home",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://bell.bz/",
-        "title": "Andy Bell",
-        "notes": "已读取跳转后首页身份、工作室教育链接与导航。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-dave-rupert",
-      "name": "Dave Rupert",
-      "url": "https://daverupert.com/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "首页突出近期文章，条目结合日期、标签与必要的短说明，另提供活跃项目、完整归档、书架和个人设置入口。它把持续更新与长期收藏分开，适合参考技术作者如何让多年的内容仍保持可发现性。",
-      "tags": [
-        "技术博客",
-        "时间归档",
-        "项目目录",
-        "个人书架"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "近期文章保留日期和主题标签以辅助扫读",
-        "把活跃项目单列，避免埋进旧文章",
-        "为归档和书架提供稳定入口以承接长期内容"
-      ],
-      "caution": "适合长期写作的技术作者；不能把标签数量等同于内容质量或更新频率。",
-      "recipe": "digital-garden",
-      "theme": "editorial",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://daverupert.com/",
-        "title": "The Homepage of Dave Rupert - daverupert.com",
-        "notes": "已读取首页近期文章、日期标签、项目与辅助目录。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-jhey-tompkins",
-      "name": "Jhey Tompkins",
-      "url": "https://www.jhey.dev/",
-      "type": "作品集",
-      "category": "创意作品集",
-      "summary": "首页先说明设计与工程方向，再提供原型、实验和近期作品索引，同时穿插联系与个人状态信息。它适合参考创意开发者怎样让小型界面实验成为能力证明，并以较轻的导航引导访客进入完整项目列表。",
-      "tags": [
-        "创意编码",
-        "界面原型",
-        "实验索引"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "交互实验"
-      ],
-      "styles": [
-        "实验性",
-        "鲜明色彩"
-      ],
-      "takeaways": [
-        "用近期实验清单快速展示自己的探索方向",
-        "作品名称补充可理解的交互目标",
-        "把个人状态模块当辅助内容并提供加载失败回退"
-      ],
-      "caution": "适合实验数量充足的作者；状态文字部分为占位，未实测作品动效与交互。",
-      "recipe": "portfolio-index",
-      "theme": "neon",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://www.jhey.dev/",
-        "title": "Jhey Tompkins",
-        "notes": "已读取首页身份、原型入口、近期实验和状态文字。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-adam-silver",
-      "name": "Adam Silver",
-      "url": "https://adamsilver.io/",
-      "type": "个人网站",
-      "category": "设计师作品集",
-      "summary": "首页将清晰的设计价值主张、邮件订阅、读者评价与个人经历连接起来，再介绍可提供的帮助。内容围绕表单体验与可访问性形成专业定位，适合参考独立顾问如何通过教育内容建立有证据的服务入口。",
-      "tags": [
-        "表单设计",
-        "设计顾问",
-        "邮件内容",
-        "读者评价"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "社交证明"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "价值主张明确说明能替谁解决什么问题",
-        "订阅旁写出主题、频率和预计阅读成本",
-        "把评价放在对应服务附近并说明评价者身份"
-      ],
-      "caution": "适合咨询和教育型个人品牌；评价必须获得授权，未验证订阅提交流程。",
-      "recipe": "editorial-story",
-      "theme": "editorial",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://adamsilver.io/",
-        "title": "I can help you design products that are ridiculously simple and accessible to use – Adam Silver – designer, London, UK",
-        "notes": "已读取首页订阅说明、读者评价、履历和服务分段。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-bmpi",
-      "name": "BMPI",
-      "url": "https://www.bmpi.dev/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "首页以长期写作实验室定位作者，按学习、技术和投资设置内容入口，并连接正在构建的产品、演讲与社区。适合参考跨领域独立开发者如何用明确的研究主线组织内容，同时让产品链接具有必要的上下文。",
-      "tags": [
-        "中文写作",
-        "跨域研究",
-        "独立开发",
-        "主题导航"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简"
-      ],
-      "takeaways": [
-        "把跨领域兴趣压缩成少量稳定栏目",
-        "产品入口旁交代服务目的而非只放名称",
-        "阅读统计缺失时隐藏数值，保留可靠的写作信息"
-      ],
-      "caution": "适合有明确长期主题的作者；本条仅作网页结构参考，不评价投资内容或产品效果。",
-      "recipe": "developer-home",
-      "theme": "precision",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://www.bmpi.dev/",
-        "title": "BMPI",
-        "notes": "已读取首页中文定位、栏目、产品与演讲社区入口。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-draveness",
-      "name": "面向信仰编程",
-      "url": "https://draven.co/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "首页提供专题书籍和系列文章入口，再按年份组织技术文章，标题旁保留发布日期，内容涵盖语言、系统与基础设施。适合参考大型中文技术博客怎样以系列和时间双重路径承载长期积累，降低旧文被埋没的问题。",
-      "tags": [
-        "中文技术",
-        "系列文章",
-        "年度归档"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "把系统性系列放在时间流之前便于初学者进入",
-        "年度分组中保留完整日期以判断技术背景",
-        "让文章标题直接说明讨论对象或设计问题"
-      ],
-      "caution": "适合技术档案较多的站点；旧文较多时需额外标注版本适用性。",
-      "recipe": "digital-garden",
-      "theme": "precision",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://draven.co/",
-        "title": "面向信仰编程",
-        "notes": "已读取跳转后系列导航、年度分组与文章日期。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-ruan-yifeng",
-      "name": "阮一峰",
-      "url": "https://www.ruanyifeng.com/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "入口页以中英文姓名和少量链接连接博客、两本文集与联系方式，没有在首页展开文章流。它适合参考已有多种内容资产的作者如何设置简明门户，让首次访客先选择阅读方向，再进入对应的长期内容区域。",
-      "tags": [
-        "中文门户",
-        "写作文集",
-        "个人入口"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "复古"
-      ],
-      "takeaways": [
-        "门户只保留最能代表作者的几类资产",
-        "链接文案写明是博客还是成体系的文集",
-        "联系入口与阅读入口保持清晰层次"
-      ],
-      "caution": "适合已有独立内容区域的作者；仅核实门户页，不把博客内部结构算作已读取。",
-      "recipe": "minimal-profile",
-      "theme": "swiss",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://www.ruanyifeng.com/",
-        "title": "阮一峰的个人网站 - Ruan YiFeng's Personal Website",
-        "notes": "已读取首页姓名、博客文集与联系链接。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-tobias-ahlin",
-      "name": "Tobias Ahlin",
-      "url": "https://tobiasahlin.com/",
-      "type": "个人网站",
-      "category": "创意作品集",
-      "summary": "首页结合个人设计定位、文章摘要、教程与项目入口，同时保留搜索框，内容横跨排版、界面细节和开发技巧。适合参考设计与工程交叉的作者如何让教学文章和小型工具共同表达专业方向，并支持按需查找。",
-      "tags": [
-        "设计开发",
-        "排版教程",
-        "项目工具",
-        "站内检索"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "功能网格"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "把工具项目与文章分区以适应不同访问意图",
-        "文章摘要直接交代使用场景和收益",
-        "内容增长后补搜索入口，同时保留清楚分类"
-      ],
-      "caution": "适合兼做教程与工具的创作者；搜索框仅确认存在，未验证检索结果质量。",
-      "recipe": "portfolio-index",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://tobiasahlin.com/",
-        "title": "Tobias Ahlin",
-        "notes": "已读取首页定位、文章摘要、搜索框与项目分段。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-geekplux",
-      "name": "GeekPlux",
-      "url": "https://geekplux.com/",
-      "type": "个人网站",
-      "category": "数字花园",
-      "summary": "首页用简短的工程师介绍连接中英文混合写作，设置最新文章、近期归档、常见主题和外部活动入口，并呈现搜索快捷键提示。适合参考个人技术站如何同时照顾主题探索、近况了解与跨平台内容发现。",
-      "tags": [
-        "中文随笔",
-        "软件工程",
-        "主题索引",
-        "站内搜索"
-      ],
-      "patterns": [
-        "目录导航",
-        "命令搜索",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "将置顶文章与近期列表分开说明不同作用",
-        "给常用主题展示可浏览的文章入口",
-        "跨平台链接附用途说明，避免只有平台图标"
-      ],
-      "caution": "适合跨平台长期写作者；部分统计为占位，搜索快捷键未在本次实测。",
-      "recipe": "digital-garden",
-      "theme": "editorial",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://geekplux.com/",
-        "title": "GeekPlux",
-        "notes": "已读取首页中英文定位、文章、主题、搜索与外链说明。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-idealclover",
-      "name": "idealclover",
-      "url": "https://idealclover.top/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "首页结合产品经理与独立开发者介绍，把博客、个人项目和逛展记录分段呈现，文章提供技术、生活、随想与测评等类型入口。适合参考中文个人站如何以多种创作维度展示作者，而不让职业介绍压过日常内容。",
-      "tags": [
-        "中文个人站",
-        "独立项目",
-        "生活创作",
-        "内容分类"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "功能网格"
-      ],
-      "styles": [
-        "鲜明色彩",
-        "温暖"
-      ],
-      "takeaways": [
-        "把职业身份与站点内容方向同时交代",
-        "个人项目和生活记录使用不同分段标题",
-        "文章分类围绕读者目的设置，减少难理解的自创术语"
-      ],
-      "caution": "适合技术与生活并行的作者；社交数量属页面自述，不能作为独立验证的影响力指标。",
-      "recipe": "developer-home",
-      "theme": "lavender",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://idealclover.top/",
-        "title": "idealclover",
-        "notes": "已读取首页作者卡、博客分类、个人项目与逛展分段。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-aaron-cheng",
-      "name": "Aaron Cheng",
-      "url": "https://www.chengfolio.com/",
-      "type": "作品集",
-      "category": "设计师作品集",
-      "summary": "首页以个人介绍和履历说明产品设计经历，将策略、复杂系统、跨团队协作与个人项目分别描述，并保留作品和博客入口。适合参考资深设计师如何将抽象能力落实到职责、背景和可进一步查阅的项目上。",
-      "tags": [
-        "产品设计",
-        "职业履历",
-        "系统设计",
-        "个人实验"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简",
-        "编辑感"
-      ],
-      "takeaways": [
-        "按能力维度整理经历中的代表贡献",
-        "每个成果交代项目背景和个人职责范围",
-        "将自发实验单列，补足正式履历之外的动手能力"
-      ],
-      "caution": "适合资深设计师的职业展示；本次未读取受保护项目或内部工作材料。",
-      "recipe": "portfolio-index",
-      "theme": "precision",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://www.chengfolio.com/",
-        "title": "Aaron Cheng - User Interface Designer",
-        "notes": "已读取首页关于、工作经历、职责分组与个人项目描述。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-benji-taylor",
-      "name": "Benji Taylor",
-      "url": "https://benji.org/",
-      "type": "个人网站",
-      "category": "设计师作品集",
-      "summary": "首页以更新时间和简短个人介绍展开，将当前工作、过往经历、开源工具和写作串联起来，并提供联系渠道。它适合参考设计师怎样在少量段落中形成有时间背景的职业叙事，同时为技术实践保留直接入口。",
-      "tags": [
-        "设计履历",
-        "开源工具",
-        "更新日期"
-      ],
-      "patterns": [
-        "目录导航",
-        "时间线",
-        "编辑排版"
-      ],
-      "styles": [
-        "极简"
-      ],
-      "takeaways": [
-        "在简介旁标注更新时间，方便访客判断近况",
-        "按先后关系连接职业经历，减少孤立公司名单",
-        "用工具入口补充设计实践证据并保留联系渠道"
-      ],
-      "caution": "适合已有代表经历的人；职位与公司信息属官网自述，未作雇佣关系核验。",
-      "recipe": "minimal-profile",
-      "theme": "swiss",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://benji.org/",
-        "title": "Benji Taylor",
-        "notes": "已读取首页更新日期、职业介绍、开源工具和写作列表。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-rasmus-andersson",
-      "name": "Rasmus Andersson",
-      "url": "https://rsms.me/",
-      "type": "作品集",
-      "category": "创意作品集",
-      "summary": "首页围绕项目、工作、摄影和想法建立导航，项目覆盖生成艺术、语言工具、虚拟计算机与界面实验，并以短句解释用途。适合参考跨设计与工程的创作者如何用统一的作品说明方式容纳跨度较大的探索。",
-      "tags": [
-        "跨域作品",
-        "生成艺术",
-        "工程实验",
-        "摄影入口"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "作品网格",
-        "交互实验"
-      ],
-      "styles": [
-        "极简",
-        "几何"
-      ],
-      "takeaways": [
-        "跨领域作品统一使用名称与用途两层信息",
-        "首页选代表项目，再链接完整档案",
-        "把摄影与技术工作分别归档，保留共同作者身份"
-      ],
-      "caution": "适合项目储备丰富的创作者；本次仅读取索引，未运行编程或图形实验。",
-      "recipe": "portfolio-index",
-      "theme": "brutal",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://rsms.me/",
-        "title": "rsms",
-        "notes": "已读取首页项目说明、工作摄影导航与想法列表。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-viking",
-      "name": "Viking",
-      "url": "https://vikingz.me/",
-      "type": "个人网站",
-      "category": "开发者主页",
-      "summary": "中文首页直接说明全栈开发与自由职业身份，连接个人产品、精选文章和作品区，文章摘要涵盖收入复盘与开发方法。适合参考独立开发者怎样让产品实践、经验分享和个人故事互相支持，形成连贯的主页内容。",
-      "tags": [
-        "中文开发者",
-        "自由职业",
-        "产品复盘",
-        "精选文章"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "社交证明"
-      ],
-      "styles": [
-        "极简",
-        "温暖"
-      ],
-      "takeaways": [
-        "自介中的产品名称链接到实际产品入口",
-        "把代表性复盘选为精选内容并写清背景",
-        "作品与教学文章互相链接，说明方法如何落地"
-      ],
-      "caution": "适合有持续产品实践的人；收入数据属于作者自述，本条不将其作为盈利验证。",
-      "recipe": "developer-home",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://vikingz.me/",
-        "title": "Viking",
-        "notes": "已读取首页自介、产品链接、精选文章摘要与作品分段。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-nicky-case",
-      "name": "Nicky Case",
-      "url": "https://ncase.me/",
-      "type": "作品集",
-      "category": "创意作品集",
-      "summary": "首页把创作按可玩、可读和可观看三类组织，项目说明围绕互动故事、可探索解释和知识工具展开，同时提供低频订阅与订阅源入口。适合参考创作者如何用访客要做的动作组织作品，而非用技术门类分类。",
-      "tags": [
-        "互动叙事",
-        "可探索解释",
-        "创意教学"
-      ],
-      "patterns": [
-        "目录导航",
-        "编辑排版",
-        "交互实验"
-      ],
-      "styles": [
-        "鲜明色彩",
-        "温暖",
-        "实验性"
-      ],
-      "takeaways": [
-        "按玩、读、看等动作命名作品分组",
-        "每个项目用一句话描述参与体验",
-        "为关注更新提供邮件与订阅源两种轻量路径"
-      ],
-      "caution": "适合多媒介创作者；互动作品仅核实官方说明，未逐个体验游戏流程。",
-      "recipe": "portfolio-index",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://ncase.me/",
-        "title": "It's Nicky Case!",
-        "notes": "已读取首页可玩可读可看分组、项目说明与订阅入口。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-lynn-fisher",
-      "name": "Lynn Fisher",
-      "url": "https://lynnandtonic.com/",
-      "type": "作品集",
-      "category": "创意作品集",
-      "summary": "首页以设计师身份和少量导航建立入口，作品页汇集影视趣味、机场代码、单元素绘图和信息整理等独立项目。适合参考如何为跨度很大的个人创作保留一致索引，同时通过年度版本和历史档案延续站点个性。",
-      "tags": [
-        "趣味项目",
-        "创意索引",
-        "版本归档"
-      ],
-      "patterns": [
-        "目录导航",
-        "作品网格",
-        "编辑排版"
-      ],
-      "styles": [
-        "实验性",
-        "鲜明色彩"
-      ],
-      "takeaways": [
-        "首页只交代身份并突出作品入口",
-        "给每个独立项目保留可直接访问的链接",
-        "历史版本独立归档，避免新首页承担所有旧内容"
-      ],
-      "caution": "已读首页和作品索引；未验证响应式彩蛋、主题模式及各外部项目运行情况。",
-      "recipe": "portfolio-index",
-      "theme": "lavender",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://lynnandtonic.com/",
-        "title": "Lynn Fisher",
-        "notes": "已读取首页导航、版本标记及作品页项目列表。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
-    {
-      "id": "site-jessica-hische",
-      "name": "Jessica Hische",
-      "url": "https://jessicahische.is/",
-      "type": "作品集",
-      "category": "设计师作品集",
-      "summary": "官网把字体与插画、标志品牌、书籍和字库分成作品方向，同时将委托、咨询、工作坊和课程独立归入合作与资源入口。适合参考视觉创作者如何把作品欣赏、商业合作和学习内容整理为互不抢占的访问路径。",
-      "tags": [
-        "字体设计",
-        "插画作品",
-        "委托合作",
-        "学习资源"
-      ],
-      "patterns": [
-        "目录导航",
-        "作品网格",
-        "渐进披露"
-      ],
-      "styles": [
-        "鲜明色彩",
-        "编辑感"
-      ],
-      "takeaways": [
-        "作品按委托类型分组以对应客户需求",
-        "把合作方式与作品分类分开命名",
-        "课程资源放在独立区域，给学习者清楚入口"
-      ],
-      "caution": "适合有多类商业作品的创作者；图像构图、品牌授权和购买流程未在本次验证。",
-      "recipe": "portfolio-index",
-      "theme": "atelier",
-      "evidence": {
-        "level": "content-reviewed",
-        "checkedAt": "2026-10-22",
-        "url": "https://jessicahische.is/",
-        "title": "Jessica Hische Inc.",
-        "notes": "已读取首页作品分类、合作服务、资源导航与分类标题。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
-      },
-      "rights": {
-        "type": "reference-only",
-        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
-      }
-    },
     {
       "id": "site-linear",
       "name": "Linear",
@@ -3382,6 +1800,2949 @@
         "url": "https://www.further.group/",
         "title": "Further – Formerly DesignStudio | Creative, Branding & Design Agency",
         "notes": "已读取原站更名提示及新官网项目、领域与地区联系内容。只复核文本与内容结构，未操作交互或确认响应式、配色和动态外观。布局与风格标签为基于内容的适配归纳，待视觉抽样；recipe、theme 是工作台原创建议，不代表来源 token 或源码。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-london-museum",
+      "name": "伦敦博物馆",
+      "url": "https://www.londonmuseum.org.uk/",
+      "type": "文化机构",
+      "category": "城市博物馆",
+      "summary": "导航先分“参观、活动、藏品与故事”，藏品除了搜索，还能按所在街区和年代逛。首屏用一句全大写的宣言压在展厅照片上，新馆开放的消息做成一枚圆形贴纸。",
+      "tags": [
+        "参观信息",
+        "藏品浏览",
+        "城市故事"
+      ],
+      "patterns": [
+        "大字首屏",
+        "分面筛选",
+        "目录导航"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "编辑感"
+      ],
+      "takeaways": [
+        "让人按“我住的地方”和“我感兴趣的年代”进入内容，比只给搜索框亲切",
+        "重要消息做成贴纸浮在首屏边缘，不必占掉标题的位置",
+        "参观信息排在藏品前面，因为多数人是来安排行程的"
+      ],
+      "caution": "适合有实景照片和线下场地的机构；没有好照片时，大图首屏会显得空。",
+      "recipe": "museum-visit",
+      "theme": "mint",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.londonmuseum.org.uk/",
+        "title": "London Museum | Home",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "首屏是整幅展厅照片，薄荷绿的全大写标题分三行压在左侧，下方一句短说明。",
+          "右侧边缘有一枚紫色圆形贴纸，写着新馆现已开放；左下角提示向下滚动。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-nordiska-museet",
+      "name": "北欧博物馆",
+      "url": "https://www.nordiskamuseet.se/en/",
+      "type": "文化机构",
+      "category": "历史博物馆",
+      "summary": "开头就是闭馆日期、票价和儿童价，然后才介绍展览。参观建议按“30 分钟、2 小时、一整天”给出三种安排，馆舍建筑本身也被做成十个看点。",
+      "tags": [
+        "参观时长",
+        "票价",
+        "当季活动"
+      ],
+      "patterns": [
+        "实用信息优先",
+        "目录导航",
+        "渐进披露"
+      ],
+      "styles": [
+        "温暖",
+        "编辑感"
+      ],
+      "takeaways": [
+        "用可支配的时间来推荐路线，比按楼层介绍更有用",
+        "节假日开放时间单独写在最前面，减少白跑一趟",
+        "把建筑本身也当成展品来介绍"
+      ],
+      "caution": "节假日信息必须有人及时更新，过期的提示比没有更糟。",
+      "recipe": "museum-visit",
+      "theme": "terracotta",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.nordiskamuseet.se/en/",
+        "title": "Explore Nordic life | Nordiska museet",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-victoria-albert-museum",
+      "name": "V&A 博物馆",
+      "url": "https://www.vam.ac.uk/",
+      "type": "文化机构",
+      "category": "设计博物馆群",
+      "summary": "旗下有好几处场馆，首页先说清每个馆在哪，再把所有展览放进同一张清单：每条都写着馆名、开幕或结束日期、平日与周末票价。",
+      "tags": [
+        "多场馆",
+        "展览清单",
+        "票价"
+      ],
+      "patterns": [
+        "目录导航",
+        "实用信息优先",
+        "时间线"
+      ],
+      "styles": [
+        "编辑感",
+        "极简"
+      ],
+      "takeaways": [
+        "多个地点共用一张活动表，每条都标出地点，省得来回切换",
+        "状态写成“某日结束”“某日开幕”，比只写日期区间好懂",
+        "免费和收费一眼能分清"
+      ],
+      "caution": "活动少于五个时不需要这么完整的清单。",
+      "recipe": "event-page",
+      "theme": "mono-paper",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.vam.ac.uk/",
+        "title": "The V&A is a family of museums",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-rijksmuseum",
+      "name": "荷兰国立博物馆",
+      "url": "https://www.rijksmuseum.nl/en",
+      "type": "文化机构",
+      "category": "艺术博物馆",
+      "summary": "首屏只劝你做一件事：订票看馆藏名作。往下的“发现馆藏”把艺术家、单件作品和文章混排在一起，每条都注明类型；游客须知备有十种语言。",
+      "tags": [
+        "订票",
+        "馆藏",
+        "多语言"
+      ],
+      "patterns": [
+        "大字首屏",
+        "多语言",
+        "功能网格"
+      ],
+      "styles": [
+        "极简",
+        "编辑感"
+      ],
+      "takeaways": [
+        "首页只保留一个主行动：订今天的票",
+        "不同类型的内容可以混排，只要每条都标明是什么",
+        "翻译不必覆盖全站，先把参观须知译好"
+      ],
+      "caution": "靠名作撑起来的首屏，小机构可以换成最受欢迎的一件藏品。",
+      "recipe": "collection-browse",
+      "theme": "editorial",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.rijksmuseum.nl/en",
+        "title": "Rijksmuseum Amsterdam",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-m-plus",
+      "name": "M+ 博物馆",
+      "url": "https://www.mplus.org.hk/en/",
+      "type": "文化机构",
+      "category": "视觉文化博物馆",
+      "summary": "中英文标题上下并排出现，活动直接列出日期和时间段；馆刊文章标明阅读分钟数和所属领域。",
+      "tags": [
+        "双语",
+        "活动",
+        "馆刊"
+      ],
+      "patterns": [
+        "多语言",
+        "目录导航",
+        "编辑排版"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "双语标题并排，而不是藏在切换按钮后面，读者不会迷路",
+        "文章写明需要读几分钟，方便决定要不要现在看",
+        "活动写到具体时段，不只写日期"
+      ],
+      "caution": "两种语言并排会让页面变长，标题要写得更短。",
+      "recipe": "museum-visit",
+      "theme": "brutal",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.mplus.org.hk/en/",
+        "title": "Welcome to M+",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-palace-museum",
+      "name": "故宫博物院",
+      "url": "https://www.dpm.org.cn/",
+      "type": "文化机构",
+      "category": "历史博物馆",
+      "summary": "首页把一天的参观时间拆成三个钟点：开始入馆、停止入馆、闭馆，旁边写清提前几天订票、哪天闭馆。公告与新闻分开，藏品总数单独成一栏。",
+      "tags": [
+        "预约购票",
+        "开放时间",
+        "公告"
+      ],
+      "patterns": [
+        "实用信息优先",
+        "时间线",
+        "目录导航"
+      ],
+      "styles": [
+        "温暖",
+        "编辑感"
+      ],
+      "takeaways": [
+        "把“最晚几点能进”和“几点关门”分开写，避免误会",
+        "订票规则写成一句话：提前几天、几点开始",
+        "临时关闭的展厅放进公告区，和新闻分开"
+      ],
+      "caution": "公告很多时要给出筛选或置顶，否则重要的一条会被挤下去。",
+      "recipe": "museum-visit",
+      "theme": "sunset",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.dpm.org.cn/",
+        "title": "故宫博物院",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-palace-digital-collection",
+      "name": "故宫数字文物库",
+      "url": "https://digicol.dpm.org.cn/",
+      "type": "文化机构",
+      "category": "数字藏品",
+      "summary": "不用知道文物名字也能逛：可以按门类、年代，甚至按颜色来筛。专题按生肖和古文字组织，给没有目标的人一个入口。",
+      "tags": [
+        "藏品检索",
+        "按颜色找",
+        "专题"
+      ],
+      "patterns": [
+        "分面筛选",
+        "作品网格",
+        "多语言"
+      ],
+      "styles": [
+        "极简",
+        "编辑感"
+      ],
+      "takeaways": [
+        "给图片类内容加上“按颜色找”，不懂专业名词的人也能用",
+        "筛选项旁边写出数量，让人知道大概有多少",
+        "每年换一个应景专题，让老内容重新被看见"
+      ],
+      "caution": "筛选依赖规整的数据，条目不到一百时用几个标签就够。",
+      "recipe": "collection-browse",
+      "theme": "glacier",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://digicol.dpm.org.cn/",
+        "title": "故宫博物院数字文物库",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-cleveland-museum-of-art",
+      "name": "克利夫兰艺术博物馆",
+      "url": "https://www.clevelandart.org/home",
+      "type": "文化机构",
+      "category": "艺术博物馆",
+      "summary": "第一句话就回答了最常见的两个问题：今天几点开门、要不要钱。特展紧接着给出购票入口，还说明两场一起买能省多少。",
+      "tags": [
+        "开放时间",
+        "免费参观",
+        "联票"
+      ],
+      "patterns": [
+        "实用信息优先",
+        "大字首屏"
+      ],
+      "styles": [
+        "极简",
+        "温暖"
+      ],
+      "takeaways": [
+        "把“今天开不开门”自动写成一句话，放在最前面",
+        "常设免费和特展收费分开说，不留误会",
+        "联票直接写出省多少钱"
+      ],
+      "caution": "“今日开放”要能自动变化，手工维护很容易出错。",
+      "recipe": "collection-browse",
+      "theme": "lavender",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.clevelandart.org/home",
+        "title": "Cleveland Museum of Art",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-exploratorium",
+      "name": "探索馆",
+      "url": "https://www.exploratorium.edu/",
+      "type": "文化机构",
+      "category": "科学馆",
+      "summary": "把内容分成“来馆里玩”和“在哪儿都能玩”两条路。后者有动手活动、展项图鉴和文章，不来现场的人也能用上。",
+      "tags": [
+        "科学教育",
+        "动手活动",
+        "在线资源"
+      ],
+      "patterns": [
+        "任务入口",
+        "功能网格"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "温暖"
+      ],
+      "takeaways": [
+        "线下场馆也可以给不能到场的人准备一条完整路线",
+        "教师资源可以直接下载打印",
+        "一次天文现象就能做成一个专题"
+      ],
+      "caution": "两条路线要同样有内容，否则线上那边会像凑数。",
+      "recipe": "learning-path",
+      "theme": "sunset",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.exploratorium.edu/",
+        "title": "Experience the Exploratorium at Pier 15",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-letterform-archive",
+      "name": "字体档案馆",
+      "url": "https://letterformarchive.org/",
+      "type": "文化机构",
+      "category": "设计档案",
+      "summary": "一个非营利机构怎么同时介绍展览、线上档案、课程、出版和商店：每一项都有自己的入口，首页只突出正在展出的内容和下一场活动。",
+      "tags": [
+        "档案",
+        "课程",
+        "出版"
+      ],
+      "patterns": [
+        "目录导航",
+        "编辑排版"
+      ],
+      "styles": [
+        "编辑感",
+        "复古"
+      ],
+      "takeaways": [
+        "一句话说清自己是谁、为谁开放",
+        "线上档案和线下展览互相指路",
+        "商店里先放自己出版的书"
+      ],
+      "caution": "栏目多，导航文字要短，不然手机上会很长。",
+      "recipe": "type-specimen",
+      "theme": "sakura",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://letterformarchive.org/",
+        "title": "Letterform Archive",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-barbican",
+      "name": "巴比肯中心",
+      "url": "https://www.barbican.org.uk/",
+      "type": "文化机构",
+      "category": "艺术中心",
+      "summary": "活动按电影、古典乐、戏剧、展览分门别类；“你的参观”那一栏细到寄存处、洗手间、停车和免费项目。",
+      "tags": [
+        "演出",
+        "参观准备",
+        "分类"
+      ],
+      "patterns": [
+        "目录导航",
+        "实用信息优先",
+        "分面筛选"
+      ],
+      "styles": [
+        "几何",
+        "鲜明色彩"
+      ],
+      "takeaways": [
+        "把来访者会临时想到的小问题逐条列出来",
+        "“新开票”单独成一个入口，照顾常客",
+        "免费能做的事单独列一页"
+      ],
+      "caution": "信息很全的导航需要清楚的分组，否则像一张密密麻麻的清单。",
+      "recipe": "event-page",
+      "theme": "brutal",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.barbican.org.uk/",
+        "title": "Welcome to the Barbican",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-the-pudding",
+      "name": "The Pudding",
+      "url": "https://pudding.cool/",
+      "type": "媒体与数据",
+      "category": "视觉随笔",
+      "summary": "用数据和插画讲故事的刊物。每篇都有编号和月份，标题短而口语，还能按“最受欢迎”“仍在更新”“需要你参与”来筛。",
+      "tags": [
+        "数据故事",
+        "编号",
+        "筛选"
+      ],
+      "patterns": [
+        "作品网格",
+        "分面筛选",
+        "数据图表"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "实验性"
+      ],
+      "takeaways": [
+        "给作品编号，读者会自然想知道前面还有什么",
+        "标题用小写短句，像在聊天",
+        "每张封面单独设计，但编号和日期的位置固定不变"
+      ],
+      "caution": "封面全靠单独设计，更新太勤时撑不住。",
+      "recipe": "data-story",
+      "theme": "sunset",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://pudding.cool/",
+        "title": "The Pudding",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "导航的“关于、订阅、更多”画成了手绘贴纸，标志是手写体。",
+          "卡片整块铺满绿或红，中间放文章截图，上方固定是编号和月份。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-our-world-in-data",
+      "name": "Our World in Data",
+      "url": "https://ourworldindata.org/",
+      "type": "媒体与数据",
+      "category": "公共数据",
+      "summary": "把搜索放在页面正中，提示文字直接示范怎么搜；下面四个小标签说明图表、主题、数据工具和文章各有多少，再补一句“全部免费开放”。",
+      "tags": [
+        "开放数据",
+        "图表",
+        "搜索"
+      ],
+      "patterns": [
+        "命令搜索",
+        "数据图表",
+        "目录导航"
+      ],
+      "styles": [
+        "编辑感",
+        "几何"
+      ],
+      "takeaways": [
+        "搜索框里用真实例子当提示，比“请输入关键词”有用",
+        "把内容规模做成可以点的小标签",
+        "许可写在首屏，愿意引用的人会更多"
+      ],
+      "caution": "搜索当主角的前提是内容足够多，也要搜得准。",
+      "recipe": "data-story",
+      "theme": "ocean",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://ourworldindata.org/",
+        "title": "Our World in Data",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "深蓝底配黄色衬线标题，白色搜索框居中，下方是四个带数量的胶囊标签。",
+          "标题上方有一条可横向滚动的热门主题，右上角的捐赠按钮是全页唯一的红色。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-rest-of-world",
+      "name": "Rest of World",
+      "url": "https://restofworld.org/",
+      "type": "媒体与数据",
+      "category": "科技新闻",
+      "summary": "专写欧美之外科技故事的媒体。每条标题旁只跟着阅读时长，列表很密却不乱；内容既能按话题找，也能按地区找。",
+      "tags": [
+        "阅读时长",
+        "地区",
+        "话题"
+      ],
+      "patterns": [
+        "目录导航",
+        "编辑排版"
+      ],
+      "styles": [
+        "编辑感",
+        "极简"
+      ],
+      "takeaways": [
+        "用阅读时长代替摘要，列表更紧凑",
+        "话题和地区两套入口指向同一批文章",
+        "最新报道和长期专题分区放"
+      ],
+      "caution": "去掉摘要后，标题必须自己说清楚事情。",
+      "recipe": "reading-magazine",
+      "theme": "mono-paper",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://restofworld.org/",
+        "title": "Reporting Global Tech Stories",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-quanta-magazine",
+      "name": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/",
+      "type": "媒体与数据",
+      "category": "科学杂志",
+      "summary": "给难懂的科学新闻写一段平实的导语，说明“为什么重要”。每篇都有“稍后再读”，照顾一时读不完的人。",
+      "tags": [
+        "科普",
+        "导语",
+        "稍后再读"
+      ],
+      "patterns": [
+        "编辑排版",
+        "大字首屏"
+      ],
+      "styles": [
+        "编辑感",
+        "温暖"
+      ],
+      "takeaways": [
+        "复杂话题先用一段话交代来龙去脉",
+        "长文旁边放“稍后再读”，比催人读完更体贴",
+        "每篇只标一个领域，不堆标签"
+      ],
+      "caution": "导语要由懂内容的人来写，偷懒的摘要会帮倒忙。",
+      "recipe": "reading-magazine",
+      "theme": "ocean",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.quantamagazine.org/",
+        "title": "Science and Math News",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-kontinentalist",
+      "name": "Kontinentalist",
+      "url": "https://kontinentalist.com/",
+      "type": "媒体与数据",
+      "category": "亚洲数据叙事",
+      "summary": "讲亚洲故事的数据工作室。每篇故事一个领域标签，标题里把关键词加粗、其余放轻，一眼能扫到重点；故事、工作坊和合作入口左右分开。",
+      "tags": [
+        "数据故事",
+        "亚洲",
+        "工作坊"
+      ],
+      "patterns": [
+        "编辑排版",
+        "数据图表",
+        "作品网格"
+      ],
+      "styles": [
+        "温暖",
+        "编辑感"
+      ],
+      "takeaways": [
+        "同一个标题里用两种字重，帮读者抓关键词",
+        "内容入口在右，机构入口在左，互不打扰",
+        "标签用同一种斜切小色块，形成记号"
+      ],
+      "caution": "两种字重的标题，不适合只有四五个字的短标题。",
+      "recipe": "data-story",
+      "theme": "terracotta",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://kontinentalist.com/",
+        "title": "We tell data-driven stories about Asia",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "米色底配橙红线条，标志是一座折线山，左右导航对称排开。",
+          "故事卡片的领域标签是淡紫色斜切小块；标题前半加粗，后半变浅。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-its-nice-that",
+      "name": "It’s Nice That",
+      "url": "https://www.itsnicethat.com/",
+      "type": "媒体与数据",
+      "category": "创意媒体",
+      "summary": "栏目按读者的目的来分：看作品、听观点、找建议。信息流顶端写着“几天前更新”，老实交代新旧。",
+      "tags": [
+        "创意资讯",
+        "栏目",
+        "更新时间"
+      ],
+      "patterns": [
+        "目录导航",
+        "作品网格"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "编辑感"
+      ],
+      "takeaways": [
+        "栏目名写成读者想要的东西，而不是内部部门",
+        "标出信息流上次更新的时间，读者心里有数",
+        "固定系列有自己的名字，更容易被记住"
+      ],
+      "caution": "栏目名带两个词会变长，导航要留够空间。",
+      "recipe": "reading-magazine",
+      "theme": "sunset",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.itsnicethat.com/",
+        "title": "It’s Nice That",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-aeon",
+      "name": "Aeon",
+      "url": "https://aeon.co/",
+      "type": "媒体与数据",
+      "category": "思想随笔",
+      "summary": "只做随笔和视频两种内容。每篇标题下面都有一句有态度的副标题，再加一个“收藏这篇”，没有别的干扰。",
+      "tags": [
+        "随笔",
+        "副标题",
+        "收藏"
+      ],
+      "patterns": [
+        "编辑排版",
+        "大字首屏"
+      ],
+      "styles": [
+        "极简",
+        "编辑感"
+      ],
+      "takeaways": [
+        "副标题说观点，标题留悬念，两句分工",
+        "形式只留两三种，读者很快就懂",
+        "“本月最多人读”放在后面，不抢新文章的位置"
+      ],
+      "caution": "大量留白要靠好标题撑住，内容平淡时会显得空。",
+      "recipe": "reading-magazine",
+      "theme": "atelier",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://aeon.co/",
+        "title": "a world of ideas",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-kinfolk",
+      "name": "Kinfolk",
+      "url": "https://www.kinfolk.com/",
+      "type": "媒体与数据",
+      "category": "生活方式杂志",
+      "summary": "网站按纸质刊的期号来组织，每篇都标出处期数；当期还开放三篇完整文章试读，读完再决定要不要订。",
+      "tags": [
+        "期刊",
+        "试读",
+        "摄影"
+      ],
+      "patterns": [
+        "编辑排版",
+        "作品网格",
+        "渐进披露"
+      ],
+      "styles": [
+        "温暖",
+        "编辑感"
+      ],
+      "takeaways": [
+        "把“期”当成内容的单位，更新有节奏感",
+        "试读给完整的几篇，而不是每篇只给开头",
+        "短句式的副标题让列表读起来像目录"
+      ],
+      "caution": "很依赖高质量摄影，用普通配图会失去气质。",
+      "recipe": "reading-magazine",
+      "theme": "sakura",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.kinfolk.com/",
+        "title": "Kinfolk",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-sspai",
+      "name": "少数派",
+      "url": "https://sspai.com/",
+      "type": "媒体与数据",
+      "category": "数字生活社区",
+      "summary": "编辑部内容和用户投稿放在同一条信息流里，用小标签区分来源；中间穿插一句话投票，不想长读的人也能参与。",
+      "tags": [
+        "社区",
+        "投稿",
+        "投票"
+      ],
+      "patterns": [
+        "目录导航",
+        "社交证明"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "极简"
+      ],
+      "takeaways": [
+        "投稿被编辑选中时打上标记，鼓励更多人写",
+        "在长文之间插一个一句话投票，换换节奏",
+        "固定早报给常客每天回来的理由"
+      ],
+      "caution": "编辑与用户内容混排时，标记必须一直清楚。",
+      "recipe": "community-hub",
+      "theme": "brutal",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://sspai.com/",
+        "title": "高效工作，品质生活",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-earth-nullschool",
+      "name": "earth 全球风场",
+      "url": "https://earth.nullschool.net/",
+      "type": "媒体与数据",
+      "category": "实时地图",
+      "summary": "整页就是一颗可以转动的地球，风、洋流和空气质量都是切换出来的图层。所有控制项收在一个菜单里，平时不打扰。",
+      "tags": [
+        "地图",
+        "气象",
+        "图层"
+      ],
+      "patterns": [
+        "地图探索",
+        "数据图表",
+        "渐进披露"
+      ],
+      "styles": [
+        "深色",
+        "极简"
+      ],
+      "takeaways": [
+        "内容本身足够好看时，让它占满整屏",
+        "控制项收进一个角落，需要时再展开",
+        "旧设备打不开时，直接给出简化版链接"
+      ],
+      "caution": "新手看不到任何说明，需要在第一次打开时教一句怎么拖。",
+      "recipe": "data-story",
+      "theme": "aurora-night",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://earth.nullschool.net/",
+        "title": "a global map of wind, weather, and ocean conditions",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-radio-garden",
+      "name": "Radio Garden",
+      "url": "https://radio.garden/",
+      "type": "媒体与数据",
+      "category": "互动电台",
+      "summary": "转动地球仪就能收听各地电台。操作方式一句话就能说完，把“选电台”变成了旅行。",
+      "tags": [
+        "声音",
+        "地图",
+        "探索"
+      ],
+      "patterns": [
+        "地图探索",
+        "交互实验"
+      ],
+      "styles": [
+        "实验性",
+        "几何"
+      ],
+      "takeaways": [
+        "把枯燥的列表换成一个大家都懂的实物比喻",
+        "核心操作用一句话就能教会",
+        "地点本身就是分类，不需要再设计一套标签"
+      ],
+      "caution": "这次只读到了页面说明，没有实际操作；有目标的听众仍需要搜索。",
+      "recipe": "tool-demo",
+      "theme": "mint",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://radio.garden/",
+        "title": "Explore live radio by rotating the globe",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-gov-uk",
+      "name": "GOV.UK",
+      "url": "https://www.gov.uk/",
+      "type": "公共与公益",
+      "category": "政府服务",
+      "summary": "首屏只有一句话和一个搜索框，接着是最常被用到的几项服务。分类用百姓的说法来写，例如“出生、死亡、婚姻与照护”，而不是部门名称。",
+      "tags": [
+        "办事",
+        "搜索",
+        "热门服务"
+      ],
+      "patterns": [
+        "任务入口",
+        "命令搜索",
+        "目录导航"
+      ],
+      "styles": [
+        "极简",
+        "几何"
+      ],
+      "takeaways": [
+        "用办事人的话来分类，不用机构的名字",
+        "把访问最多的几件事放到搜索框下面",
+        "颜色只用两三种，把注意力留给文字"
+      ],
+      "caution": "这种克制来自长期统计；自己做时先弄清大家最常来办什么。",
+      "recipe": "service-guide",
+      "theme": "ocean",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.gov.uk/",
+        "title": "Welcome to GOV.UK",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "蓝色整块首屏里是大号白字标题和一个搜索框，没有图片。",
+          "Cookie 提示里“接受”和“拒绝”两个按钮大小、颜色完全一样。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-nhs-uk",
+      "name": "NHS 健康服务",
+      "url": "https://www.nhs.uk/",
+      "type": "公共与公益",
+      "category": "医疗服务",
+      "summary": "先帮人判断有多急：不确定找谁，去线上分诊；危及生命，直接打急救电话。之后才是找药店、牙医和诊所。",
+      "tags": [
+        "就医",
+        "分诊",
+        "查找服务"
+      ],
+      "patterns": [
+        "任务入口",
+        "实用信息优先",
+        "渐进披露"
+      ],
+      "styles": [
+        "极简",
+        "温暖"
+      ],
+      "takeaways": [
+        "按紧急程度排列入口，紧急的放最前",
+        "每个入口都用动词开头：找药店、找牙医",
+        "每条链接下面补一句“什么情况用它”"
+      ],
+      "caution": "涉及健康的文案必须由专业人员确认，不能照抄。",
+      "recipe": "service-guide",
+      "theme": "mint",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.nhs.uk/",
+        "title": "NHS website for England",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-usa-gov",
+      "name": "USA.gov",
+      "url": "https://www.usa.gov/",
+      "type": "公共与公益",
+      "category": "政府信息",
+      "summary": "用“我该怎么……”开头，列出几件最常见的事，下面再给全部主题。菜单里还有一个“人生大事”，照顾说不清该找哪个部门的人。",
+      "tags": [
+        "办事",
+        "人生阶段",
+        "常见问题"
+      ],
+      "patterns": [
+        "任务入口",
+        "目录导航"
+      ],
+      "styles": [
+        "极简",
+        "几何"
+      ],
+      "takeaways": [
+        "用问句当标题，读者会自动代入",
+        "按人生大事组织信息，适合跨部门的事",
+        "长页面里放“跳到全部主题”的快捷链接"
+      ],
+      "caution": "常见问题要定期按真实数据更换。",
+      "recipe": "service-guide",
+      "theme": "precision",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.usa.gov/",
+        "title": "Making government services easier to find",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-national-park-service",
+      "name": "美国国家公园管理局",
+      "url": "https://www.nps.gov/index.htm",
+      "type": "公共与公益",
+      "category": "公园与保护地",
+      "summary": "找公园有两条路：知道地方的按州选，不知道去哪的按兴趣选，比如化石、恐龙、洞穴。两个入口并排，用一个“或者”连起来。",
+      "tags": [
+        "目的地",
+        "按兴趣找",
+        "按地区找"
+      ],
+      "patterns": [
+        "分面筛选",
+        "任务入口"
+      ],
+      "styles": [
+        "温暖",
+        "编辑感"
+      ],
+      "takeaways": [
+        "有目标和没目标的人，各给一个入口",
+        "用“或者”把两条路连起来，关系一目了然",
+        "页眉用一行字说明怎样辨认官方网站"
+      ],
+      "caution": "下拉菜单里的选项超过五十个时，应该配上搜索。",
+      "recipe": "service-guide",
+      "theme": "atelier",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.nps.gov/index.htm",
+        "title": "U.S. National Park Service",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-nasa",
+      "name": "NASA",
+      "url": "https://www.nasa.gov/",
+      "type": "公共与公益",
+      "category": "科学机构",
+      "summary": "内容极多，所以搜索旁边先给出几个推荐词，另有全部主题的字母表。直播、每日一图和任务各有固定位置。",
+      "tags": [
+        "科学传播",
+        "搜索",
+        "多媒体"
+      ],
+      "patterns": [
+        "命令搜索",
+        "目录导航",
+        "作品网格"
+      ],
+      "styles": [
+        "深色",
+        "编辑感"
+      ],
+      "takeaways": [
+        "在搜索框旁给推荐词，让人知道能搜什么",
+        "内容很多时，朴素的字母表索引依然好用",
+        "每日一图给人天天回来的理由"
+      ],
+      "caution": "导航层级很深，小网站照搬会显得头重脚轻。",
+      "recipe": "data-story",
+      "theme": "cyber",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.nasa.gov/",
+        "title": "NASA",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-the-ocean-cleanup",
+      "name": "The Ocean Cleanup",
+      "url": "https://theoceancleanup.com/",
+      "type": "公共与公益",
+      "category": "环保组织",
+      "summary": "用四个数字交代成果：清走了多少、拦住了多少、发表了多少研究。接着才讲方法与计划，捐赠按钮在每一段都够得着。",
+      "tags": [
+        "公益",
+        "成果数据",
+        "捐赠"
+      ],
+      "patterns": [
+        "数据图表",
+        "大字首屏",
+        "社交证明"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "先给结果，再讲过程，最后才请人出力",
+        "数字旁边写清单位和范围，经得起追问",
+        "除了捐款，也列出当志愿者、做伙伴等其他方式"
+      ],
+      "caution": "数字必须真实并定期更新，没有数据就讲一个具体的故事。",
+      "recipe": "data-story",
+      "theme": "glacier",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://theoceancleanup.com/",
+        "title": "The Ocean Cleanup",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-charity-water",
+      "name": "charity: water",
+      "url": "https://www.charitywater.org/",
+      "type": "公共与公益",
+      "category": "公益捐赠",
+      "summary": "捐赠方式写得很细：每一种要填什么、寄到哪、多久收到收据、哪些情况不接受，都在同一页说完。",
+      "tags": [
+        "捐赠",
+        "说明",
+        "信任"
+      ],
+      "patterns": [
+        "渐进披露",
+        "实用信息优先"
+      ],
+      "styles": [
+        "温暖",
+        "极简"
+      ],
+      "takeaways": [
+        "把“不接受什么”也写出来，反而更可信",
+        "写明收据什么时候寄到，减少来信询问",
+        "一句话讲清问题有多大，再讲你能做什么"
+      ],
+      "caution": "条款类文字要配小标题，否则会变成一堵墙。",
+      "recipe": "service-guide",
+      "theme": "sunset",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.charitywater.org/",
+        "title": "Help Bring Clean and Safe Water to Communities",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-teenage-engineering",
+      "name": "teenage engineering",
+      "url": "https://teenage.engineering/",
+      "type": "品牌与商店",
+      "category": "电子乐器",
+      "summary": "把首页做成一格一格的日历：年底每天打开一扇门。所有文字都是小写小字，图标是自己画的线稿，产品照只有一种光。",
+      "tags": [
+        "硬件",
+        "节日活动",
+        "网格"
+      ],
+      "patterns": [
+        "功能网格",
+        "交互实验",
+        "目录导航"
+      ],
+      "styles": [
+        "实验性",
+        "几何",
+        "极简"
+      ],
+      "takeaways": [
+        "节日活动不必弹窗，把首页本身变成活动",
+        "全站统一用小写和小字号，形成说话的腔调",
+        "导航里给每个入口画一个自己的图标"
+      ],
+      "caution": "小字很挑读者，面向大众时正文要放大。",
+      "recipe": "shop-front",
+      "theme": "mono-paper",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://teenage.engineering/",
+        "title": "teenage engineering",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "黑色导航里是五个手绘线稿图标，文字全部小写。",
+          "主体是浅灰色方格，前四格放着白色浮雕般的物件，其余空着等日期到来。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-playdate",
+      "name": "Playdate",
+      "url": "https://play.date/",
+      "type": "品牌与商店",
+      "category": "掌上游戏机",
+      "summary": "首屏就是一台放得很大的黄色机器，屏幕上写着“Hello.”。下面用问答的口气解释那根摇柄：是噱头吗？不是。能充电吗？不能。好玩吗？好玩。",
+      "tags": [
+        "硬件",
+        "游戏",
+        "自问自答"
+      ],
+      "patterns": [
+        "大字首屏",
+        "产品演示",
+        "渐进披露"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "复古",
+        "几何"
+      ],
+      "takeaways": [
+        "产品够特别时，放大它就是最好的首屏",
+        "用自问自答提前化解怀疑",
+        "价格、运费和赠品放进一张贴纸，一眼看完"
+      ],
+      "caution": "贴纸式促销一页只放一张，多了就像传单。",
+      "recipe": "product-launch",
+      "theme": "sunset",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://play.date/",
+        "title": "Playdate",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "灰色背景上是占满高度的黄色掌机，屏幕里一个对话气泡写着 Hello.",
+          "左上角斜贴一张黑色促销贴纸，写着有货、包邮、价格和赠品；购买按钮是紫色。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-nothing",
+      "name": "Nothing",
+      "url": "https://nothing.tech/",
+      "type": "品牌与商店",
+      "category": "消费电子",
+      "summary": "产品名直接写成“Phone (4a) Pro”这样的括号体，全站保持一致。购买理由另起一栏：包邮、30 天退货、保修、比价。",
+      "tags": [
+        "数码",
+        "命名",
+        "购买保障"
+      ],
+      "patterns": [
+        "产品演示",
+        "功能网格"
+      ],
+      "styles": [
+        "极简",
+        "几何"
+      ],
+      "takeaways": [
+        "给产品定一套独特的命名写法，本身就是识别",
+        "购买保障集中成一栏，不散落在各页",
+        "先按品类选，再看具体型号"
+      ],
+      "caution": "括号体命名很难念，口头传播会吃亏。",
+      "recipe": "shop-front",
+      "theme": "swiss",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://nothing.tech/",
+        "title": "Nothing | UK",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-patagonia",
+      "name": "Patagonia",
+      "url": "https://www.patagonia.com/home/",
+      "type": "品牌与商店",
+      "category": "户外服装",
+      "summary": "节前写明几点前下单能准时到，紧接着提醒：在意环保的话，可以选慢一点的配送。故事、维修指南和商品放在同一级。",
+      "tags": [
+        "户外",
+        "维修",
+        "配送"
+      ],
+      "patterns": [
+        "实用信息优先",
+        "编辑排版",
+        "目录导航"
+      ],
+      "styles": [
+        "温暖",
+        "编辑感"
+      ],
+      "takeaways": [
+        "把价值观写进具体的选择里，而不是单独一页口号",
+        "维修与保养指南和商品同级，说明它是认真的",
+        "截止时间写到分钟，写清时区"
+      ],
+      "caution": "价值观要和做法对得上，说了做不到比不说更伤。",
+      "recipe": "commerce-story",
+      "theme": "atelier",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.patagonia.com/home/",
+        "title": "Patagonia Outdoor Clothing & Gear",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-ikea",
+      "name": "宜家",
+      "url": "https://www.ikea.com/us/en/",
+      "type": "品牌与商店",
+      "category": "家居零售",
+      "summary": "优惠很多，但每条都是同一个句式：“最高减多少，哪类商品”。会员价单独标记，长长的品类列表前后都能跳过。",
+      "tags": [
+        "零售",
+        "促销",
+        "会员"
+      ],
+      "patterns": [
+        "功能网格",
+        "目录导航"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "促销文案用统一句式，扫一眼就能比较",
+        "给横向列表加上“跳过”，用键盘的人也方便",
+        "说明折扣在哪里生效：结账时，还是仅限门店"
+      ],
+      "caution": "促销卡一多就会互相抵消，同屏不要超过六张。",
+      "recipe": "shop-front",
+      "theme": "brutal",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.ikea.com/us/en/",
+        "title": "Shop Affordable Home Furnishings",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-fairphone",
+      "name": "Fairphone",
+      "url": "https://www.fairphone.com/",
+      "type": "品牌与商店",
+      "category": "可维修手机",
+      "summary": "导航里和“手机”并列的是“零件”。维修不是藏在售后里的麻烦事，而是买它的理由；旧手机折抵也放在购买入口旁边。",
+      "tags": [
+        "可维修",
+        "零件",
+        "可持续"
+      ],
+      "patterns": [
+        "目录导航",
+        "任务入口"
+      ],
+      "styles": [
+        "温暖",
+        "极简"
+      ],
+      "takeaways": [
+        "把最大的不同点放进一级导航",
+        "同一款产品的不同系统版本，用名字直接区分",
+        "购买、维修、回收放在一起，讲完整的一生"
+      ],
+      "caution": "前提是真的长期供应零件，否则就成了空话。",
+      "recipe": "commerce-story",
+      "theme": "mint",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.fairphone.com/",
+        "title": "Fairphone Shop",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-freitag",
+      "name": "FREITAG",
+      "url": "https://freitag.ch/en_JP",
+      "type": "品牌与商店",
+      "category": "回收材料包袋",
+      "summary": "每只包都由旧卡车篷布做成，图案各不相同，所以列表要按“这一只”来卖。筛不到时会说“没有符合条件的商品”，并给出看全部的路。",
+      "tags": [
+        "箱包",
+        "独一无二",
+        "回收材料"
+      ],
+      "patterns": [
+        "分面筛选",
+        "作品网格"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "复古"
+      ],
+      "takeaways": [
+        "每件都不一样时，把“独一无二”当成逛的乐趣",
+        "筛选无结果时，给一条能走下去的路",
+        "维修与交换服务写在品牌介绍里"
+      ],
+      "caution": "一物一图的拍摄成本很高，量大之前先想好流程。",
+      "recipe": "shop-front",
+      "theme": "cyber",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://freitag.ch/en_JP",
+        "title": "Upcycled bags and accessories",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-bellroy",
+      "name": "Bellroy",
+      "url": "https://bellroy.com/",
+      "type": "品牌与商店",
+      "category": "随身包袋",
+      "summary": "同一批商品有三种逛法：按类别、按活动（上班、旅行、校园），按系列。不知道要买什么的人，从“我要去干嘛”开始就行。",
+      "tags": [
+        "箱包",
+        "按场景",
+        "导购"
+      ],
+      "patterns": [
+        "目录导航",
+        "任务入口"
+      ],
+      "styles": [
+        "温暖",
+        "极简"
+      ],
+      "takeaways": [
+        "给逛的人准备“按场景”的入口",
+        "送礼单独成一类，节日时很有用",
+        "无障碍说明放在页面最顶端"
+      ],
+      "caution": "分类方式多于三种时，反而会让人犹豫。",
+      "recipe": "commerce-story",
+      "theme": "terracotta",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://bellroy.com/",
+        "title": "Considered Carry Goods",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-oatly",
+      "name": "Oatly",
+      "url": "https://www.oatly.com/",
+      "type": "品牌与商店",
+      "category": "燕麦饮品",
+      "summary": "连 Cookie 提示都用自己的口气来写：“我们知道你不是为了 Cookie 来的。”黑白点阵和手写字让整站像一张印刷小报。",
+      "tags": [
+        "食品",
+        "品牌语气",
+        "文案"
+      ],
+      "patterns": [
+        "编辑排版",
+        "大字首屏"
+      ],
+      "styles": [
+        "实验性",
+        "复古"
+      ],
+      "takeaways": [
+        "语气要贯穿到最无聊的角落，比如隐私提示",
+        "说清不同意会怎样，让人放心拒绝",
+        "两个按钮同样大小，不玩花招"
+      ],
+      "caution": "幽默要有分寸，涉及退款、隐私和投诉时先把话说清楚。",
+      "recipe": "creative-studio",
+      "theme": "mono-paper",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.oatly.com/",
+        "title": "the Original Oat Drink Company",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "首次打开先看到居中的 Cookie 弹窗，“全部拒绝”和“全部接受”是两个一样的黑色按钮。",
+          "弹窗后面是黑白点阵背景和表格般的边框，没有看到完整首页。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-grilli-type",
+      "name": "Grilli Type",
+      "url": "https://www.grillitype.com/",
+      "type": "品牌与商店",
+      "category": "字体厂牌",
+      "summary": "重点字体有自己的小网站，首页只做索引。“使用案例”和“定制字体”各成一列，每条就是一个名字加“阅读”。",
+      "tags": [
+        "字体",
+        "索引",
+        "案例"
+      ],
+      "patterns": [
+        "目录导航",
+        "编辑排版",
+        "作品网格"
+      ],
+      "styles": [
+        "极简",
+        "编辑感"
+      ],
+      "takeaways": [
+        "给每个作品一个独立的小世界，主站只负责指路",
+        "列表做到最简：名字和一个动作",
+        "外部链接标明“在新标签页打开”"
+      ],
+      "caution": "每件作品做一个小站很费时，先挑最重要的一件试试。",
+      "recipe": "type-specimen",
+      "theme": "swiss",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.grillitype.com/",
+        "title": "Grilli Type",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-pangram-pangram",
+      "name": "Pangram Pangram",
+      "url": "https://pangrampangram.com/",
+      "type": "品牌与商店",
+      "category": "字体厂牌",
+      "summary": "字体可以先免费试用再付钱。列表支持卡片和列表两种看法，每款都用一句奇怪的全字母短句来展示，还写明有多少个字重。",
+      "tags": [
+        "字体",
+        "试用",
+        "视图切换"
+      ],
+      "patterns": [
+        "作品网格",
+        "渐进披露",
+        "分面筛选"
+      ],
+      "styles": [
+        "几何",
+        "鲜明色彩"
+      ],
+      "takeaways": [
+        "先试后买，门槛放到最低",
+        "同一批内容给两种看法：看图或看清单",
+        "说明“已显示 12 / 共 65”，让人知道还有多少"
+      ],
+      "caution": "免费试用的范围要写清楚，避免日后纠纷。",
+      "recipe": "type-specimen",
+      "theme": "brutal",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://pangrampangram.com/",
+        "title": "Free to try, High-Quality Fonts",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-dinamo",
+      "name": "Dinamo",
+      "url": "https://abcdinamo.com/",
+      "type": "品牌与商店",
+      "category": "字体厂牌",
+      "summary": "字体厂也卖水瓶和帽子。首页左上是一列朴素的文字导航，中间却放着一只手和一块幸运饼干，连 Cookie 提示都藏在饼干的纸条里。",
+      "tags": [
+        "字体",
+        "周边",
+        "幽默"
+      ],
+      "patterns": [
+        "目录导航",
+        "交互实验",
+        "功能网格"
+      ],
+      "styles": [
+        "实验性",
+        "极简"
+      ],
+      "takeaways": [
+        "结构越朴素，越有余地放一件荒诞的东西",
+        "提示类组件也可以有主题",
+        "用“编辑推荐”的编号代替自动轮播"
+      ],
+      "caution": "玩笑只开一个，其他部分要老老实实好用。",
+      "recipe": "type-specimen",
+      "theme": "lavender",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://abcdinamo.com/",
+        "title": "Dinamo Typefaces",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "左上角是八行黑色文字导航，居中一行灰色胶囊按钮，其余大面积留白。",
+          "左侧一只手托着幸运饼干，纸条写着要不要接受 Cookie；旁边的黄色说明框写明不做追踪。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-stripe-docs",
+      "name": "Stripe 文档",
+      "url": "https://docs.stripe.com/",
+      "type": "文档与学习",
+      "category": "支付接口文档",
+      "summary": "入口按“想做成什么”来分：在线收款、开发票、卖订阅。测试卡号直接写在首页，右边是一条能复制的命令和它返回的结果。",
+      "tags": [
+        "接口文档",
+        "按任务",
+        "示例"
+      ],
+      "patterns": [
+        "任务入口",
+        "产品演示",
+        "目录导航"
+      ],
+      "styles": [
+        "极简",
+        "几何"
+      ],
+      "takeaways": [
+        "按目标分入口，不按接口名称",
+        "把最常被搜索的东西（测试卡号）直接摆出来",
+        "命令和返回结果放在一起，读者能对答案"
+      ],
+      "caution": "返回结果很长时要能折叠，手机上尤其如此。",
+      "recipe": "docs-home",
+      "theme": "precision",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://docs.stripe.com/",
+        "title": "Stripe Documentation",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-tailwind-docs",
+      "name": "Tailwind CSS 文档",
+      "url": "https://tailwindcss.com/docs/installation/using-vite",
+      "type": "文档与学习",
+      "category": "样式工具文档",
+      "summary": "安装说明按你用的构建工具分标签，每步一句话加一段代码。左侧目录按 CSS 属性归类，等于一本随手能查的字典。",
+      "tags": [
+        "安装步骤",
+        "查询",
+        "目录"
+      ],
+      "patterns": [
+        "教程路径",
+        "目录导航",
+        "命令搜索"
+      ],
+      "styles": [
+        "极简",
+        "深色"
+      ],
+      "takeaways": [
+        "安装页先问用什么工具，再给对应步骤",
+        "目录照着读者已经懂的概念来分",
+        "每一步只做一件事，代码可以直接复制"
+      ],
+      "caution": "字典式目录很长，必须配一个快速搜索。",
+      "recipe": "docs-home",
+      "theme": "ocean",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://tailwindcss.com/docs/installation/using-vite",
+        "title": "Installing Tailwind CSS with Vite",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-mdn",
+      "name": "MDN 网络文档",
+      "url": "https://developer.mozilla.org/zh-CN/",
+      "type": "文档与学习",
+      "category": "网页技术百科",
+      "summary": "同一项技术分成“参考、指南、学习”三种读法。查的人直接看语法，学的人从入门模块开始，互不耽误。",
+      "tags": [
+        "百科",
+        "指南",
+        "学习"
+      ],
+      "patterns": [
+        "目录导航",
+        "教程路径"
+      ],
+      "styles": [
+        "极简",
+        "编辑感"
+      ],
+      "takeaways": [
+        "把“查”和“学”分成两条路",
+        "菜单里只列最常用的几项，其余收进“查看全部”",
+        "同一主题的三种内容互相链接"
+      ],
+      "caution": "三种内容都要有人维护，人手少时先做好其中一种。",
+      "recipe": "docs-home",
+      "theme": "mint",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://developer.mozilla.org/zh-CN/",
+        "title": "MDN Web Docs",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-react-docs",
+      "name": "React 中文文档",
+      "url": "https://zh-hans.react.dev/",
+      "type": "文档与学习",
+      "category": "前端框架文档",
+      "summary": "首页就是教程：左边一段代码，右边是它真正跑出来的界面，从一个按钮慢慢拼成一整页。",
+      "tags": [
+        "框架",
+        "对照演示",
+        "中文"
+      ],
+      "patterns": [
+        "产品演示",
+        "教程路径",
+        "渐进披露"
+      ],
+      "styles": [
+        "深色",
+        "几何"
+      ],
+      "takeaways": [
+        "代码和结果并排，比任何形容词都管用",
+        "每一段只加一个新概念",
+        "例子前后连贯，最后拼成一个完整的东西"
+      ],
+      "caution": "并排的演示在手机上要改成上下排列，并先放结果。",
+      "recipe": "docs-home",
+      "theme": "aurora-night",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://zh-hans.react.dev/",
+        "title": "React 官方中文文档",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-astro-docs",
+      "name": "Astro 中文文档",
+      "url": "https://docs.astro.build/zh-cn/getting-started/",
+      "type": "文档与学习",
+      "category": "建站框架文档",
+      "summary": "除了入门和参考，中间还有一大批“操作方案”：加一个订阅源、加阅读时间、从别的工具搬过来。每篇只解决一件事。",
+      "tags": [
+        "建站",
+        "操作方案",
+        "迁移"
+      ],
+      "patterns": [
+        "教程路径",
+        "任务入口",
+        "目录导航"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "在教程和参考之间，补一层“怎么做某件事”",
+        "给从别家搬来的人单独写迁移说明",
+        "旧版本的升级指南一直留着"
+      ],
+      "caution": "方案类文章多了以后，需要按用途分组。",
+      "recipe": "docs-home",
+      "theme": "lavender",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://docs.astro.build/zh-cn/getting-started/",
+        "title": "入门指南",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-brilliant",
+      "name": "Brilliant",
+      "url": "https://brilliant.org/",
+      "type": "文档与学习",
+      "category": "互动课程",
+      "summary": "一进来先问你是谁：学习的人，还是家长或老师。之后强调它会引导你想出答案，而不是直接给答案。",
+      "tags": [
+        "互动学习",
+        "分流",
+        "辅导"
+      ],
+      "patterns": [
+        "任务入口",
+        "产品演示",
+        "社交证明"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "首屏用一个问题把两类人分开",
+        "明说“不替你做作业”，家长反而放心",
+        "先测水平，再给计划"
+      ],
+      "caution": "分流选项最多三个，再多就变成了问卷。",
+      "recipe": "learning-path",
+      "theme": "mint",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://brilliant.org/",
+        "title": "Your Personal Tutor for Math and Coding",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-freecodecamp",
+      "name": "freeCodeCamp 中文",
+      "url": "https://www.freecodecamp.org/chinese/",
+      "type": "文档与学习",
+      "category": "免费编程课",
+      "summary": "每门课都写明难度和大约几小时，“开始学习”旁边总跟着“免费”两个字。旧课程没有删，放进了存档页。",
+      "tags": [
+        "编程",
+        "免费",
+        "课时"
+      ],
+      "patterns": [
+        "教程路径",
+        "功能网格",
+        "社交证明"
+      ],
+      "styles": [
+        "复古",
+        "极简"
+      ],
+      "takeaways": [
+        "课程卡片写清难度和时长，方便安排",
+        "免费就反复说免费，不让人猜",
+        "下架的内容给一个存档入口"
+      ],
+      "caution": "学员故事要真实、有名有姓地获得授权，不能编。",
+      "recipe": "learning-path",
+      "theme": "cyber",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.freecodecamp.org/chinese/",
+        "title": "免费学习编程",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-learning-music",
+      "name": "Ableton 学音乐",
+      "url": "https://learningmusic.ableton.com/",
+      "type": "文档与学习",
+      "category": "互动教程",
+      "summary": "没有注册，也没有介绍，第一屏就是几个能点响的方格。先玩出声音，再告诉你刚才那叫节拍。",
+      "tags": [
+        "音乐",
+        "互动",
+        "章节"
+      ],
+      "patterns": [
+        "交互实验",
+        "教程路径",
+        "渐进披露"
+      ],
+      "styles": [
+        "极简",
+        "几何"
+      ],
+      "takeaways": [
+        "先动手，再讲名词",
+        "每一课只有一个小练习和两三句话",
+        "章节目录收在侧边，随时能跳"
+      ],
+      "caution": "声音需要用户点击后才能播放，要给出明确提示。",
+      "recipe": "tool-demo",
+      "theme": "sakura",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://learningmusic.ableton.com/",
+        "title": "Get started | Learning Music",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "灰色背景上是大号标题和一组方格音序，左侧竖排写着“章节”。",
+          "Cookie 提示遮住了左下角，没有试玩方格。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-mit-opencourseware",
+      "name": "麻省理工公开课",
+      "url": "https://ocw.mit.edu/",
+      "type": "文档与学习",
+      "category": "公开课程",
+      "summary": "一句话说清：讲义、考题、录像都免费，不用注册。第一次来的人和找教材的老师，各有一个起点。",
+      "tags": [
+        "公开课",
+        "免费",
+        "教师资源"
+      ],
+      "patterns": [
+        "任务入口",
+        "命令搜索"
+      ],
+      "styles": [
+        "编辑感",
+        "极简"
+      ],
+      "takeaways": [
+        "“不用注册”写在最显眼的地方",
+        "给新来的人一个“从这里开始”",
+        "按身份给入口，而不是按院系"
+      ],
+      "caution": "课程很多，搜索结果需要能按类型筛。",
+      "recipe": "learning-path",
+      "theme": "editorial",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://ocw.mit.edu/",
+        "title": "Free Online Course Materials",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-visit-iceland",
+      "name": "Visit Iceland",
+      "url": "https://www.visiticeland.com/",
+      "type": "旅行与活动",
+      "category": "旅行指南",
+      "summary": "不急着卖行程，先讲故事：圣诞节前讲十三个圣诞小子和他们的巨怪妈妈。路线、国家公园和小镇在导航里各有位置。",
+      "tags": [
+        "旅行",
+        "故事",
+        "路线"
+      ],
+      "patterns": [
+        "编辑排版",
+        "目录导航",
+        "作品网格"
+      ],
+      "styles": [
+        "温暖",
+        "编辑感"
+      ],
+      "takeaways": [
+        "用当地的故事引起兴趣，再给实用路线",
+        "首页文章跟着季节换",
+        "“行程建议”和“目的地”分成两个入口"
+      ],
+      "caution": "故事要能连到真正能去的地方，否则读完就走了。",
+      "recipe": "reading-magazine",
+      "theme": "glacier",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.visiticeland.com/",
+        "title": "The official travel guide to Iceland",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-figma-config",
+      "name": "Figma Config 2027",
+      "url": "https://config.figma.com/",
+      "type": "旅行与活动",
+      "category": "设计大会",
+      "summary": "早鸟价和原价并排，旁边写着“线上永远免费”。接着用三个数字概括规模，再回答三个问题：学什么、见到谁、会怎样。",
+      "tags": [
+        "大会",
+        "票价",
+        "早鸟"
+      ],
+      "patterns": [
+        "大字首屏",
+        "实用信息优先",
+        "社交证明"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "给去不了现场的人留一个免费选项",
+        "用“你会学到什么、遇见谁”代替主办方自我介绍",
+        "上一届的精彩回顾就是最好的宣传"
+      ],
+      "caution": "早鸟截止时间要准确，过期后自动换成原价。",
+      "recipe": "event-page",
+      "theme": "lavender",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://config.figma.com/",
+        "title": "Figma Config 2027",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-fuorisalone",
+      "name": "米兰设计周指南",
+      "url": "https://www.fuorisalone.it/en/",
+      "type": "旅行与活动",
+      "category": "城市活动",
+      "summary": "一座城市几百场活动的总入口：杂志、地点、日程分开，主办方提交活动的入口是导航里唯一有颜色的按钮。首屏下方有倒计时。",
+      "tags": [
+        "活动日程",
+        "地点",
+        "倒计时"
+      ],
+      "patterns": [
+        "时间线",
+        "目录导航",
+        "大字首屏"
+      ],
+      "styles": [
+        "几何",
+        "鲜明色彩"
+      ],
+      "takeaways": [
+        "参观者和主办方两种人，各有一条清楚的路",
+        "倒计时放在首屏边缘，不抢内容",
+        "活动没开始前，用杂志文章留住人"
+      ],
+      "caution": "倒计时结束后要换成“正在进行”或下一届的消息。",
+      "recipe": "event-page",
+      "theme": "sunset",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.fuorisalone.it/en/",
+        "title": "Fuorisalone.it - Design Guide 2027",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "白色导航里只有“推广你的活动”是黄色胶囊按钮，标志是黑圈黄底的字母 F。",
+          "首屏大图底部贴着一条深色倒计时，写着日期、天、时、分、秒。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-pentagram",
+      "name": "Pentagram",
+      "url": "https://www.pentagram.com/",
+      "type": "工作室",
+      "category": "独立设计公司",
+      "summary": "作品可以按行业找，也可以按设计类型找，两套分类都写成完整的清单。每个项目只有一个名字加一句话，说清做了什么。",
+      "tags": [
+        "品牌设计",
+        "作品检索",
+        "分类"
+      ],
+      "patterns": [
+        "分面筛选",
+        "作品网格",
+        "目录导航"
+      ],
+      "styles": [
+        "极简",
+        "编辑感"
+      ],
+      "takeaways": [
+        "客户按行业找，同行按类型找，两套都给",
+        "项目简介限制在一句话",
+        "分类名用平常的词，不造新词"
+      ],
+      "caution": "两套分类需要作品足够多，二十个以内用一套就好。",
+      "recipe": "portfolio-index",
+      "theme": "mono-paper",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.pentagram.com/",
+        "title": "independent design consultancy",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-hello-monday",
+      "name": "Hello Monday",
+      "url": "https://www.hellomonday.com/",
+      "type": "工作室",
+      "category": "数字创意",
+      "summary": "项目标题写成一句话，有的在讲道理，有的在卖关子，让人想点开。每个项目下面跟着可以点的分类。",
+      "tags": [
+        "互动网站",
+        "品牌",
+        "案例标题"
+      ],
+      "patterns": [
+        "作品网格",
+        "分面筛选"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "温暖"
+      ],
+      "takeaways": [
+        "项目标题写效果或主张，不只写客户名",
+        "分类标签放在作品下面，点了就能筛",
+        "自我介绍只用五六个词"
+      ],
+      "caution": "长标题要控制在两行内，否则网格会参差不齐。",
+      "recipe": "motion-showcase",
+      "theme": "sakura",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.hellomonday.com/",
+        "title": "Hello Monday",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-unseen-studio",
+      "name": "Unseen Studio",
+      "url": "https://unseen.co/",
+      "type": "工作室",
+      "category": "品牌与动态",
+      "summary": "菜单给四个入口编了号，第四个叫“世界”，可以拖着逛。需要长按的地方写着“按住”，声音开关一直在旁边。",
+      "tags": [
+        "三维",
+        "声音",
+        "编号菜单"
+      ],
+      "patterns": [
+        "交互实验",
+        "目录导航",
+        "作品网格"
+      ],
+      "styles": [
+        "深色",
+        "实验性"
+      ],
+      "takeaways": [
+        "不常见的操作要直接写出来：按住、拖动",
+        "声音默认可关，开关始终看得见",
+        "菜单编号，让少量入口也显得有分量"
+      ],
+      "caution": "沉浸式首页加载慢，要给赶时间的人一个直达作品的链接。",
+      "recipe": "motion-showcase",
+      "theme": "aurora-night",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://unseen.co/",
+        "title": "Brand, Digital & Motion",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-immersive-garden",
+      "name": "Immersive Garden",
+      "url": "https://immersive-g.com/",
+      "type": "工作室",
+      "category": "沉浸式网站",
+      "summary": "作品列表里，每个项目用一句邀请来介绍，再标明是“网站体验”还是“网上商店”。关于自己只说一句，其余全留给作品。",
+      "tags": [
+        "三维",
+        "品牌体验",
+        "奢侈品"
+      ],
+      "patterns": [
+        "大字首屏",
+        "作品网格",
+        "交互实验"
+      ],
+      "styles": [
+        "深色",
+        "编辑感"
+      ],
+      "takeaways": [
+        "用邀请的语气写简介：走进、揭开、跟随",
+        "标明作品的形式，客户能对号入座",
+        "少说自己，多放作品"
+      ],
+      "caution": "每个项目都像大片时，要留几个安静的页面让人喘口气。",
+      "recipe": "motion-showcase",
+      "theme": "neon",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://immersive-g.com/",
+        "title": "Immersive Garden",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-area-17",
+      "name": "AREA 17",
+      "url": "https://area17.com/",
+      "type": "工作室",
+      "category": "品牌与数字产品",
+      "summary": "导航下方就列出服务的行业，近况分成“新闻、想法、客户”三类，每条开头都标着是哪一类。",
+      "tags": [
+        "咨询",
+        "行业",
+        "近况"
+      ],
+      "patterns": [
+        "目录导航",
+        "社交证明",
+        "编辑排版"
+      ],
+      "styles": [
+        "极简",
+        "几何"
+      ],
+      "takeaways": [
+        "行业清单让客户迅速判断“懂不懂我”",
+        "动态分类写在每条开头，扫读很快",
+        "招聘信息写明几个职位、在哪座城市"
+      ],
+      "caution": "行业列得太多会显得什么都做，挑真正有案例的写。",
+      "recipe": "creative-studio",
+      "theme": "precision",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://area17.com/",
+        "title": "Brand, experience, and technology transformation",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-garden-eight",
+      "name": "Garden Eight",
+      "url": "https://garden-eight.com/",
+      "type": "工作室",
+      "category": "数字设计",
+      "summary": "页面文字极少，邮箱旁边直接是“复制到剪贴板”。中间一句会变化的“接下来我们能做什么”，像在自言自语。",
+      "tags": [
+        "日式",
+        "极少文字",
+        "互动"
+      ],
+      "patterns": [
+        "大字首屏",
+        "交互实验"
+      ],
+      "styles": [
+        "实验性",
+        "几何"
+      ],
+      "takeaways": [
+        "邮箱点一下就复制，比打开邮件软件更顺手",
+        "复制之后立刻告诉你“已复制”",
+        "页脚的年份、常见问题和社交链接压缩成一行"
+      ],
+      "caution": "文字太少时，搜索引擎和读屏用户得不到信息，要另外补上说明。",
+      "recipe": "motion-showcase",
+      "theme": "sunset",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://garden-eight.com/",
+        "title": "Garden Eight",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-takram",
+      "name": "Takram",
+      "url": "https://www.takram.com/",
+      "type": "工作室",
+      "category": "设计创新",
+      "summary": "从点心包装到火箭发射的状态系统都做，所以每个项目名后面都标着设计类型：品牌、数字产品、工业设计、设计工程。",
+      "tags": [
+        "设计工程",
+        "跨领域",
+        "日本"
+      ],
+      "patterns": [
+        "作品网格",
+        "分面筛选"
+      ],
+      "styles": [
+        "极简",
+        "几何"
+      ],
+      "takeaways": [
+        "做的事很杂时，给每件作品标上类型",
+        "一句话说出跨度，本身就是卖点",
+        "把实验性研究和商业项目放在同一份清单里"
+      ],
+      "caution": "类型控制在五六种以内，否则标签等于没标。",
+      "recipe": "portfolio-index",
+      "theme": "glacier",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.takram.com/",
+        "title": "Takram",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-monopo-london",
+      "name": "monopo london",
+      "url": "https://monopo.london/",
+      "type": "工作室",
+      "category": "创意代理",
+      "summary": "页脚写着三座城市此刻的时间，不用多说就交代了自己在哪、几点能联系。项目用“客户 ‣ 内容”的格式统一书写。",
+      "tags": [
+        "品牌",
+        "多城市",
+        "当地时间"
+      ],
+      "patterns": [
+        "大字首屏",
+        "作品网格"
+      ],
+      "styles": [
+        "实验性",
+        "编辑感"
+      ],
+      "takeaways": [
+        "把当地时间写出来，比写“全球办公”更实在",
+        "项目名统一格式，列表显得很整齐",
+        "先放三五个最近的作品，其余收进全部"
+      ],
+      "caution": "时间要按访问者的设备正确换算，写死就闹笑话。",
+      "recipe": "creative-studio",
+      "theme": "lavender",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://monopo.london/",
+        "title": "Tokyo-born design-driven creative agency",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-metalab",
+      "name": "Metalab",
+      "url": "https://www.metalab.com/",
+      "type": "工作室",
+      "category": "产品设计",
+      "summary": "自我介绍只有四个词：我们做界面。作品编成 1 到 24 的号码铺开，可以悬停，也可以拖。",
+      "tags": [
+        "产品设计",
+        "一句话介绍",
+        "拖动"
+      ],
+      "patterns": [
+        "大字首屏",
+        "作品网格",
+        "交互实验"
+      ],
+      "styles": [
+        "深色",
+        "极简"
+      ],
+      "takeaways": [
+        "一句话说完自己做什么，越短越有底气",
+        "用号码代替标题，把画面留给作品",
+        "操作提示只写两个词：悬停、拖动"
+      ],
+      "caution": "只剩号码时，读屏用户需要替代文字才能知道是什么。",
+      "recipe": "motion-showcase",
+      "theme": "precision",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.metalab.com/",
+        "title": "We make interfaces",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-stripe",
+      "name": "Stripe",
+      "url": "https://stripe.com/en-jp",
+      "type": "产品页",
+      "category": "支付平台",
+      "summary": "首屏一句话讲完“从第一笔到第十亿笔”，下面每一块功能都配一小片真实界面：账单、用量表、收款页。",
+      "tags": [
+        "支付",
+        "界面片段",
+        "企业"
+      ],
+      "patterns": [
+        "产品演示",
+        "功能网格",
+        "大字首屏"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "每个功能配一小块真界面，胜过图标",
+        "一句话同时照顾刚起步的人和大公司",
+        "注册按钮旁边给出更快的登录方式"
+      ],
+      "caution": "界面片段要用虚构数据，并随产品一起更新。",
+      "recipe": "saas-conversion",
+      "theme": "lavender",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://stripe.com/en-jp",
+        "title": "Financial Infrastructure to Grow Your Revenue",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-flighty",
+      "name": "Flighty",
+      "url": "https://flighty.com/",
+      "type": "产品页",
+      "category": "航班追踪",
+      "summary": "手机两侧飘着通知：妈妈落地了、登机口改了、可以值机了。不解释功能，直接给你看它会在什么时候帮上忙。",
+      "tags": [
+        "旅行应用",
+        "通知",
+        "场景"
+      ],
+      "patterns": [
+        "产品演示",
+        "大字首屏",
+        "社交证明"
+      ],
+      "styles": [
+        "极简",
+        "鲜明色彩"
+      ],
+      "takeaways": [
+        "用真实场景里的通知来介绍功能",
+        "按时间分段讲：起飞前、在机场、落地后",
+        "奖项缩成两枚小徽章放在标题下面"
+      ],
+      "caution": "通知越具体越可信，别写“您有一条新消息”。",
+      "recipe": "app-showcase",
+      "theme": "ocean",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://flighty.com/",
+        "title": "Live Flight Tracker",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "居中的黑色大标题下是两枚小奖章，手机放在正中，通知卡片从两侧淡出。",
+          "底部悬浮一条深色导航：起飞前、在机场、落地后、下载，当前项是黄色。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-mymind",
+      "name": "mymind",
+      "url": "https://mymind.com/",
+      "type": "产品页",
+      "category": "私人收藏",
+      "summary": "两句话的标题：“什么都记住，什么都不用整理。”接着把承诺写成一串“没有”：没有点赞、没有广告、没有协作。",
+      "tags": [
+        "收藏",
+        "隐私",
+        "反常规"
+      ],
+      "patterns": [
+        "大字首屏",
+        "渐进披露"
+      ],
+      "styles": [
+        "温暖",
+        "极简"
+      ],
+      "takeaways": [
+        "标题用一对反义词，好记也好懂",
+        "用“我们不做什么”来说明立场",
+        "给每个平台单独的安装按钮，不让人找"
+      ],
+      "caution": "列“没有”之前要先说清“有什么”。",
+      "recipe": "product-launch",
+      "theme": "sakura",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://mymind.com/",
+        "title": "the extension for your mind",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "大号衬线标题压在一个白色圆形上，四周是淡橙到淡粉的光晕。",
+          "副标题里“笔记、书签、灵感”是带颜色边框的小胶囊，注册按钮是橙红色。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-xiaoyuzhou",
+      "name": "小宇宙",
+      "url": "https://www.xiaoyuzhoufm.com/",
+      "type": "产品页",
+      "category": "播客应用",
+      "summary": "整个首页就是一张海报：大字横着写，行动竖着写，一支箭头把视线带到下载。全部信息一屏放完，不用滚动。",
+      "tags": [
+        "播客",
+        "海报",
+        "中文排版"
+      ],
+      "patterns": [
+        "大字首屏",
+        "产品演示"
+      ],
+      "styles": [
+        "几何",
+        "鲜明色彩"
+      ],
+      "takeaways": [
+        "中文可以竖排，拿来当页面的边框很漂亮",
+        "一屏讲完时，用箭头安排视线的顺序",
+        "下载按钮做成贴纸形状，比长条按钮更像邀请"
+      ],
+      "caution": "单屏海报在手机上要重新排版，不能直接缩小。",
+      "recipe": "app-showcase",
+      "theme": "glacier",
+      "evidence": {
+        "level": "browser-sampled",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.xiaoyuzhoufm.com/",
+        "title": "小宇宙",
+        "notes": "读取了首页文字，并在浏览器里看过桌面首屏；没有测试手机宽度、交互和内页。配方与配色是工作台的原创建议，不是原站复制或色值测量。",
+        "observations": [
+          "左上两行黑体大字，背后是巨大的蓝色圆形，两台手机从底部伸出。",
+          "右侧竖排“立即体验”，一支折线箭头指向粉色锯齿圆形的下载按钮。"
+        ]
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-clerk",
+      "name": "Clerk",
+      "url": "https://clerk.com/",
+      "type": "产品页",
+      "category": "登录服务",
+      "summary": "首屏放着能切换的登录、注册、头像菜单组件，看到的就是装上以后的样子。还给编程助手准备了一段可以复制的指令。",
+      "tags": [
+        "开发工具",
+        "登录",
+        "组件演示"
+      ],
+      "patterns": [
+        "产品演示",
+        "渐进披露",
+        "社交证明"
+      ],
+      "styles": [
+        "深色",
+        "几何"
+      ],
+      "takeaways": [
+        "卖组件就把真组件放在首屏",
+        "给编程助手写一段可复制的说明",
+        "安全功能配上“拦下了几次”的例子"
+      ],
+      "caution": "首屏的演示表单要标明是示例，免得有人真填。",
+      "recipe": "tool-demo",
+      "theme": "cyber",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://clerk.com/",
+        "title": "Auth and User Management",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-wise",
+      "name": "Wise",
+      "url": "https://wise.com/",
+      "type": "产品页",
+      "category": "跨境汇款",
+      "summary": "首屏直接是计算器：输入金额，立刻看到汇率、手续费、对方实收多少和几时到账。旁边写出和银行相比能省多少。",
+      "tags": [
+        "金融",
+        "计算器",
+        "费用透明"
+      ],
+      "patterns": [
+        "产品演示",
+        "实用信息优先",
+        "大字首屏"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "几何"
+      ],
+      "takeaways": [
+        "让人在首屏就算出自己的答案",
+        "费用拆开写，每一项都看得见",
+        "标题先说好处：更快、更省"
+      ],
+      "caution": "涉及金额的演示必须用真实数据或明确标为示例。",
+      "recipe": "saas-conversion",
+      "theme": "mint",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://wise.com/",
+        "title": "The international account",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-headspace",
+      "name": "Headspace",
+      "url": "https://www.headspace.com/",
+      "type": "产品页",
+      "category": "冥想与心理健康",
+      "summary": "内容先按此刻的困扰来分：睡不好、压力大、焦虑。个人、企业和专业人士分成三个入口，方案和价格各看各的。",
+      "tags": [
+        "健康",
+        "按需求",
+        "分流"
+      ],
+      "patterns": [
+        "任务入口",
+        "功能网格",
+        "定价对比"
+      ],
+      "styles": [
+        "温暖",
+        "鲜明色彩"
+      ],
+      "takeaways": [
+        "按用户当下的感受分类，不按课程编号",
+        "三类客户各走各的门，互不打扰",
+        "免费试用一直放在同一个位置"
+      ],
+      "caution": "涉及心理健康时，要写明什么情况应该寻求专业帮助。",
+      "recipe": "app-showcase",
+      "theme": "sunset",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://www.headspace.com/",
+        "title": "Mental Health App for Meditation & Sleep",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-monzo",
+      "name": "Monzo",
+      "url": "https://monzo.com/",
+      "type": "产品页",
+      "category": "数字银行",
+      "summary": "账户按年龄和关系来分：个人、两个人合用、16 岁以下、16 到 17 岁。每一种先用一句话说给谁用，再谈费用。",
+      "tags": [
+        "银行",
+        "产品选择",
+        "按人群"
+      ],
+      "patterns": [
+        "任务入口",
+        "定价对比",
+        "目录导航"
+      ],
+      "styles": [
+        "鲜明色彩",
+        "温暖"
+      ],
+      "takeaways": [
+        "产品很多时，按“谁来用”分最好懂",
+        "付费档写成“每月从多少起”，不藏价格",
+        "每个功能用一个动词短语：旅行不花手续费"
+      ],
+      "caution": "金融产品的条件和风险提示不能为了简洁而省掉。",
+      "recipe": "saas-conversion",
+      "theme": "terracotta",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://monzo.com/",
+        "title": "Open a Free Account",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
+      },
+      "rights": {
+        "type": "reference-only",
+        "note": "公开网站设计参考；未获得页面源码与品牌资产再分发授权。"
+      }
+    },
+    {
+      "id": "site-amie",
+      "name": "Amie",
+      "url": "https://amie.so/",
+      "type": "产品页",
+      "category": "会议笔记",
+      "summary": "不列功能，只列结果：散会后 47 秒内，纪要发出去了、客户资料更新了、下次会议约好了。旁边写明它能顶替哪几款工具。",
+      "tags": [
+        "效率工具",
+        "结果导向",
+        "替代"
+      ],
+      "patterns": [
+        "产品演示",
+        "社交证明",
+        "渐进披露"
+      ],
+      "styles": [
+        "极简",
+        "温暖"
+      ],
+      "takeaways": [
+        "用具体秒数和结果代替“高效”二字",
+        "直接写“可以替代谁”，省去比较的功夫",
+        "首屏顺手写上最近更新了什么"
+      ],
+      "caution": "写“替代某某”要实事求是，也别贬低对方。",
+      "recipe": "tool-demo",
+      "theme": "sakura",
+      "evidence": {
+        "level": "content-reviewed",
+        "checkedAt": "2026-12-22",
+        "url": "https://amie.so/",
+        "title": "AI Note Taker",
+        "notes": "读取了首页的文字、导航和栏目顺序；没有操作交互，也没有核对配色、动效与手机版。风格标签、配方和配色是工作台的原创建议，不代表原站代码或设计变量。"
       },
       "rights": {
         "type": "reference-only",

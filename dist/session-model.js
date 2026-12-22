@@ -1,11 +1,12 @@
 import {BLOCKS,TEMPLATES,createProject,validateProject,blockLabel} from './engine.js';
 import {anchorMap,isPlaceholder} from './publish-model.js';
+import {RECIPES} from './case-model.js';
 
 // DOM-free helpers behind navigation, shortcut labels, draft recovery and the pre-publish check.
 const VIEWS=['home','cases','library','builder','themes','fx','favorites','projects'];
-const SECTIONS=['blocks','templates','references','opensource','skills'];
-export function routeOf(view){return view.name==='library'?`library/${view.section||'blocks'}`:view.name}
-export function parseRoute(hash){const [name,section]=String(hash||'').replace(/^#\/?/,'').split('/');if(!name)return {name:'home'};if(!VIEWS.includes(name))return null;return name==='library'?{name,section:SECTIONS.includes(section)?section:'blocks'}:{name}}
+const SECTIONS=['blocks','templates','sources','references','opensource','skills'];
+export function routeOf(view){return view.name==='library'?`library/${view.section||'templates'}`:view.name}
+export function parseRoute(hash){const [name,section]=String(hash||'').replace(/^#\/?/,'').split('/');if(!name)return {name:'home'};if(!VIEWS.includes(name))return null;return name==='library'?{name,section:SECTIONS.includes(section)?section:'templates'}:{name}}
 
 // Copy is written once with "Ctrl / ⌘"; each visitor sees only the keys on their own keyboard.
 export function keyText(text,mac){const s=String(text);return mac?s.replace(/Ctrl ?\/ ?⌘/g,'Ctrl').replace(/Ctrl ?\+ ?Shift ?\+ ?/g,'⇧⌘').replace(/Ctrl(?: ?\+ ?| (?=[A-Z↵E]))/g,'⌘').replace(/Alt ?\+ ?/g,'⌥'):s.replace(/Ctrl ?\/ ?⌘/g,'Ctrl')}
@@ -21,7 +22,7 @@ export function pushRecent(list,project,at=Date.now()){const sig=signature(proje
 
 // ---------- pre-publish check ----------
 let samples=null;
-function sampleTexts(){if(samples)return samples;samples=new Set(['告诉我们你正在构思什么。此处为本地演示，不上传任何数据。','有意思的灵感与新鲜事。演示表单，不会发送邮件。','发送演示消息']);const add=p=>{for(const [k,v] of Object.entries(p))if(!['button','secondary'].includes(k)&&String(v).trim())samples.add(String(v).trim())};for(const b of BLOCKS)add(b.props);for(const t of TEMPLATES)for(const b of createProject(t.id).blocks)add(b.props);return samples}
+function sampleTexts(){if(samples)return samples;samples=new Set(['告诉我们你正在构思什么。此处为本地演示，不上传任何数据。','有意思的灵感与新鲜事。演示表单，不会发送邮件。','发送演示消息']);const add=p=>{for(const [k,v] of Object.entries(p))if(!['button','secondary'].includes(k)&&String(v).trim())samples.add(String(v).trim())};for(const b of BLOCKS)add(b.props);for(const t of TEMPLATES)for(const b of createProject(t.id).blocks)add(b.props);for(const r of RECIPES)for(const b of r.blocks)add(b.props);return samples}
 const SHOWCASE_ONLY={login:'登录面板只是展示，不能真的登录。','product-grid':'购物袋只是展示，不能真的下单。','booking-calendar':'预约日历只是展示，不会真的提交预约。','chat-demo':'对话框只是展示，不会真的回复访客。'};
 // Menus are generated from the sections on the page, so they never count as leftovers.
 const GENERATED={navbar:'subtitle',footer:'items','footer-giant':'items'};

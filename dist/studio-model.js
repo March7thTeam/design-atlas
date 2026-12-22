@@ -3,7 +3,7 @@ import {LIST_PROPS,BLOCKS,createBlock,validateProject} from './engine.js';
 export function writeWorkspaceAtomically(storage,locks,key,expected,text){
   if(!locks?.request)return Promise.reject(Error('当前浏览器暂不支持项目库保存。请下载项目 JSON 备份，或用最新版浏览器打开。'));
   return locks.request(key,{mode:'exclusive'},()=>{
-    if(storage.getItem(key)!==expected)throw Error('另一个标签页更新了项目库。请重新打开「我的项目」后再操作。');
+    if(storage.getItem(key)!==expected)throw Error('另一个标签页更新了项目库。请重新打开「项目」后再操作。');
     storage.setItem(key,text);
     if(storage.getItem(key)!==text)throw Error('项目库保存校验失败，请导出当前草稿。');
   });

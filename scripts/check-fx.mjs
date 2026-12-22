@@ -76,9 +76,20 @@ for(const b of MEDIA_BLOCKS){const p=createProject();p.blocks=[createBlock(b.id)
  const x=createProject();x.blocks=[createBlock(b.id)];for(const k of Object.keys(x.blocks[0].props))x.blocks[0].props[k]='<img src=x onerror=alert(1)>|<b>|"q"';check(!/<img src=x/.test(generateDocument(x)),'media module escapes '+b.id)}
 for(const id of ['photographer','boutique','motion-studio','analytics','link-in-bio','travel-journal'])check(TEMPLATES.some(t=>t.id===id)&&!generateDocument(createProject(id)).includes('undefined'),'template '+id);
 check(generateDocument(e,{editor:{mode:'edit',field:'title',token:'t'}}).includes('"field":"title"'),'editor receives the selected element');
-const shellCSS=(await Promise.all(['app.css','cases.css','studio.css','v3.css'].map(f=>readFile(new URL('../dist/'+f,import.meta.url),'utf8')))).join('\n'),tokens=await readFile(new URL('../dist/tokens.css',import.meta.url),'utf8');
-const used=new Set([...shellCSS.matchAll(/var\(--c-([0-9a-f]{6,8})\)/g)].map(m=>m[1])),[lightPart,darkPart]=tokens.split(':root[data-ui=dark]');
-check(used.size>400&&[...used].every(h=>lightPart.includes(`--c-${h}:`)&&darkPart.includes(`--c-${h}:`)),'every shell colour token has light and dark values');
+// v6: the workbench has one stylesheet, no colour of its own, and shows works only as real renders.
+const shellCSS=await readFile(new URL('../dist/atlas.css',import.meta.url),'utf8'),indexHTML=await readFile(new URL('../dist/index.html',import.meta.url),'utf8'),[shellRules,demoRules]=shellCSS.split('/* ---------- effect demos');
+check((indexHTML.match(/<link rel="stylesheet"/g)||[]).length===1&&indexHTML.includes('href="atlas.css"')&&!!demoRules,'the shell ships one stylesheet');
+check(!/gradient\(|backdrop-filter|text-shadow/.test(shellRules),'no gradients or glass in the shell');
+check(!/(?:^|\n)body\[data-place=home\]\{[^}]*--(?:tx|sel|ln)/.test(shellRules),'the home wall does not leak its ink into dialogs');
+const sizes=[...shellCSS.matchAll(/font-size:([^;}]+)/g)].map(m=>m[1]);check(sizes.every(x=>['12px','13px','15px','20px','28px','40px'].includes(x)||x.startsWith('clamp(40px,')),'type stays on the scale: '+[...new Set(sizes)].join());
+const lightVars=shellRules.slice(shellRules.indexOf(':root{'),shellRules.indexOf('}',shellRules.indexOf(':root{'))),darkVars=shellRules.slice(shellRules.indexOf(':root[data-ui=dark]{'),shellRules.indexOf('}',shellRules.indexOf(':root[data-ui=dark]{')));
+for(const v of ['--wall','--panel','--raise','--tx','--tx2','--ln','--sel','--on-sel','--danger','--lift'])check(lightVars.includes(v+':')&&darkVars.includes(v+':'),'token defined for light and dark: '+v);
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)},hexOf=(vars,k)=>{const h=vars.match(new RegExp('(?:^|[{;])'+k+':(#[0-9a-f]{3,6})'))[1];return h.length===4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h};
+for(const [mode,vars] of [['light',lightVars],['dark',darkVars]])for(const [a,b] of [['--tx','--wall'],['--tx2','--wall'],['--tx2','--panel'],['--tx','--raise'],['--sel','--panel'],['--on-sel','--sel'],['--danger','--raise']])check(ratio(hexOf(vars,a),hexOf(vars,b))>=4.5,`${mode} ${a} on ${b} is readable`);
+const shell=await import('../dist/shell-ui.js');
+for(const t of THEMES){const r=shell.roomOf(t);check(ratio(r.wall.toLowerCase(),r.ink)>=4.5,'room text is readable: '+t.id)}
+for(const t of TEMPLATES){const d=shell.stillDocument(createProject(t.id));check(!/<script/i.test(d)&&d.includes('Content-Security-Policy')&&!d.includes('undefined'),'still preview runs no script: '+t.id)}
+check(shell.stillDocument({...createProject(),customCSS:'</style><script>alert(1)</script>'}).split('</style>').length===2,'custom CSS cannot close the preview style');
 
 // v4: free editing of any element by child path.
 const fr=normalizeFree({x:12.6,y:-9999,rotate:400,scale:1,w:-5,opacity:150,z:3,color:'red',bg:'#ABCDEF',size:999,weight:450,align:'justify',lh:20,tracking:99,radius:-3,pad:12,border:3,borderColor:'#000000',shadow:'neon',blur:5,hidden:true,evil:'x'});
@@ -103,15 +114,15 @@ check(mq('max-width:760px','>:nth-child(2 of :not(.fx-bg,.fx-img,.fx-divider))>:
 check(EDITOR_JS.includes('snapTargets')&&EDITOR_JS.includes('ev.altKey')&&EDITOR_CSS.includes('.atlas-guide')&&EDITOR_CSS.includes('touch-action:none'),'editor ships smart guides, Alt to bypass and touch-safe handles');
 
 const offline=await readFile(new URL('../dist/offline.html',import.meta.url),'utf8');
-check(offline.includes('MEDIA_BLOCK_JS')&&offline.includes('--c-3d6655')&&offline.includes('data-ui'),'offline bundle contains 3.1 modules, tokens and theme bootstrap');
+check(offline.includes('MEDIA_BLOCK_JS')&&offline.includes('--wall:')&&offline.includes('data-ui'),'offline bundle contains 3.1 modules, tokens and theme bootstrap');
 check(offline.includes('createBuilderUI')&&offline.includes('FX_BLOCK_JS')&&offline.includes('.studio-bar'),'offline bundle contains v3 studio, effects and styles');
-// v5: Nova launchpad — every wizard goal points at real templates, and the wizard's project is a valid, personalised v1 project.
-const nova=await import('../dist/nova-ui.js');
-check(nova.GOALS.length===8&&nova.GOALS.every(g=>g.tpls.length>=2&&g.tpls.every(id=>TEMPLATES.some(t=>t.id===id))),'wizard goals map to existing templates');
-const np=nova.buildProject({tpl:'photographer',theme:'mint',name:'小林的镜头<script>'});
-check(np.name==='小林的镜头<script>'&&np.theme.id==='mint'&&np.blocks.find(b=>b.type==='navbar').props.title===np.name&&validateProject(JSON.parse(JSON.stringify(np))).blocks.length===np.blocks.length&&!generateDocument(np).includes('<script>'+'</'),'wizard project personalised, themed, valid and escaped');
-check(nova.buildProject({tpl:'saas',theme:'',name:'  '}).name===createProject('saas').name,'blank wizard name keeps template defaults');
-check(offline.includes('createNovaUI')&&offline.includes('.nv-wizard')&&offline.includes('data-nova="wizard"'),'offline bundle contains v5 launchpad, wizard and styles');
+// Home: every purpose points at real templates, and naming a sheet gives a valid, personalised v1 project.
+const home=await import('../dist/home-ui.js');
+check(home.GOALS.length===8&&home.GOALS.every(g=>g.tpls.length>=2&&g.tpls.every(id=>TEMPLATES.some(t=>t.id===id))),'home purposes map to existing templates');
+const np=home.buildProject({tpl:'photographer',theme:'mint',name:'窗边的镜头<script>'});
+check(np.name==='窗边的镜头<script>'&&np.theme.id==='mint'&&np.blocks.find(b=>b.type==='navbar').props.title===np.name&&validateProject(JSON.parse(JSON.stringify(np))).blocks.length===np.blocks.length&&!generateDocument(np).includes('<script>'+'</'),'named project is personalised, themed, valid and escaped');
+check(home.buildProject({tpl:'saas',theme:'',name:'  '}).name===createProject('saas').name,'a blank name keeps template defaults');
+check(offline.includes('createHomeUI')&&offline.includes('__atlasModules["shell-ui.js"]')&&offline.includes('atlas-plate')&&offline.includes('data-room-sheet')&&!/<link[^>]+stylesheet/.test(offline),'offline bundle contains the v6 home, plates and styles');
 
 {
 // v5.1: exported pages work for visitors — links resolve, forms can reach a mailbox, every sentence is editable.
@@ -127,9 +138,9 @@ for(const p of [...TEMPLATES.map(t=>createProject(t.id)),...recipePages]){const 
  const nav=p.blocks.find(b=>b.type==='navbar');if(nav){const menu=[...html.slice(html.indexOf('nav-links'),html.indexOf('</nav>')).matchAll(/href="([^"]+)" data-nav-link/g)].map(m=>m[1]);check(menu.length>0&&menu.every(x=>x!=='#top')&&new Set(menu).size===menu.length,'menu entries lead to different sections: '+p.name)}}
 const dup=createProject('saas');dup.blocks.push(createBlock('pricing'));dup.blocks[0].hidden=true;check([...pub.anchorMap(dup.blocks).values()].join().endsWith('footer,pricing-2')&&!pub.anchorMap(dup.blocks).has(dup.blocks[0].uid),'anchors are readable, unique and skip hidden blocks');
 // Runtime: the form hands the message to the visitor's mail app once published, and only explains itself in a preview.
-function linkRuntime(protocol){const on={},toastEl={textContent:'',classList:{add(){},remove(){}}},location={protocol,hash:'',href:''};new Script(pub.LINK_JS).runInNewContext({location,setTimeout:()=>0,clearTimeout(){},encodeURIComponent,decodeURIComponent,FormData:class{*[Symbol.iterator](){yield ['姓名','小林'];yield ['想法','a&b']}},addEventListener(){},scrollTo(){},matchMedia:()=>({matches:true}),document:{title:'我的站',querySelector:()=>toastEl,querySelectorAll:()=>[],addEventListener:(t,f)=>(on[t]??=[]).push(f)}});const form={dataset:{mail:'me@a.cn'},matches:()=>true,querySelector:()=>null};let stopped=0;on.submit.forEach(f=>f({target:form,preventDefault(){stopped++}}));return {location,toast:toastEl.textContent,stopped}}
+function linkRuntime(protocol){const on={},toastEl={textContent:'',classList:{add(){},remove(){}}},location={protocol,hash:'',href:''};new Script(pub.LINK_JS).runInNewContext({location,setTimeout:()=>0,clearTimeout(){},encodeURIComponent,decodeURIComponent,FormData:class{*[Symbol.iterator](){yield ['姓名','访客'];yield ['想法','a&b']}},addEventListener(){},scrollTo(){},matchMedia:()=>({matches:true}),document:{title:'我的站',querySelector:()=>toastEl,querySelectorAll:()=>[],addEventListener:(t,f)=>(on[t]??=[]).push(f)}});const form={dataset:{mail:'me@a.cn'},matches:()=>true,querySelector:()=>null};let stopped=0;on.submit.forEach(f=>f({target:form,preventDefault(){stopped++}}));return {location,toast:toastEl.textContent,stopped}}
 const live=linkRuntime('https:'),inside=linkRuntime('about:');
-check(live.stopped===1&&live.location.href==='mailto:me@a.cn?subject='+encodeURIComponent('来自「我的站」的留言')+'&body='+encodeURIComponent('姓名：小林\n想法：a&b'),'published form opens a prefilled mail');
+check(live.stopped===1&&live.location.href==='mailto:me@a.cn?subject='+encodeURIComponent('来自「我的站」的留言')+'&body='+encodeURIComponent('姓名：访客\n想法：a&b'),'published form opens a prefilled mail');
 check(inside.location.href===''&&inside.toast.includes('me@a.cn'),'preview explains the form instead of leaving the page');
 // Every formerly fixed sentence has a field, and any other sentence can be swapped safely.
 for(const id of ['features','pricing','testimonials','faq','footer','footer-giant','gallery','profile','bento','timeline','tabs']){const p=createProject();p.blocks=[createBlock(id)];const b=p.blocks[0],key=b.props.items!==undefined?'items':'button',sep=key==='items'?'\n':',';b.props[key]=b.props[key].split(sep).map((r,i)=>r.split('|').map((c,j)=>id==='pricing'&&j===1?c:id==='gallery'&&j===2?c:`改${i}${j}`).join('|')).join(sep);const h=generateParts(p).html;check(b.props[key].split(sep).slice(0,3).every((r,i)=>h.includes(`改${i}0`)),'list content is editable: '+id)}
@@ -137,11 +148,11 @@ const sw=createProject();sw.blocks=[createBlock('pricing')];sw.blocks[0].texts={
 check(EDITOR_JS.includes("'@text'")&&EDITOR_JS.includes('data-cell')&&editorProps(sw.blocks[0])['@text'].v['最受欢迎']==='<b>推荐</b>','editor receives swapped copy');
 const free=createProject();free.blocks=[createBlock('pricing')];free.blocks[0].props.items='定制|面议|按需报价|一对一沟通';const fr=generateParts(free).html;check(fr.includes('>面议</span>')&&!fr.includes('data-price')&&!fr.includes('data-billing'),'non-numeric prices show as written, without the yearly switch');
 // Swapping layouts maps columns by meaning.
-const tm=createProject();tm.blocks=[createBlock('testimonials')];tm.blocks[0].links={button:'#top'};const wall=replaceProjectBlock(tm,tm.blocks[0].uid,'team-grid').blocks[0];check(wall.props.items.startsWith('Lin|')&&wall.links.button==='#top','layout swap keeps people and links');
+const tm=createProject();tm.blocks=[createBlock('testimonials')];tm.blocks[0].links={button:'#top'};const wall=replaceProjectBlock(tm,tm.blocks[0].uid,'team-grid').blocks[0];check(wall.props.items.startsWith('独立设计师|')&&wall.links.button==='#top','layout swap keeps people and links');
 check(replaceProjectBlock(tm,tm.blocks[0].uid,'faq').blocks[0].props.items===BLOCKS.find(b=>b.id==='faq').props.items,'layout swap never pours names into questions');
 // Navigation, shortcuts, draft recovery and the pre-publish report.
 for(const h of ['home','library/templates','builder','projects'])check(ses.routeOf(ses.parseRoute('#'+h))===h,'route round trip '+h);
-check(ses.parseRoute('').name==='home'&&ses.parseRoute('#nope')===null&&ses.parseRoute('#library/x').section==='blocks','unknown routes are handled');
+check(ses.parseRoute('').name==='home'&&ses.parseRoute('#nope')===null&&ses.parseRoute('#library/x').section==='templates','unknown routes are handled');
 check(ses.keyText('按 Ctrl / ⌘ + Z，Ctrl+Shift+Z，Ctrl K',true)==='按 ⌘Z，⇧⌘Z，⌘K'&&ses.keyText('按 Ctrl / ⌘ + Z',false)==='按 Ctrl + Z','shortcuts match the keyboard');
 const d1=createProject('saas');d1.name='一';const d2=createProject('studio');d2.name='二';let list=ses.pushRecent(ses.pushRecent([],d1,1),d2,2);check(list.map(x=>x.project.name).join()==='二,一'&&ses.pushRecent(list,JSON.parse(JSON.stringify(d1)),3).length===2,'recent drafts are newest first and deduplicated');
 for(let i=0;i<9;i++){const p=createProject();p.name='草稿'+i;list=ses.pushRecent(list,p,10+i)}check(list.length===ses.RECENT_LIMITS.count&&ses.readRecent(JSON.stringify(list)).length===list.length&&ses.readRecent('{bad').length===0&&ses.readRecent('[{"id":1}]').length===0,'recent drafts are capped and damaged storage is ignored');
@@ -151,6 +162,6 @@ const report=ses.publishCheck(lv),kinds=(r,t)=>r.filter(x=>x.uid===lv.blocks.fin
 check(kinds(report,'footer').includes('contact')&&!kinds(report,'contact').includes('form')&&kinds(ses.publishCheck(createProject('studio')),'x').length===0&&ses.publishCheck(createProject('studio')).some(x=>x.kind==='form'),'publish check finds placeholders and unwired forms');
 const gone=createProject('saas');gone.blocks[1].links={button:'#gallery'};check(ses.publishCheck(gone).some(x=>x.kind==='link'&&x.uid===gone.blocks[1].uid),'publish check finds links to removed sections');
 const done={...createProject(),blocks:[createBlock('hero-editorial')]};for(const k of Object.keys(done.blocks[0].props))done.blocks[0].props[k]='我自己的文字';check(ses.publishCheck(done).length===0,'a finished page passes the publish check');
-check(offline.includes('__atlasModules["publish-model.js"]')&&offline.includes('__atlasModules["session-model.js"]')&&offline.includes('.nv-export')&&offline.includes('popover="manual"'),'offline bundle contains 5.1 modules and styles');
+check(offline.includes('__atlasModules["publish-model.js"]')&&offline.includes('__atlasModules["session-model.js"]')&&offline.includes('.export-side')&&offline.includes('popover="manual"'),'offline bundle contains 5.1 modules and styles');
 }
 console.log(JSON.stringify({status:'PASS',assertions,blocks:BLOCKS.length,newBlocks:FX_BLOCKS.length+MEDIA_BLOCKS.length,templates:TEMPLATES.length,themes:THEMES.length,effects:Object.fromEntries(Object.entries(FX_OPTIONS).map(([k,v])=>[k,v.length-1]))},null,2));

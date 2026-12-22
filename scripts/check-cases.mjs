@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Script} from 'node:vm';
-import {BLOCKS,THEMES,createProject,createBlock,validateProject,generateDocument} from '../dist/engine.js';
+import {BLOCKS,THEMES,TEMPLATES,createProject,createBlock,validateProject,generateDocument} from '../dist/engine.js';
 import {EXTRA_BLOCKS} from '../dist/pattern-engine.js';
-import {RECIPES,CASE_PACK_KIND,emptyCasePack,validateRecipe,validateCase,validateCasePack,mergeCasePacks,filterCases,recipePlan,publicURL} from '../dist/case-model.js';
+import {RECIPES,CASE_TYPES,LIBRARY_TYPES,CASE_PACK_KIND,emptyCasePack,validateRecipe,validateCase,validateCasePack,mergeCasePacks,filterCases,recipePlan,publicURL} from '../dist/case-model.js';
 import {backupUnreadablePack} from '../dist/case-ui.js';
+import {LANGS,MORE,readSources,filterSources} from '../dist/source-model.js';
 let assertions=0;const check=(v,m)=>{assert.ok(v,m);assertions++},reject=(fn,m)=>{assert.throws(fn,undefined,m);assertions++};
 const registry={blocks:BLOCKS,themes:THEMES};
 const catalog=JSON.parse(await readFile(new URL('../dist/data/site-cases.json',import.meta.url)));
 const cases=catalog.cases.map(c=>validateCase(c,registry,RECIPES));
-check(cases.length>=80,'substantial catalog expansion');
+check(cases.length>=110,'substantial catalog expansion');
 check(new Set(cases.map(c=>c.id)).size===cases.length,'unique case IDs');
 check(new Set(cases.map(c=>new URL(c.url).hostname.replace(/^www\./,''))).size===cases.length,'distinct website origins');
-check(cases.filter(c=>['个人网站','作品集'].includes(c.type)).length>=35,'personal website coverage');
 check(cases.filter(c=>c.type==='产品页').length>=35,'product coverage');
 check(cases.every(c=>c.takeaways.length>=3&&c.evidence.checkedAt),'traceable, useful per-case notes');
 for(const r of RECIPES){const recipe=validateRecipe(r,registry),base=createProject();base.customCSS='/* preserved */';const frozen=JSON.stringify(base);for(const mode of ['theme','append','replace']){const plan=recipePlan(base,recipe,mode,registry);check(JSON.stringify(base)===frozen,'plan must not mutate original '+mode);check(plan.existingBlocks.length===(mode==='replace'?0:base.blocks.length),'existing blocks '+mode);check(plan.newBlocks.length===(mode==='theme'?0:r.blocks.length),'new blocks '+mode);if(mode!=='replace')check(plan.existingBlocks[0].uid===base.blocks[0].uid,'existing UID preserved');if(mode==='append')check(plan.theme.id===base.theme.id&&plan.customCSS===base.customCSS,'append keeps current theme and CSS');}}
@@ -36,6 +36,21 @@ for(const b of EXTRA_BLOCKS){const p=createProject();p.blocks=[createBlock(b.id)
 const escaped=createProject();escaped.blocks=[createBlock('project-index')];escaped.blocks[0].props.items='0|2026|<img src=x onerror=alert(1)>|Text';check(generateDocument(escaped).includes('&lt;img'),'pattern field escaping');
 const v1={version:1,name:'Old project',theme:null,blocks:[{type:'hero-editorial',props:{title:'旧项目'},hidden:false}],customCSS:''};check(validateProject(v1).blocks[0].props.title==='旧项目','v1 and null-theme compatibility');
 const memory=new Map([['design-atlas.case-pack.v2','{broken']]);const storage={getItem:key=>memory.get(key)??null,setItem:(key,value)=>memory.set(key,value)};const recoveryKey=backupUnreadablePack(storage,'{broken');check(memory.get(recoveryKey)==='{broken'&&memory.get('design-atlas.case-pack.v2')==='{broken','unreadable raw data preserved before commit');check(memory.get('design-atlas.case-pack.v2.recovery.latest')===recoveryKey,'recovery backup remains discoverable');reject(()=>backupUnreadablePack({getItem:()=>'{broken',setItem:()=>{throw Error('quota')}},'{broken'),'backup failure blocks overwrite');
-const offline=await readFile(new URL('../dist/offline.html',import.meta.url),'utf8');check(offline.includes('design-atlas.case-pack')&&offline.includes(cases[79].id),'new code and all cases embedded');
+const offline=await readFile(new URL('../dist/offline.html',import.meta.url),'utf8');check(offline.includes('design-atlas.case-pack')&&cases.every(c=>offline.includes(c.id)),'new code and all cases embedded');
+// The library holds no site that belongs to one person; what people add themselves may still use those two types.
+check(cases.every(c=>LIBRARY_TYPES.includes(c.type))&&LIBRARY_TYPES.every(type=>cases.some(c=>c.type===type)),'library covers its own types and nothing personal');
+for(const type of CASE_TYPES.filter(x=>!LIBRARY_TYPES.includes(x))){const mine=validateCasePack({...pack,cases:[{...sample,type}]},registry).cases;check(mine[0].type===type&&filterCases([...cases,...mine],{type}).length===1,'own entries keep the type '+type)}
+const samples=JSON.stringify([BLOCKS.map(b=>b.defaults||b.props),TEMPLATES.map(t=>createProject(t.id).blocks.map(b=>b.props)),RECIPES.map(r=>r.blocks)]);
+check(!/[小阿老][林陈王李张刘周赵吴黄]|\bLin\b/.test(samples),'sample copy names no person');
+// ---------- the directory of public design sites ----------
+const directory=JSON.parse(await readFile(new URL('../dist/data/design-sites.json',import.meta.url))),shelf=readSources(directory),sites=shelf.items;
+check(directory.sites.length>=160&&sites.length===directory.sites.length,'every source row is readable');
+check(new Set(sites.map(s=>s.id)).size===sites.length&&new Set(sites.map(s=>s.url)).size===sites.length,'unique source ids and addresses');
+check(shelf.groups.length===15&&shelf.groups.every(g=>g.lead&&sites.some(s=>s.category===g.name)),'every source group is explained and filled');
+for(const s of sites){check(publicURL(s.url)&&s.description.length>5&&s.tip.length>5&&LANGS[s.lang]&&/^\d{4}-\d\d-\d\d$/.test(s.verifiedAt),'source is complete: '+s.id);check(!['free','credit'].includes(s.use)||s.license,'reusable source names its licence: '+s.id);check(!s.licenseUrl||publicURL(s.licenseUrl),'licence link: '+s.id);check(s.blocks.every(id=>BLOCKS.some(b=>b.id===id)),'source points at real blocks: '+s.id)}
+for(const m of Object.values(MORE))check(shelf.groups.some(g=>g.name===m.group)&&m.ids.every(id=>sites.some(s=>s.id===id)),'shelf links lead somewhere: '+m.group);
+check(filterSources(sites,{group:'图标'}).every(s=>s.category==='图标')&&filterSources(sites,{use:'free',lang:'zh'}).every(s=>s.use==='free'&&s.lang==='zh')&&filterSources(sites,{q:'可直接用 图标'}).length>3&&!filterSources(sites,{q:'zzzz-nope'}).length,'source filters');
+check(readSources(null).items.length===0&&readSources({groups:[{name:'甲'}],sites:[{id:'x',name:'x',url:'http://x.com',category:'甲',use:'free'}]}).items.length===0,'bad source data is ignored');
+check(sites.every(s=>offline.includes(JSON.stringify(s.url).slice(1,-1))),'offline bundle contains every source');
 check(!JSON.stringify(catalog).match(/C:\\Users|luomo0712|sk-proj-|Bearer /i),'no local identity or credentials in case catalog');
-console.log(JSON.stringify({status:'PASS',assertions,cases:cases.length,recipes:RECIPES.length,newModules:EXTRA_BLOCKS.length},null,2));
+console.log(JSON.stringify({status:'PASS',assertions,cases:cases.length,sources:sites.length,recipes:RECIPES.length,newModules:EXTRA_BLOCKS.length},null,2));

@@ -304,54 +304,57 @@ if(cursor){addEventListener('pointerdown',()=>cursor.classList.add('press'));add
 // Injected only into the builder canvas. The canvas is a sandboxed iframe; all edits are proposals that the workbench validates.
 export const EDITOR_CSS=String.raw`
 html[data-atlas-mode=edit] main>section{cursor:default}
-html[data-atlas-mode=edit] main>section:hover{outline:1.5px dashed color-mix(in srgb,#5b8cff 70%,transparent);outline-offset:-1.5px}
-html[data-atlas-mode=edit] main>section.atlas-selected{outline:2px solid #4f7cff;outline-offset:-2px}
+html[data-atlas-mode=edit] main>section:hover{outline:1px solid #2563ff88;outline-offset:-1px}
+html[data-atlas-mode=edit] main>section.atlas-selected{outline:2px solid #2563ff;outline-offset:-2px}
 html[data-atlas-mode=edit] .fx-intro,html[data-atlas-mode=edit] .fx-cursor{display:none!important}
 .atlas-ui{all:initial;position:fixed;z-index:2147483000;font:500 12px/1.2 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff;pointer-events:none}
-.atlas-tag{background:#4f7cff;padding:5px 9px;border-radius:7px 7px 7px 0;box-shadow:0 6px 18px -6px #1d3a8a88;white-space:nowrap;display:flex;gap:6px;align-items:center}
-.atlas-tag.hover{background:#1f2430e6}
-.atlas-bar{display:flex;gap:2px;padding:4px;border-radius:11px;background:#14171ff2;box-shadow:0 12px 30px -8px #0009,0 0 0 1px #ffffff14;pointer-events:auto}
-.atlas-bar button{all:unset;cursor:pointer;color:#e9ecf5;width:30px;height:28px;display:grid;place-items:center;border-radius:7px;font-size:14px}
+.atlas-tag{background:#2563ff;padding:5px 9px;border-radius:4px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.atlas-tag.hover{background:#15171ae6}
+.atlas-bar{display:flex;gap:2px;padding:3px;border-radius:8px;background:#15171a;box-shadow:0 10px 26px -10px #0009,0 0 0 1px #ffffff1f;pointer-events:auto}
+.atlas-bar button{all:unset;cursor:pointer;color:#e9ecf5;width:30px;height:28px;display:grid;place-items:center;border-radius:6px}.atlas-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .atlas-bar button:hover{background:#ffffff1f}.atlas-bar button[data-a=remove]:hover{background:#ff5d5d33;color:#ffb4b4}
-.atlas-bar button[data-a=drag]{cursor:grab;font-size:15px;letter-spacing:-2px}
+.atlas-bar button[data-a=drag]{cursor:grab}
 .atlas-bar i{width:1px;margin:5px 3px;background:#ffffff22}
-.atlas-line{height:4px;border-radius:4px;background:#4f7cff;box-shadow:0 0 0 3px #4f7cff40}
-.atlas-line::before,.atlas-line::after{content:'';position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#4f7cff}.atlas-line::before{left:-6px}.atlas-line::after{right:-6px}
-.atlas-line span{position:absolute;left:50%;top:-30px;translate:-50% 0;background:#4f7cff;padding:5px 10px;border-radius:20px;white-space:nowrap}
-.atlas-ghost{background:#4f7cff;padding:9px 14px;border-radius:10px;box-shadow:0 18px 40px -10px #1d3a8a99;rotate:-2deg}
+.atlas-line{height:3px;background:#2563ff}
+.atlas-line::before,.atlas-line::after{content:'';position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#2563ff}.atlas-line::before{left:-6px}.atlas-line::after{right:-6px}
+.atlas-line span{position:absolute;left:50%;top:-30px;translate:-50% 0;background:#2563ff;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.atlas-ghost{background:#2563ff;padding:9px 14px;border-radius:8px}
 main>section.atlas-dragging{opacity:.35}
-[data-atlas-editing]{outline:2px solid #4f7cff!important;outline-offset:4px;border-radius:3px;cursor:text;background-clip:padding-box;caret-color:#4f7cff}
-[data-atlas-editing]:focus{outline-color:#4f7cff}
-.atlas-empty{min-height:70vh;display:grid;place-items:center;text-align:center;margin:24px;border:2px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:22px;color:var(--muted);font-size:14px;line-height:1.8}
-.atlas-empty b{display:block;font-size:44px;color:var(--accent);font-weight:400}
+[data-atlas-editing]{outline:2px solid #2563ff!important;outline-offset:4px;border-radius:3px;cursor:text;background-clip:padding-box;caret-color:#2563ff}
+[data-atlas-editing]:focus{outline-color:#2563ff}
+html:has([data-atlas-editing]) :is(.atlas-ff,.atlas-fh,.atlas-bar){visibility:hidden}
+.atlas-empty{min-height:70vh;display:grid;place-items:center;text-align:center;margin:24px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:14px;color:var(--muted);font-size:14px;line-height:1.8}
+.atlas-empty b{display:block;font-size:28px;color:var(--ink);font-weight:600}
 html[data-atlas-mode=edit] .atlas-text-hit{cursor:text}
 
 .atlas-el-on{outline:none}
-.atlas-ff{border:1.5px solid #ff6a3d;border-radius:3px;box-shadow:0 0 0 4px #ff6a3d22;pointer-events:none}
-.atlas-ff i{position:absolute;width:12px;height:12px;background:#fff;border:2px solid #ff6a3d;border-radius:3px;pointer-events:auto;box-sizing:border-box}
+.atlas-ff{border:1.5px solid #2563ff;border-radius:2px;pointer-events:none}
+.atlas-ff i{position:absolute;width:12px;height:12px;background:#fff;border:2px solid #2563ff;border-radius:3px;pointer-events:auto;box-sizing:border-box}
 .atlas-ff .ff-r{right:-7px;top:50%;height:24px;margin-top:-12px;border-radius:6px;cursor:ew-resize}
 .atlas-ff .ff-s{right:-8px;bottom:-8px;cursor:nwse-resize}
 .atlas-ff .ff-rot{left:50%;top:-32px;margin-left:-6px;border-radius:50%;cursor:grab}
-.atlas-ff .ff-rot::after{content:'';position:absolute;left:3px;top:10px;width:1.5px;height:20px;background:#ff6a3d}
-.atlas-ff .ff-tag{position:absolute;left:-1.5px;bottom:calc(100% + 6px);background:#ff6a3d;color:#fff;padding:3px 8px;border-radius:6px;white-space:nowrap;font-size:11px}
+.atlas-ff .ff-rot::after{content:'';position:absolute;left:3px;top:10px;width:1.5px;height:20px;background:#2563ff}
+.atlas-ff .ff-tag{position:absolute;left:-1.5px;bottom:calc(100% + 6px);background:#2563ff;color:#fff;padding:3px 8px;border-radius:6px;white-space:nowrap;font-size:11px}
 .atlas-ff.top .ff-tag{bottom:auto;top:calc(100% + 6px)}
-.atlas-fh{border:1.5px dashed #ff6a3d;border-radius:3px;pointer-events:none;opacity:.8}
-.atlas-guide{background:#ff2d92;box-shadow:0 0 0 .5px #ff2d9255}.atlas-guide.v{width:1px}.atlas-guide.h{height:1px}
-.atlas-guide::before,.atlas-guide::after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:#ff2d92}.atlas-guide.v::before,.atlas-guide.v::after{left:-2px}.atlas-guide.v::before{top:-2px}.atlas-guide.v::after{bottom:-2px}.atlas-guide.h::before,.atlas-guide.h::after{top:-2px}.atlas-guide.h::before{left:-2px}.atlas-guide.h::after{right:-2px}
+.atlas-fh{border:1.5px dashed #2563ff;border-radius:3px;pointer-events:none;opacity:.8}
+.atlas-guide{background:#2563ff;box-shadow:0 0 0 .5px #2563ff55}.atlas-guide.v{width:1px}.atlas-guide.h{height:1px}
+.atlas-guide::before,.atlas-guide::after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:#2563ff}.atlas-guide.v::before,.atlas-guide.v::after{left:-2px}.atlas-guide.v::before{top:-2px}.atlas-guide.v::after{bottom:-2px}.atlas-guide.h::before,.atlas-guide.h::after{top:-2px}.atlas-guide.h::before{left:-2px}.atlas-guide.h::after{right:-2px}
 html[data-atlas-mode=edit] .atlas-free-on,.atlas-ff i,.atlas-pad,.atlas-bar button[data-a=drag]{touch-action:none}
 html[data-atlas-mode=edit] .atlas-free-on{cursor:move}
-.atlas-drop-target{outline:3px solid #4f7cff!important;outline-offset:-3px;box-shadow:inset 0 0 0 9999px #4f7cff22!important}
-.atlas-pad{pointer-events:auto;cursor:ns-resize;width:46px;height:12px;border-radius:10px;background:#4f7cff;border:2px solid #fff;box-shadow:0 4px 12px #1d3a8a55;display:flex;justify-content:center}
-.atlas-pad span{position:absolute;top:16px;background:#14171ff2;padding:4px 8px;border-radius:7px;white-space:nowrap;display:none}
+.atlas-drop-target{outline:3px solid #2563ff!important;outline-offset:-3px;box-shadow:inset 0 0 0 9999px #2563ff22!important}
+.atlas-pad{pointer-events:auto;cursor:ns-resize;width:46px;height:12px;border-radius:6px;background:#2563ff;border:2px solid #fff;display:flex;justify-content:center}
+.atlas-pad span{position:absolute;top:16px;background:#15171a;padding:4px 8px;border-radius:7px;white-space:nowrap;display:none}
 .atlas-pad.on span{display:block}
-html[data-atlas-mode=edit] main>section.atlas-selected [data-media]:hover{outline:1.5px dashed #4f7cff;outline-offset:-2px;cursor:copy}
+html[data-atlas-mode=edit] main>section.atlas-selected [data-media]:hover{outline:1.5px dashed #2563ff;outline-offset:-2px;cursor:copy}
+/* While an element inside is selected, the block steps back to a hairline. */
+html[data-atlas-mode=edit]:has(.atlas-ff:not([hidden])) main>section.atlas-selected{outline-width:1px;outline-offset:-1px}
 `;
 
 export const EDITOR_JS=String.raw`
 (()=>{const ED=window.__ATLAS_EDITOR__;if(!ED)return;const root=document.documentElement;root.dataset.atlasMode=ED.mode;const edit=ED.mode==='edit';
 const post=m=>parent.postMessage(Object.assign({atlas:ED.token},m),'*');
 const ui=(cls,html='')=>{const el=document.createElement('div');el.className='atlas-ui '+cls;el.innerHTML=html;el.hidden=true;document.body.append(el);return el};
-const tag=ui('atlas-tag hover'),sel=ui('atlas-tag'),bar=ui('atlas-bar','<button data-a="drag" title="拖动排序">⋮⋮</button><i></i><button data-a="up" title="上移 Alt+↑">↑</button><button data-a="down" title="下移 Alt+↓">↓</button><button data-a="duplicate" title="复制 Ctrl+D">⧉</button><button data-a="add" title="在下方添加模块">＋</button><button data-a="replay" title="重播动效">▶</button><button data-a="hide" title="隐藏">◐</button><i></i><button data-a="remove" title="删除 Delete">✕</button>'),line=ui('atlas-line','<span>放到这里</span>'),ghost=ui('atlas-ghost');
+const tag=ui('atlas-tag hover'),sel=ui('atlas-tag'),bar=ui('atlas-bar','<button data-a="drag" title="拖动排序" aria-label="拖动排序"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></svg></button><i></i><button data-a="up" title="上移 Alt+↑" aria-label="上移"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button><button data-a="down" title="下移 Alt+↓" aria-label="下移"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><button data-a="duplicate" title="复制 Ctrl+D" aria-label="复制"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button data-a="add" title="在下方添加模块" aria-label="在下方添加模块"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-a="replay" title="重播动效" aria-label="重播动效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg></button><button data-a="hide" title="隐藏" aria-label="隐藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M10 5.2A9 9 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.6M6.4 7.2A16 16 0 0 0 2 12s4 7 10 7c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><i></i><button data-a="remove" title="删除 Delete" aria-label="删除"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>'),line=ui('atlas-line','<span>放到这里</span>'),ghost=ui('atlas-ghost');
 const padT=ui('atlas-pad','<span></span>'),padB=ui('atlas-pad','<span></span>');
 let selEl=ED.field||'',padDrag=null,dropEl=null,selFree=ED.free||'',fdrag=null,swallow=false,hoverEl=null;
 const ff=ui('atlas-ff','<span class="ff-tag"></span><i class="ff-r" data-h="w" title="拖动改宽度"></i><i class="ff-s" data-h="s" title="拖动缩放"></i><i class="ff-rot" data-h="r" title="拖动旋转"></i>'),fh=ui('atlas-fh');
@@ -446,6 +449,6 @@ addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data||{};if
 document.addEventListener('keydown',e=>{if(editing){if(e.key==='Escape'){e.preventDefault();finish(false);editing=null}else if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();finish(true)}return}
  if(e.target.matches('input,textarea,select,[contenteditable]'))return;const k=e.key,mod=e.ctrlKey||e.metaKey;const fe=edit&&freeEl();
  if(fe&&!mod&&!e.altKey){if(/^Arrow/.test(k)){e.preventDefault();const c=cur(fe),st=e.shiftKey?10:1,x=c.x+(k==='ArrowLeft'?-st:k==='ArrowRight'?st:0),y=c.y+(k==='ArrowUp'?-st:k==='ArrowDown'?st:0);live(fe);fe.style.translate=x+'px '+y+'px';schedule();sendFree({x,y});return}if(k==='Delete'||k==='Backspace'){e.preventDefault();sendFree({hidden:true});return}if(k==='Escape'){e.preventDefault();const s=byId(selected),p=fe.parentElement;selectFree(s,p&&p!==s&&s.contains(p)?p:null);return}}if(edit&&!mod&&!e.altKey&&/^Arrow(Up|Down)$/.test(k)){const list=sections(),i=list.indexOf(byId(selected)),n=list[Math.max(0,Math.min(list.length-1,i+(k==='ArrowUp'?-1:1)))];if(n){e.preventDefault();select(n.dataset.blockId,true,false,'');post({type:'atlas-select',uid:n.dataset.blockId})}return}if(['Delete','Backspace','Escape'].includes(k)||mod&&/^[zydcvse]$/i.test(k)||e.altKey&&/^Arrow(Up|Down)$/.test(k)){e.preventDefault();post({type:'atlas-key',key:k,mod,shift:e.shiftKey,alt:e.altKey})}});
-if(!sections().length&&edit){const m=document.querySelector('main');if(m)m.insertAdjacentHTML('beforeend','<div class="atlas-empty"><div><b>✳</b>画布还空着。<br>从左侧把组件拖到这里，或点击组件直接加入。</div></div>')}
+if(!sections().length&&edit){const m=document.querySelector('main');if(m)m.insertAdjacentHTML('beforeend','<div class="atlas-empty"><div><b>页面还是空的</b>点左上角的「添加」，挑一个模块放进来。</div></div>')}
 const go=()=>{if(ED.scroll)scrollTo(0,ED.scroll);select(selected,!!ED.reveal,true);post({type:'atlas-ready',y:scrollY})};if(document.readyState==='complete')go();else addEventListener('load',go);
 })();`;

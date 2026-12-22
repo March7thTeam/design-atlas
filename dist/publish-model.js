@@ -86,9 +86,9 @@ const jump=(hash,behavior)=>{let id=hash.slice(1);try{id=decodeURIComponent(id)}
 document.addEventListener('click',e=>{const el=e.target.closest('a[href]');if(!el||el.matches('[data-pattern-jump]'))return;const href=el.getAttribute('href');
 if(href[0]==='#'){e.preventDefault();const menu=el.closest('.nav-links.expanded');if(menu){menu.classList.remove('expanded');const t=menu.closest('nav').querySelector('.mobile-menu');if(t){t.setAttribute('aria-expanded','false');t.textContent='☰'}}if(jump(href,smooth())&&!preview)try{history.replaceState(null,'',href)}catch{}}
 else if(preview){e.preventDefault();say('预览里不会跳转。网页发布后会打开：'+href.replace(/^(mailto|tel):/,''))}});
-document.addEventListener('click',e=>{const el=e.target.closest('[data-demo]');if(el&&preview)say('「'+el.textContent.replace('↗','').trim()+'」还没设置点击后去哪。在拼装台选中这个模块，就能填链接。')});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-demo]');if(el&&preview)say('「'+el.textContent.replace('↗','').trim()+'」还没设置点击后去哪。在编辑台选中这个模块，就能填链接。')});
 document.addEventListener('submit',e=>{const form=e.target;if(!form.matches('[data-demo-form]'))return;e.preventDefault();const mail=form.dataset.mail;
-if(!mail){say(form.querySelector('[type=password]')?'这是展示用的登录界面，不会验证或保存任何信息。':preview?'这个表单还没接通。在拼装台选中它，填上收件邮箱就能收到留言。':'这个表单还没有接通，请用页面上的其他方式联系。');return}
+if(!mail){say(form.querySelector('[type=password]')?'这是展示用的登录界面，不会验证或保存任何信息。':preview?'这个表单还没接通。在编辑台选中它，填上收件邮箱就能收到留言。':'这个表单还没有接通，请用页面上的其他方式联系。');return}
 if(preview){say('预览里不会发送。发布后会打开访客的邮件 App，写给 '+mail);return}
 const body=[...new FormData(form)].map(([k,v])=>k+'：'+v).join('\n');location.href='mailto:'+mail+'?subject='+encodeURIComponent('来自「'+document.title+'」的留言')+'&body='+encodeURIComponent(body)});
 if(!preview&&location.hash.length>1)addEventListener('load',()=>jump(location.hash,'auto'));

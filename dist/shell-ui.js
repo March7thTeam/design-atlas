@@ -1,0 +1,46 @@
+import {THEMES,esc,generateParts,contrastInk,normalizeTheme,CSP} from './engine.js';
+
+// Shell primitives shared by every view. The workbench itself is neutral; every other colour on screen comes from a work.
+const ICONS={home:'<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/>',wand:'<path d="m4 20 11-11m2-6v3m0 4v1m-4-6h-1m6 0h3M12 8l-1-1m7 0 1-1m-1 7 1 1"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',layers:'<path d="m12 3 10 5-10 5L2 8l10-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a1 1 0 0 1 0-2h4a5 5 0 0 0 5-5c0-4-4-7-9-7Z"/><path d="M7 9h.01M10 6h.01M15 7h.01M6 13h.01" stroke-width="3"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Zm7 0v4m-2-2h4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.6 1c0 2-2.8 2-2.8 4m0 3h.01"/>',search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',external:'<path d="M14 3h7v7m0-7L10 14M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',check:'<path d="m5 12 4 4L19 6"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/>',desktop:'<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8m-4-5v5"/>',tablet:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',mobile:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',undo:'<path d="M3 10h11a6 6 0 1 1 0 12M3 10l5-5m-5 5 5 5"/>',redo:'<path d="M21 10H10a6 6 0 1 0 0 12m11-12-5-5m5 5-5 5"/>',up:'<path d="m5 15 7-7 7 7"/>',down:'<path d="m5 9 7 7 7-7"/>',trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',eye:'<path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',refresh:'<path d="M20 8a9 9 0 1 0 .5 7M20 3v5h-5"/>',file:'<path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8m-8 4h6"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',play:'<path d="M8 5v14l11-7L8 5Z"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',hidden:'<path d="M4 4l16 16M10 5.2A9 9 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.6M6.4 7.2A16 16 0 0 0 2 12s4 7 10 7c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',dice:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01" stroke-width="2.6"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/>',alert:'<path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.2v.1"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4M15.5 9h.01" /><path d="M15.5 9h.01" stroke-width="2.6"/>',save:'<path d="M6 3h12v18l-6-4-6 4V3Z"/>',page:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/>'};
+export const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||ICONS.info}</svg>`;
+export const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- colour: a room is painted with the accent of the work it shows ----------
+export const roomOf=theme=>{const t=normalizeTheme(theme);return {wall:t.accent,ink:contrastInk(t.accent),paper:t.bg,text:t.ink}};
+export function paintShell(theme,el=document.documentElement){const r=roomOf(theme);el.style.setProperty('--work',r.wall);el.style.setProperty('--work-ink',r.ink);el.style.setProperty('--work-paper',r.paper);el.style.setProperty('--work-text',r.text)}
+// A spine is the edge of a sheet in the atlas: paper colour on top, accent below.
+export const spineStyle=theme=>{const t=normalizeTheme(theme);return `--sp:${t.accent};--sq:${t.bg};--sr:${t.ink}`};
+export const themeSpines=(current,attr)=>`<div class="spines" role="group" aria-label="配色">${THEMES.map(t=>`<button type="button" class="spine" ${attr}="${t.id}" style="${spineStyle(t)}" aria-pressed="${current===t.id}" aria-label="换成「${esc(t.name)}」配色" title="${esc(t.name)}"></button>`).join('')}</div>`;
+
+// ---------- plates: every picture in the workbench is the real thing, rendered still ----------
+const STILL='*,*::before,*::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}html{overflow:hidden}.demo-toast,.fx-intro,.fx-cursor{display:none!important}';
+export function stillDocument(project,center=false){const p=generateParts(project);return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${CSP}"><title>预览</title><style>${(p.css+STILL+(center?'body{min-height:100vh;display:grid;align-content:safe center}body>main{min-width:0}':'')).replace(/<\/style/gi,'<\\/style')}</style></head><body>${p.html}</body></html>`}
+
+export function definePlates(resolve){if(customElements.get('atlas-plate'))return;
+ const queue=[];let timer=0;
+ // One frame is built per tick, so scrolling a long shelf never blocks.
+ const pump=()=>{timer=0;const el=queue.shift();if(el){el.queued=false;if(el.isConnected&&el.near&&!el.firstChild)el.draw()}if(queue.length)timer=setTimeout(pump,24)};
+ const want=el=>{if(el.queued)return;el.queued=true;queue.push(el);if(!timer)timer=setTimeout(pump,0)};
+ const near=new IntersectionObserver(list=>{for(const e of list){const el=e.target;el.near=e.isIntersecting;if(e.isIntersecting){if(!el.firstChild)want(el)}else el.clear()}},{rootMargin:'500px 200px'});
+ const fit=new ResizeObserver(list=>{for(const e of list)e.target.fit()});
+ class Plate extends HTMLElement{
+  connectedCallback(){near.observe(this);fit.observe(this)}
+  disconnectedCallback(){near.unobserve(this);fit.unobserve(this);this.clear()}
+  fit(){const w=this.clientWidth,h=this.clientHeight;if(!w)return;const base=this.hasAttribute('center')?960:1280,s=w/base;this.style.setProperty('--b',base+'px');this.style.setProperty('--s',s);this.style.setProperty('--h',Math.ceil(h/s)+'px')}
+  // A fresh frame per drawing keeps previews out of the tab's back/forward history.
+  draw(){let project=null;try{project=resolve(this.getAttribute('key'))}catch{}if(!project)return;const t=normalizeTheme(project.theme),f=document.createElement('iframe');this.style.setProperty('--paper',t.bg);f.setAttribute('sandbox','');f.setAttribute('referrerpolicy','no-referrer');f.tabIndex=-1;f.inert=true;f.setAttribute('aria-hidden','true');f.title='预览';f.srcdoc=stillDocument(project,this.hasAttribute('center'));f.addEventListener('load',()=>f.classList.add('on'),{once:true});this.fit();this.append(f)}
+  clear(){this.replaceChildren()}
+  refresh(){this.clear();if(this.near)want(this)}
+ }
+ customElements.define('atlas-plate',Plate)}
+export const plate=(key,{center=false,cls=''}={})=>`<atlas-plate key="${esc(key)}" class="plate ${cls}" ${center?'center':''}></atlas-plate>`;
+
+// ---------- menus: native popovers placed under the button that opens them ----------
+export const menu=(id,label,items,{ic='more',text='',cls=''}={})=>`<button type="button" class="ic menu-open ${cls}" popovertarget="${id}" aria-label="${label}" title="${label}">${text||icon(ic)}</button><div class="menu" id="${id}" popover role="group" aria-label="${label}">${items}</div>`;
+export function bindMenus(){
+ document.addEventListener('toggle',e=>{const m=e.target;if(!m.matches?.('.menu')||e.newState!=='open')return;const b=document.querySelector(`[popovertarget="${m.id}"]`);if(!b)return;const r=b.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=(r.bottom+h+12<innerHeight?r.bottom+6:Math.max(8,r.top-h-6))+'px'},true);
+ document.addEventListener('click',e=>{const m=e.target.closest?.('.menu');if(m&&e.target.closest('button[data-dismiss],a'))m.hidePopover?.()});
+}
+
+// The sheet you pick on the home wall becomes the canvas you edit: one shared element carried across the two views.
+export function morph(change,ready){if(!document.startViewTransition||reducedMotion()||document.hidden){change();return}document.startViewTransition(async()=>{change();await Promise.race([ready(),new Promise(r=>setTimeout(r,900))])})}

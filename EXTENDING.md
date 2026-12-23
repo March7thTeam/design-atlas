@@ -84,6 +84,14 @@ node scripts/check-case-pack.mjs .\my-cases.json
 - 画布编辑桥 `EDITOR_JS` 只在编辑台画布中注入：它通过带一次性 token 的 postMessage 提出「选择、改字、移动、插入、操作」请求，工作台校验图层、字段与模块类型后才写入项目。导出与详情预览不包含编辑桥。
 - 画布双击改字按「元素自身文本 = 某个文本字段 / 列表单元」匹配，所以渲染时请直接输出转义后的字段值；拼接了其他文字的元素只能在检查器中修改。
 
+## v6.1 字体、排版与自由元素
+
+- **字体引用**：主题的 `font` / `headingFont` / `uiFont`、模块的 `font` / `headFont`、元素的 `font` 都只存一个引用：内置 ID、`f-…`（上传的文件）或 `@字体名`（访客电脑上装好的）。用 `fontRef` 校验，用 `fontStack` 取字体栈，不要自己拼。新增内置字体在 `FONTS` 里加一行 `[id,名称,字体栈,分组]`，字体栈必须以通用字体族结尾，不能写网址。
+- **上传的字体**：项目可带 `fonts`：`{"f-<id>":{"d":"data:font/woff;base64,…","n":"名称","s":4257}}`，`s` 是精简后的字符数，`v` 可变字体、`b` 本来就是粗体、`r` 文件标注了禁止嵌入。`prepareFont` 负责识别、精简和打包；页面只写入真正用到的字体，放在单独的 `<style data-fonts>` 里。与图片共用 `ASSET_LIMITS.total`。
+- **主题的可选键**：默认值在 `engine.js` 的 `THEME_EXTRA`。只有和默认不同才会保存，旧项目因此保持原样。字号、行距、间隔、线条和宽度由 `tune()` 改写内置样式表里的数值，所以新模块照常写 `px` 和 `1px solid var(--line)` 就会自动跟着变；标题与按钮规则在 `themeRules()`。换配色用 `switchTheme`，它只保留用户改过的非颜色项。
+- **自由元素**：`block.extras` 最多 30 个：`{"id":"ab12cd","kind":"note","text":"…","link":"#pricing"}`，`kind` 见 `EXTRA_KINDS`，形状另有 `shape`，图片另有 `asset`。位置和外观存在同一模块的 `style.free["x-<id>"]`，手机覆盖在 `freeM`；`x` 是模块宽度的千分比，`y` 是离顶部的像素。没有手机位置的元素在窄屏上会自动收进屏幕内。
+- **配方**不带文件：上传的字体回退到配色自带的字体，图片元素只留空框。
+
 ## v6 外壳约定
 
 - **样式**：外壳只有 `dist/atlas.css` 一份。颜色只用开头两段变量（`:root` 浅色、`:root[data-ui=dark]` 深色）：`--wall` 墙面、`--panel` 面板、`--raise` 浮起的表面、`--tx` / `--tx2` 文字、`--ln` 线、`--sel` 选中、`--danger` 删除。新增颜色前先看能否用现有变量。
@@ -132,7 +140,7 @@ node scripts/check-case-pack.mjs .\my-cases.json
 
 ## 模块和离线构建
 
-依赖顺序为 `fx-runtime → fx-blocks → media-blocks → pattern-engine → publish-model → engine → shell-ui → case-model → session-model → source-model → case-ui → workspace-model → studio-model → studio-ui → builder-ui → home-ui → app`。`case-model` 和 `workspace-model` 本身无网络、DOM 或存储依赖。`case-ui` 通过 app 提供的桥接接口提交整页修改；主题、追加、替换都是一次项目事务，可一步撤销。
+依赖顺序为 `font-model → fx-runtime → fx-blocks → media-blocks → pattern-engine → publish-model → extras-model → engine → shell-ui → case-model → session-model → source-model → case-ui → workspace-model → studio-model → studio-ui → builder-ui → home-ui → app`。`case-model` 和 `workspace-model` 本身无网络、DOM 或存储依赖。`case-ui` 通过 app 提供的桥接接口提交整页修改；主题、追加、替换都是一次项目事务，可一步撤销。
 
 `studio-model.js` 提供全局检索、同类布局替换及独占锁下的项目库写入。`studio-ui.js` 负责项目库、命令搜索与持久化，调用 app 桥接接口打开资源或提交项目事务；不要直接持有和修改 app 的草稿对象。新增可搜索资源时补充 `getItems()` 和对应打开行为。
 

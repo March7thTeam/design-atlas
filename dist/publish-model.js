@@ -29,7 +29,7 @@ function anchorOwners(blocks){const owners=new Map();for(const b of blocks){cons
 function freeAnchor(type,taken){let n=1,name=type;while(taken.has(name))name=type+'-'+ ++n;return name}
 export function anchorMap(blocks){const list=blocks||[],taken=anchorOwners(list),out=new Map();for(const b of list){if(b.hidden)continue;const a=taken.get(b.anchor)===b?b.anchor:freeAnchor(b.type,taken);taken.set(a,b);out.set(b.uid,a)}return out}
 // Links someone picked by hand that lead to a section of this page.
-export function pageLinks(b){const menu=b.type==='navbar'?String(b.props?.subtitle||'').split(','):b.type==='social-links'?String(b.props?.items||'').split('\n'):[];return [...Object.entries(b.links||{}).filter(([k])=>k!=='form').map(x=>x[1]),...menu.map(x=>(x.split('|')[1]||'').trim())].filter(v=>v[0]==='#'&&v!=='#top')}
+export function pageLinks(b){const menu=b.type==='navbar'?String(b.props?.subtitle||'').split(','):b.type==='social-links'?String(b.props?.items||'').split('\n'):[];return [...Object.entries(b.links||{}).filter(([k])=>k!=='form').map(x=>x[1]),...(b.extras||[]).map(x=>x.link||'').filter(Boolean),...menu.map(x=>(x.split('|')[1]||'').trim())].filter(v=>v[0]==='#'&&v!=='#top')}
 // Once a page has such a link, every block holds on to its current anchor. Moving, hiding or deleting blocks can then never point the link at a different one.
 export function keepAnchors(blocks){if(!blocks.some(b=>pageLinks(b).length))return blocks;const shown=anchorMap(blocks),taken=anchorOwners(blocks);for(const [uid,a] of shown)taken.set(a,blocks.find(b=>b.uid===uid));for(const b of blocks){if(!b.hidden)b.anchor=shown.get(b.uid);else if(taken.get(b.anchor)!==b){b.anchor=freeAnchor(b.type,taken);taken.set(b.anchor,b)}}return blocks}
 

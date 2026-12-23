@@ -39,6 +39,6 @@ export function replaceProjectBlock(project,blockId,nextType){
   const block=createBlock(nextType,old.style);block.uid=old.uid;block.hidden=old.hidden;if(old.label)block.label=old.label;
   const isList=(type,key)=>!!LIST_PROPS[type]?.includes(key);
   for(const key of Object.keys(block.props)){if(!Object.hasOwn(old.props,key))continue;if(key==='items')block.props.items=convertItems(old.props.items,old.type,nextType,block.props.items);else if(!isList(old.type,key)&&!isList(nextType,key))block.props[key]=old.props[key]}
-  if(old.links)block.links={...old.links};if(old.anchor)block.anchor=old.anchor;
+  if(old.links)block.links={...old.links};if(old.extras)block.extras=old.extras;if(old.anchor)block.anchor=old.anchor;
   next.blocks[index]=block;return next;
 }

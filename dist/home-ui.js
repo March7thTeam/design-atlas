@@ -100,13 +100,13 @@ export function createHomeUI(ctx){
  function afterBuilder(){if(seen()||tour||pendingTour)return;pendingTour=setTimeout(()=>{pendingTour=0;if(!seen()&&!tour&&ctx.view()==='builder'&&!$('dialog[open]'))startTour()},1400)}
 
  // ---------- export: download first, then what to fix and how to go live ----------
- const KINDS=[['contact','联系方式还是示例的','访客会联系不上你。'],['form','表单还收不到留言','选中表单，在右侧「内容」里填上收件邮箱。'],['link','链接指向的模块已经不在了','重新选一下「点击后去哪」。'],['sample','还留着示例文字','双击画布上的文字就能改。'],['demo','只作展示的模块','看起来能点，但不会真的登录、下单或预约。']];
+ const KINDS=[['contact','联系方式还是示例的','访客会联系不上你。'],['form','表单还收不到留言','选中表单，在右侧「内容」里填上收件邮箱。'],['link','有链接还没设置好','选中它，重新选一下「点击后去哪」。'],['font','有字体只装在你的电脑上','没装这款字体的访客，会看到相近的系统字体。把字体文件传上来，就会一起打包进网页。'],['sample','还留着示例文字','双击画布上的文字就能改。'],['demo','只作展示的模块','看起来能点，但不会真的登录、下单或预约。']];
  const HOSTS=[
   ['Netlify Drop','最快，不用注册','https://app.netlify.com/drop',['下载 index.html，放进一个新建的文件夹','打开 Netlify Drop，把整个文件夹拖进去','等几秒就会得到网址；没登录时网址带临时密码，注册认领后才对所有人公开']],
   ['GitHub Pages','免费长期托管，要有 GitHub 账号','https://docs.github.com/zh/pages/getting-started-with-github-pages/creating-a-github-pages-site',['新建一个公开仓库，把 index.html 上传到最外层','进入仓库的 Settings → Pages，Source 选「Deploy from a branch」','选好分支和 /(root) 后保存，最多等 10 分钟就能打开']]];
  const sizeText=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
  function checkHTML(state){if(!state.current)return '';const p=ctx.getProject();if(!p.blocks.some(b=>!b.hidden))return `<section><h3>页面还是空的</h3><p>先添加一个模块，再导出。</p></section>`;
-  const issues=publishCheck(p),rows=KINDS.map(k=>[k,issues.filter(x=>x.kind===k[0])]).filter(x=>x[1].length);
+  const issues=publishCheck(p),rows=KINDS.map(k=>[k,issues.filter((x,i)=>x.kind===k[0]&&issues.findIndex(y=>y.kind===x.kind&&y.uid===x.uid)===i)]).filter(x=>x[1].length);
   return `<section class="check" aria-labelledby="check-title"><h3 id="check-title">${rows.length?'上线前，再看一眼':'可以上线了'}</h3>${rows.length?`<p>点名字直接跳过去改。不改也能下载。</p><ul>${rows.map(([[kind,title,tip],list])=>`<li data-kind="${kind}"><b>${title}</b><small>${tip}</small><div class="chips">${list.map(x=>`<button type="button" data-export="fix" data-uid="${esc(x.uid)}" title="${esc(x.text)}">${esc(x.name)}</button>`).join('')}</div></li>`).join('')}</ul>`:'<p>示例文字、联系方式、表单和链接都检查过了。</p>'}</section>`}
  function exportHTML(state,file){const size=new Blob([state.files.full]).size;
   return `<div class="export"><div class="export-view" data-device="desktop"><div class="seg" role="group" aria-label="预览尺寸">${[['desktop','电脑'],['mobile','手机']].map(([v,l])=>`<button type="button" data-export="device" data-v="${v}" aria-pressed="${v==='desktop'}">${l}</button>`).join('')}</div><div class="export-stage"><div class="sheet" data-export-sheet data-base="1280"></div></div></div>

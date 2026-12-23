@@ -14,7 +14,7 @@ export const themeSpines=(current,attr)=>`<div class="spines" role="group" aria-
 
 // ---------- plates: every picture in the workbench is the real thing, rendered still ----------
 const STILL='*,*::before,*::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}html{overflow:hidden}.demo-toast,.fx-intro,.fx-cursor{display:none!important}';
-export function stillDocument(project,center=false){const p=generateParts(project);return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${CSP}"><title>预览</title><style>${(p.css+STILL+(center?'body{min-height:100vh;display:grid;align-content:safe center}body>main{min-width:0}':'')).replace(/<\/style/gi,'<\\/style')}</style></head><body>${p.html}</body></html>`}
+export function stillDocument(project,center=false){const p=generateParts(project);return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${CSP}"><title>预览</title>${p.fonts?`<style>${p.fonts}</style>`:''}<style>${(p.css+STILL+(center?'body{min-height:100vh;display:grid;align-content:safe center}body>main{min-width:0}':'')).replace(/<\/style/gi,'<\\/style')}</style></head><body>${p.html}</body></html>`}
 
 export function definePlates(resolve){if(customElements.get('atlas-plate'))return;
  const queue=[];let timer=0;

@@ -263,13 +263,13 @@ const exported=[...moduleSource.matchAll(/^export (?:const|function) (\w+)/gm)].
 const transformed=moduleSource.replace(/^import\s*\{([^}]+)\}\s*from\s*['"]\.\/engine\.js['"];?\s*$/gm,'const {$1}=__engine;').replace(/^export (const|function) /gm,'$1 ');
 check(!/^\s*(?:import|export)\b/m.test(transformed),'named imports are compatible with offline transformation');
 new Script(transformed);assertions++;
-const dependencyNames=['fx-runtime.js','fx-blocks.js','media-blocks.js','pattern-engine.js','publish-model.js','engine.js'];
+const dependencyNames=['font-model.js','fx-runtime.js','fx-blocks.js','media-blocks.js','pattern-engine.js','publish-model.js','extras-model.js','engine.js'];
 const dependencySources=await Promise.all(dependencyNames.map(file=>readFile(new URL(`../dist/${file}`,import.meta.url),'utf8')));
 let bundle='const __atlasModules=Object.create(null);\n';
 for(const [index,file] of [...dependencyNames,'workspace-model.js'].entries()){
  const source=index<dependencySources.length?dependencySources[index]:moduleSource;
- const names=[...source.matchAll(/^export (?:const|function) (\w+)/gm)].map(match=>match[1]);
- const code=source.replace(/^import\s*\{([^}]+)\}\s*from\s*['"]\.\/([^'"]+)['"];?\s*$/gm,(_,imports,from)=>`const {${imports}}=__atlasModules[${JSON.stringify(from)}];`).replace(/^export (const|function) /gm,'$1 ');
+ const names=[...source.matchAll(/^export (?:const|(?:async )?function) (\w+)/gm)].map(match=>match[1]);
+ const code=source.replace(/^import\s*\{([^}]+)\}\s*from\s*['"]\.\/([^'"]+)['"];?\s*$/gm,(_,imports,from)=>`const {${imports}}=__atlasModules[${JSON.stringify(from)}];`).replace(/^export (const|async function|function) /gm,'$1 ');
  bundle+=`__atlasModules[${JSON.stringify(file)}]=(()=>{${code}\nreturn {${names.join(',')}};})();\n`;
 }
 const bundled=runInNewContext(`${bundle}\n__atlasModules['workspace-model.js'];`,{TextEncoder});

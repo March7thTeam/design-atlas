@@ -907,8 +907,8 @@ function scopedCSS(blocks,assets={}){return blocks.filter(b=>!b.hidden).map(b=>{
  for(const [f,e] of Object.entries(s.els||{})){const d=[];if(e.color)d.push(`color:${e.color}`,'-webkit-text-fill-color:currentColor');if(e.size&&e.size!==100)d.push(`zoom:${e.size/100}`);if(e.weight)d.push(`font-weight:${e.weight}`);if(e.align)d.push(`text-align:${e.align}`);if(e.tracking)d.push(`letter-spacing:${e.tracking/100}em`);if(e.italic)d.push('font-style:italic');if(e.upper)d.push('text-transform:uppercase');if(e.hidden)d.push('display:none!important');if(d.length)rules.push(`${id} [data-f="${f}"]{${d.join(';')}}`)}
  // Groups a phone override touches move into min-width/max-width queries; the rest apply everywhere.
  const fm=s.freeM||{};for(const p of new Set([...Object.keys(s.free||{}),...Object.keys(fm)])){if(!freePath(p))continue;const sel=id+freeSelector(p),e=(s.free||{})[p]||{},m=fm[p],x=addedPath(p),g=new Set(Object.keys(m||{}).map(k=>FREE_GROUP[k]||k)),all=freeRule(e,k=>!g.has(k),x);if(all)rules.push(`${sel}{${all}}`);if(m){const desk=freeRule(e,k=>g.has(k),x),phone=freeRule({...e,...m},k=>g.has(k),x);if(desk)rules.push(`@media(min-width:761px){${sel}{${desk}}}`);if(phone)rules.push(`@media(max-width:760px){${sel}{${phone}}}`)}
-  // On a phone, something placed near the right edge is pulled back inside, until it is given a phone position of its own.
-  if(x&&!g.has('x')&&e.x>0&&e.x<=1000)rules.push(`@media(max-width:760px){${sel}{translate:-${e.x/10}% 0${e.w&&!g.has('w')?';max-width:92%':''}}}`)}
+  // On a phone, something placed near the right edge is pulled back inside, until it is given a horizontal phone position of its own. Moving it only up or down keeps the pull.
+  if(x&&!(m&&'x' in m)&&e.x>0&&e.x<=1000)rules.push(`@media(max-width:760px){${sel}{translate:-${e.x/10}% 0${e.w&&!g.has('w')?';max-width:92%':''}}}`)}
  for(const x of b.extras||[])if(x.asset&&assets[x.asset])rules.push(`${id}>[data-x="${x.id}"]{background-image:url("${assets[x.asset].d}");background-size:cover;background-position:center;background-repeat:no-repeat}`);
  if(s.css)rules.push(`${id}{\n${String(s.css).replace(/<\/style/gi,'')}\n}`);
  return rules.join('\n')}).filter(Boolean).join('\n');}
@@ -932,8 +932,8 @@ const FX_CSS=String.raw`
 .block[data-width=narrow]{padding-left:max(6%,calc((100% - 760px)/2));padding-right:max(6%,calc((100% - 760px)/2))}
 .block[data-width=wide]{padding-left:max(4%,calc((100% - 1360px)/2));padding-right:max(4%,calc((100% - 1360px)/2))}
 .block[data-width=full]{padding-left:3.5%;padding-right:3.5%}
-@media(min-width:761px){.block[data-cols] :is(.${GRIDS.join(',.')}){grid-template-columns:repeat(var(--cols),minmax(0,1fr))}.block[data-cols] .bento-large{grid-column:auto}}
-@media(max-width:760px){.block[data-cols-m] :is(.${GRIDS.join(',.')}){grid-template-columns:repeat(var(--cols-m),minmax(0,1fr))}}
+@media(min-width:761px){.block[data-cols] :is(.${GRIDS.join(',.')}){grid-template-columns:repeat(var(--cols),minmax(0,1fr))}.block[data-cols] :is(.bento-large,.bm-q){grid-column:auto}.block[data-cols] .bm-grid{grid-auto-rows:minmax(220px,auto)}}
+@media(max-width:760px){.block[data-cols-m] :is(.${GRIDS.join(',.')}){grid-template-columns:repeat(var(--cols-m),minmax(0,1fr))}.block[data-cols-m] .bm-grid{grid-auto-rows:minmax(160px,auto)}}
 .block[data-gap] :is(.${GRIDS.join(',.')}){gap:var(--gap)}
 .fx-x{position:absolute;left:0;top:0;z-index:4;margin:0;max-width:92%;white-space:pre-line;overflow-wrap:anywhere;line-height:1.35}
 @media(max-width:760px){.fx-x:where(:not(.x-note,.x-image,.x-shape)){width:max-content}}

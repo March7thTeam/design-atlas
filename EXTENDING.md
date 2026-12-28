@@ -96,6 +96,7 @@ node scripts/check-case-pack.mjs .\my-cases.json
 
 - **样式**：外壳只有 `dist/atlas.css` 一份。颜色只用开头两段变量（`:root` 浅色、`:root[data-ui=dark]` 深色）：`--wall` 墙面、`--panel` 面板、`--raise` 浮起的表面、`--tx` / `--tx2` 文字、`--ln` 线、`--sel` 选中、`--danger` 删除。新增颜色前先看能否用现有变量。
 - **规则**：外壳不用渐变、发光和毛玻璃；字号只用 12 / 13 / 15 / 20 / 28 / 40px 和首页大标题；每个页面只有一个 `.btn.solid` 主按钮。`npm run check:fx` 会检查前两条，以及深浅两套颜色的对比度。
+- **首页墙面**：只取作品主色的色相，由 `wallTone` 固定明暗并限制浓度，`roomOf` 给出浅色 `soft` 和深色 `deep` 两个值；不要把主色原样铺成大面积背景。`check:fx` 会检查浓度和文字对比度。
 - **样张**：任何要给人看样子的条目都用 `plate(key)` 输出 `<atlas-plate>`，不要画缩略图。`key` 由 `app.js` 的 `plateProject` 解析为项目，支持 `draft`、`template:`、`block:`、`theme:`、`recent:`、`saved:`、`case:`、`recipe:`。样张由 `stillDocument` 生成，带 CSP，不含脚本。
 - **新增模块**：样式文件末尾的「effect demos」一段给动效预览用，允许出现渐变。
 

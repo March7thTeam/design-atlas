@@ -88,7 +88,8 @@ for(const v of ['--wall','--panel','--raise','--tx','--tx2','--ln','--sel','--on
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)},hexOf=(vars,k)=>{const h=vars.match(new RegExp('(?:^|[{;])'+k+':(#[0-9a-f]{3,6})'))[1];return h.length===4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h};
 for(const [mode,vars] of [['light',lightVars],['dark',darkVars]])for(const [a,b] of [['--tx','--wall'],['--tx2','--wall'],['--tx2','--panel'],['--tx','--raise'],['--sel','--panel'],['--on-sel','--sel'],['--danger','--raise']])check(ratio(hexOf(vars,a),hexOf(vars,b))>=4.5,`${mode} ${a} on ${b} is readable`);
 const shell=await import('../dist/shell-ui.js');
-for(const t of THEMES){const r=shell.roomOf(t);check(ratio(r.wall.toLowerCase(),r.ink)>=4.5,'room text is readable: '+t.id)}
+for(const t of THEMES){const r=shell.roomOf(t);check(ratio(r.accent.toLowerCase(),r.ink)>=4.5,'text on the accent is readable: '+t.id);check(ratio(r.soft,'#15171a')>=7&&ratio(r.deep,'#f1f2f3')>=7,'room text is readable: '+t.id);
+ const spread=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return Math.max(...v)-Math.min(...v)};check(spread(r.soft)<=48&&spread(r.deep)<=48,'the room never glares: '+t.id+' '+r.soft+' '+r.deep)}
 for(const t of TEMPLATES){const d=shell.stillDocument(createProject(t.id));check(!/<script/i.test(d)&&d.includes('Content-Security-Policy')&&!d.includes('undefined'),'still preview runs no script: '+t.id)}
 check(shell.stillDocument({...createProject(),customCSS:'</style><script>alert(1)</script>'}).split('</style>').length===2,'custom CSS cannot close the preview style');
 

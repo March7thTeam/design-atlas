@@ -2,7 +2,7 @@ import {THEMES,TEMPLATES,esc,createProject,generateDocument,sandboxDocument} fro
 import {publishCheck} from './session-model.js';
 import {icon,reducedMotion,roomOf,spineStyle,themeSpines} from './shell-ui.js';
 
-// Home is one room: a sheet on the wall, its colour on the walls, and the edges of every other sheet along the floor.
+// Home is one room: a sheet on the wall, a quiet tone of its colour on the walls, and the edges of every other sheet along the floor.
 // Picking a sheet, naming it and opening it in the studio all happen in place. The guide and the export pane live here too.
 
 const TOUR_KEY='design-atlas.tour.v5';
@@ -36,7 +36,7 @@ export function createHomeUI(ctx){
  const themeAt=id=>id==='draft'?ctx.getProject().theme:themeOf(room.step==='name'&&room.theme||tplOf(id).theme)||THEMES[0];
  const projectAt=id=>id==='draft'?ctx.getProject():room.step==='name'?buildProject({tpl:id,theme:room.theme,name:room.name}):createProject(id);
  const nameAt=id=>id==='draft'?ctx.getProject().name:tplOf(id).name;
- function paint(){const t=themeAt(room.at),r=roomOf(t),s=document.documentElement.style;s.setProperty('--room',r.wall);s.setProperty('--room-ink',r.ink);const spine=el&&$(`.rail [data-id="${room.at}"]`,el);if(spine)spine.style.cssText=spineStyle(t)}
+ function paint(){const t=themeAt(room.at),r=roomOf(t),s=document.documentElement.style;s.setProperty('--room-soft',r.soft);s.setProperty('--room-deep',r.deep);const spine=el&&$(`.rail [data-id="${room.at}"]`,el);if(spine)spine.style.cssText=spineStyle(t)}
  function sideHTML(){const id=room.at,draft=id==='draft',p=ctx.getProject();
   if(room.step==='name'){const goal=GOALS.find(g=>g.id===room.goal)||GOALS.find(g=>g.tpls.includes(id))||GOALS[0];
    return `<h1>叫它什么？</h1><p class="room-lead">名字会出现在导航栏、页脚和浏览器标签上。先随便起，之后都能改。</p>

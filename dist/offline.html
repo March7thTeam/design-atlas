@@ -10,8 +10,8 @@
  <style>/* Design Atlas shell. One stylesheet, one idea: the workbench has no colour of its own, everything colourful on screen is a work.
    Selection blue (--sel) is the only functional hue. No gradients outside the effect demos at the end of this file.
    Type: 12 / 13 / 15 / 20 / 28 / display. Radius: 3 spine, 6 plate, 8 control, 14 panel. */
-:root{--wall:#e7e9ea;--panel:#f8f9f9;--raise:#fff;--tx:#15171a;--tx2:#565c64;--ln:rgb(21 23 26/.13);--sel:#2563ff;--on-sel:#fff;--danger:#b3261e;--lift:0 1px 2px rgb(21 23 26/.1),0 18px 44px -14px rgb(21 23 26/.34);--work:#dfe1e3;--work-ink:#15171a;--work-paper:#fff;--work-text:#15171a;--room:var(--work);--room-ink:var(--work-ink);--page:color-mix(in oklab,var(--work) var(--tint-by),var(--wall));--tint-by:3%;--top:56px;--side:clamp(16px,3.2vw,52px);--ease:cubic-bezier(.22,.8,.24,1);color-scheme:light;font:400 15px/1.6 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-:root[data-ui=dark]{--tint-by:6%;--wall:#1b1c1f;--panel:#232427;--raise:#2e3034;--tx:#f1f2f3;--tx2:#a9aeb6;--ln:rgb(255 255 255/.12);--sel:#7a9dff;--on-sel:#0f1115;--danger:#ff9d94;--lift:0 1px 2px rgb(0 0 0/.4),0 18px 44px -14px rgb(0 0 0/.7);color-scheme:dark}
+:root{--wall:#e7e9ea;--panel:#f8f9f9;--raise:#fff;--tx:#15171a;--tx2:#565c64;--ln:rgb(21 23 26/.13);--sel:#2563ff;--on-sel:#fff;--danger:#b3261e;--lift:0 1px 2px rgb(21 23 26/.1),0 18px 44px -14px rgb(21 23 26/.34);--work:#dfe1e3;--work-ink:#15171a;--work-paper:#fff;--work-text:#15171a;--room:var(--room-soft,var(--wall));--room-ink:var(--tx);--page:color-mix(in oklab,var(--work) var(--tint-by),var(--wall));--tint-by:3%;--top:56px;--side:clamp(16px,3.2vw,52px);--ease:cubic-bezier(.22,.8,.24,1);color-scheme:light;font:400 15px/1.6 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:root[data-ui=dark]{--room:var(--room-deep,var(--wall));--tint-by:6%;--wall:#1b1c1f;--panel:#232427;--raise:#2e3034;--tx:#f1f2f3;--tx2:#a9aeb6;--ln:rgb(255 255 255/.12);--sel:#7a9dff;--on-sel:#0f1115;--danger:#ff9d94;--lift:0 1px 2px rgb(0 0 0/.4),0 18px 44px -14px rgb(0 0 0/.7);color-scheme:dark}
 @property --room{syntax:"<color>";inherits:true;initial-value:#dfe1e3}
 
 /* ---------- base ---------- */
@@ -126,7 +126,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .draft-chip svg{width:15px;height:15px;color:var(--tx2)}
 body[data-place=builder] .top{display:none}
 
-/* ---------- home: one room painted with the sheet on its wall ---------- */
+/* ---------- home: one room in a quiet tone of the sheet on its wall ---------- */
 /* Only the wall wears the room's ink; dialogs, menus and toasts opened over it keep the shell colours. */
 body[data-place=home] :is(.top,.room){--sel:var(--room-ink);--on-sel:var(--room);--tx:var(--room-ink);--tx2:var(--room-ink);--ln:color-mix(in srgb,var(--room-ink) 16%,transparent);color:var(--tx)}
 body[data-place=home]{background:var(--room);transition:--room .6s var(--ease);overflow:hidden}
@@ -1986,9 +1986,13 @@ const ICONS={home:'<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-
 const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||ICONS.info}</svg>`;
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- colour: a room is painted with the accent of the work it shows ----------
-const roomOf=theme=>{const t=normalizeTheme(theme);return {wall:t.accent,ink:contrastInk(t.accent),paper:t.bg,text:t.ink}};
-function paintShell(theme,el=document.documentElement){const r=roomOf(theme);el.style.setProperty('--work',r.wall);el.style.setProperty('--work-ink',r.ink);el.style.setProperty('--work-paper',r.paper);el.style.setProperty('--work-text',r.text)}
+// ---------- colour: a room takes its hue from the work it shows, never its full strength ----------
+const toLinear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,toByte=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055)));
+// OKLab chroma and hue axes of a hex colour, then the same hue at a set lightness with a capped chroma.
+const huesOf=hex=>{const [r,g,b]=[1,3,5].map(i=>toLinear(parseInt(hex.slice(i,i+2),16)/255)),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459085*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return [1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+function wallTone(hex,light,cap){let [a,b]=huesOf(hex);const c=Math.hypot(a,b),k=c>cap?cap/c:1;a*=k;b*=k;const l=(light+.3963377774*a+.2158037573*b)**3,m=(light-.1055613458*a-.0638541728*b)**3,s=(light-.0894841775*a-1.291485548*b)**3;return '#'+[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>toByte(v).toString(16).padStart(2,'0')).join('')}
+const roomOf=theme=>{const t=normalizeTheme(theme);return {accent:t.accent,ink:contrastInk(t.accent),soft:wallTone(t.accent,.915,.035),deep:wallTone(t.accent,.27,.035),paper:t.bg,text:t.ink}};
+function paintShell(theme,el=document.documentElement){const r=roomOf(theme);el.style.setProperty('--work',r.accent);el.style.setProperty('--work-ink',r.ink);el.style.setProperty('--work-paper',r.paper);el.style.setProperty('--work-text',r.text)}
 // A spine is the edge of a sheet in the atlas: paper colour on top, accent below.
 const spineStyle=theme=>{const t=normalizeTheme(theme);return `--sp:${t.accent};--sq:${t.bg};--sr:${t.ink}`};
 const themeSpines=(current,attr)=>`<div class="spines" role="group" aria-label="配色">${THEMES.map(t=>`<button type="button" class="spine" ${attr}="${t.id}" style="${spineStyle(t)}" aria-pressed="${current===t.id}" aria-label="换成「${esc(t.name)}」配色" title="${esc(t.name)}"></button>`).join('')}</div>`;
@@ -2026,7 +2030,7 @@ function bindMenus(){
 // The sheet you pick on the home wall becomes the canvas you edit: one shared element carried across the two views.
 function morph(change,ready){if(!document.startViewTransition||reducedMotion()||document.hidden){change();return}document.startViewTransition(async()=>{change();await Promise.race([ready(),new Promise(r=>setTimeout(r,900))])})}
 
-return {icon,reducedMotion,roomOf,paintShell,spineStyle,themeSpines,stillDocument,definePlates,plate,menu,bindMenus,morph};
+return {icon,reducedMotion,wallTone,roomOf,paintShell,spineStyle,themeSpines,stillDocument,definePlates,plate,menu,bindMenus,morph};
 })();
 __atlasModules["case-model.js"]=(()=>{
 // Declarative catalog protocol. This module never fetches URLs or executes imported code.
@@ -3071,7 +3075,7 @@ __atlasModules["home-ui.js"]=(()=>{
 const {THEMES,TEMPLATES,esc,createProject,generateDocument,sandboxDocument}=__atlasModules["engine.js"];
 const {publishCheck}=__atlasModules["session-model.js"];
 const {icon,reducedMotion,roomOf,spineStyle,themeSpines}=__atlasModules["shell-ui.js"];
-// Home is one room: a sheet on the wall, its colour on the walls, and the edges of every other sheet along the floor.
+// Home is one room: a sheet on the wall, a quiet tone of its colour on the walls, and the edges of every other sheet along the floor.
 // Picking a sheet, naming it and opening it in the studio all happen in place. The guide and the export pane live here too.
 
 const TOUR_KEY='design-atlas.tour.v5';
@@ -3105,7 +3109,7 @@ function createHomeUI(ctx){
  const themeAt=id=>id==='draft'?ctx.getProject().theme:themeOf(room.step==='name'&&room.theme||tplOf(id).theme)||THEMES[0];
  const projectAt=id=>id==='draft'?ctx.getProject():room.step==='name'?buildProject({tpl:id,theme:room.theme,name:room.name}):createProject(id);
  const nameAt=id=>id==='draft'?ctx.getProject().name:tplOf(id).name;
- function paint(){const t=themeAt(room.at),r=roomOf(t),s=document.documentElement.style;s.setProperty('--room',r.wall);s.setProperty('--room-ink',r.ink);const spine=el&&$(`.rail [data-id="${room.at}"]`,el);if(spine)spine.style.cssText=spineStyle(t)}
+ function paint(){const t=themeAt(room.at),r=roomOf(t),s=document.documentElement.style;s.setProperty('--room-soft',r.soft);s.setProperty('--room-deep',r.deep);const spine=el&&$(`.rail [data-id="${room.at}"]`,el);if(spine)spine.style.cssText=spineStyle(t)}
  function sideHTML(){const id=room.at,draft=id==='draft',p=ctx.getProject();
   if(room.step==='name'){const goal=GOALS.find(g=>g.id===room.goal)||GOALS.find(g=>g.tpls.includes(id))||GOALS[0];
    return `<h1>叫它什么？</h1><p class="room-lead">名字会出现在导航栏、页脚和浏览器标签上。先随便起，之后都能改。</p>

@@ -5,9 +5,13 @@ const ICONS={home:'<path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-
 export const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||ICONS.info}</svg>`;
 export const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- colour: a room is painted with the accent of the work it shows ----------
-export const roomOf=theme=>{const t=normalizeTheme(theme);return {wall:t.accent,ink:contrastInk(t.accent),paper:t.bg,text:t.ink}};
-export function paintShell(theme,el=document.documentElement){const r=roomOf(theme);el.style.setProperty('--work',r.wall);el.style.setProperty('--work-ink',r.ink);el.style.setProperty('--work-paper',r.paper);el.style.setProperty('--work-text',r.text)}
+// ---------- colour: a room takes its hue from the work it shows, never its full strength ----------
+const toLinear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,toByte=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055)));
+// OKLab chroma and hue axes of a hex colour, then the same hue at a set lightness with a capped chroma.
+const huesOf=hex=>{const [r,g,b]=[1,3,5].map(i=>toLinear(parseInt(hex.slice(i,i+2),16)/255)),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459085*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return [1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+export function wallTone(hex,light,cap){let [a,b]=huesOf(hex);const c=Math.hypot(a,b),k=c>cap?cap/c:1;a*=k;b*=k;const l=(light+.3963377774*a+.2158037573*b)**3,m=(light-.1055613458*a-.0638541728*b)**3,s=(light-.0894841775*a-1.291485548*b)**3;return '#'+[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>toByte(v).toString(16).padStart(2,'0')).join('')}
+export const roomOf=theme=>{const t=normalizeTheme(theme);return {accent:t.accent,ink:contrastInk(t.accent),soft:wallTone(t.accent,.915,.035),deep:wallTone(t.accent,.27,.035),paper:t.bg,text:t.ink}};
+export function paintShell(theme,el=document.documentElement){const r=roomOf(theme);el.style.setProperty('--work',r.accent);el.style.setProperty('--work-ink',r.ink);el.style.setProperty('--work-paper',r.paper);el.style.setProperty('--work-text',r.text)}
 // A spine is the edge of a sheet in the atlas: paper colour on top, accent below.
 export const spineStyle=theme=>{const t=normalizeTheme(theme);return `--sp:${t.accent};--sq:${t.bg};--sr:${t.ink}`};
 export const themeSpines=(current,attr)=>`<div class="spines" role="group" aria-label="配色">${THEMES.map(t=>`<button type="button" class="spine" ${attr}="${t.id}" style="${spineStyle(t)}" aria-pressed="${current===t.id}" aria-label="换成「${esc(t.name)}」配色" title="${esc(t.name)}"></button>`).join('')}</div>`;
